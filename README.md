@@ -36,7 +36,7 @@ npm run tauri build
 
 Der Google-OAuth-Client für Release-Builds liegt nicht im Repository. Der Build
 liest ihn aus der Umgebung oder aus einer Datei außerhalb des Repositories
-(`src-tauri/build.rs`). Eine Projektlizenz ist noch nicht festgelegt; Hinweise zu
+(`src-tauri/build.rs`). Alle Rechte vorbehalten; siehe `LICENSE`. Hinweise zu
 Drittanbieter-Software stehen in `THIRD_PARTY_NOTICES.md`. Sicherheitsmeldungen
 stehen in `SECURITY.md`.
 
@@ -73,5 +73,5 @@ npm run tauri build
 
 The Google OAuth client for release builds is not stored in the repository. The
 build reads it from the environment or from a file outside the repository
-(`src-tauri/build.rs`). A project license has not been chosen yet; third-party
-notices are in `THIRD_PARTY_NOTICES.md`. For security reports, see `SECURITY.md`.
+(`src-tauri/build.rs`). All rights reserved; see `LICENSE`. Third-party notices
+are in `THIRD_PARTY_NOTICES.md`. For security reports, see `SECURITY.md`.
