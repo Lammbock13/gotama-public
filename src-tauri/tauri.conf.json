@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Gotama",
+  "mainBinaryName": "gotama",
+  "version": "0.1.10",
+  "identifier": "app.personalgoogledashboard.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Gotama",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 960,
+        "minHeight": 640,
+        "decorations": false,
+        "backgroundColor": "#0F0C13",
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "category": "Productivity",
+    "publisher": "MCWW <mcww13@gmail.com>",
+    "homepage": "https://gotama.pages.dev/",
+    "copyright": "Copyright (c) 2026 MCWW",
+    "shortDescription": "Google-Dienste in einer Oberfläche",
+    "longDescription": "Gotama führt Gmail, Google Kalender, Google Tasks, Google Drive und Google Docs mit einer Übersicht in einem einzigen Fenster zusammen. Die Anwendung läuft vollständig auf dem eigenen Rechner: Es gibt kein Hersteller-Backend und keine zentrale Kontoverwaltung. Die Anmeldung erfolgt direkt bei Google im Systembrowser über OAuth 2.0 mit PKCE, die Zugriffsschlüssel liegen im sicheren Speicher des Systems. Für Linux stehen DEB-Paket, AppImage und eine signierte Paketquelle bereit, Windows und macOS sind in Vorbereitung. Gotama ist ein eigenständiges Produkt der MCWW und kein offizielles Google-Produkt.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "languages": ["German", "English"]
+      }
+    },
+    "linux": {
+      "deb": {
+        "section": "utils",
+        "desktopTemplate": "linux/gotama.desktop",
+        "files": {
+          "/usr/share/metainfo/app.personalgoogledashboard.metainfo.xml": "linux/app.personalgoogledashboard.metainfo.xml"
+        }
+      }
+    }
+  }
+}

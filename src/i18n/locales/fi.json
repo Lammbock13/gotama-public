@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama käynnistyy …",
+    "skipToContent": "Siirry sisältöön",
+    "independentNote": "Itsenäinen tuote, ei Googlen tuote.",
+    "independentOfficialNote": "Itsenäinen tuote, ei virallinen Google-tuote."
+  },
+  "common": {
+    "connected": "Yhdistetty",
+    "disconnected": "Ei yhdistetty",
+    "active": "Aktiivinen",
+    "needsReauth": "Kirjautuminen vaaditaan",
+    "connectionChecking": "Yhteyttä tarkistetaan",
+    "waitingForBrowser": "Odotetaan selainta …",
+    "addProfile": "Lisää toinen profiili",
+    "toSettings": "Asetuksiin",
+    "googleAccount": "Google-tili",
+    "untitled": "Nimetön",
+    "loading": "Ladataan …",
+    "refresh": "Päivitä",
+    "retry": "Yritä uudelleen",
+    "cancel": "Peruuta",
+    "dismiss": "Piilota",
+    "unknown": "tuntematon",
+    "desktopOnlyTitle": "Vain työpöytäsovelluksessa",
+    "browserPreview": "Selainesikatselu",
+    "allowed": "Mitä Gotama saa tehdä",
+    "modified": "Muokattu {{date}}",
+    "back": "Takaisin"
+  },
+  "nav": {
+    "search": {
+      "label": "Haku",
+      "description": "Hae Gmailista, Google Kalenterista, Google Drivesta ja Google Tasksista"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Viestit Gmailista"
+    },
+    "calendar": {
+      "label": "Google Kalenteri",
+      "description": "Tapahtumat Google Kalenterista"
+    },
+    "tasks": {
+      "label": "Google Tasks",
+      "description": "Listat Google Tasks -palvelusta"
+    },
+    "drive": {
+      "label": "Google Drive",
+      "description": "Tiedostot Google Drivesta"
+    },
+    "docs": {
+      "label": "Google Docs",
+      "description": "Asiakirjat Google Docsista"
+    },
+    "settings": {
+      "label": "Asetukset",
+      "description": "Yhteys, tallennus ja sovelluksen tiedot"
+    }
+  },
+  "sidebar": {
+    "navigation": "Päänavigaatio",
+    "groups": {
+      "start": "Alku",
+      "google": "Google-palvelut",
+      "system": "Järjestelmä"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Google Kalenteri",
+    "tasks": "Google Tasks",
+    "drive": "Google Drive",
+    "docs": "Google Docs"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – hakuun",
+    "connectionManager": "Hallinnoi Google-yhteyttä",
+    "profile": {
+      "menuLabel": "Google-profiilit",
+      "title": "Google-profiilit",
+      "switch": "Vaihda profiilia",
+      "switchAria": "Vaihda profiilia {{account}}",
+      "switchFailed": "Vaihto ei onnistunut.",
+      "addFailed": "Profiilia ei voitu lisätä.",
+      "manage": "Hallinnoi profiileja"
+    }
+  },
+  "window": {
+    "controls": "Ikkunan hallinta",
+    "minimize": "Pienennä",
+    "minimizeLabel": "Pienennä ikkuna",
+    "maximize": "Suurenna",
+    "maximizeLabel": "Suurenna ikkuna",
+    "restore": "Palauta",
+    "restoreLabel": "Palauta ikkuna",
+    "close": "Sulje",
+    "closeLabel": "Sulje ikkuna"
+  },
+  "dialog": {
+    "close": "Sulje valintaikkuna"
+  },
+  "greeting": {
+    "morning": "Hyvää huomenta.",
+    "noon": "Hyvää päivää.",
+    "evening": "Hyvää iltaa."
+  },
+  "scopes": {
+    "tasks": "Google Tasks",
+    "gmailModify": "Gmail (luku ja hallinta)",
+    "gmailSend": "Gmail (lähetys)",
+    "calendarEvents": "Google Kalenteri (tapahtumat)",
+    "calendarList": "Google Kalenteri (luettelo)",
+    "driveFile": "Google Drive (valitut tiedostot)",
+    "driveReadonly": "Google Drive (luku)",
+    "documents": "Google Docs (luku ja muokkaus)",
+    "account": "Tilin osoite"
+  },
+  "storage": {
+    "backends": {
+      "system": "Järjestelmän suojattu tallennustila",
+      "windows": "Windowsin suojattu tallennustila",
+      "macos": "macOS-avainnippu",
+      "unsupported": "Käyttöjärjestelmää ei tueta"
+    },
+    "messages": {
+      "available": "Kirjautuminen voidaan tallentaa turvallisesti. Se säilyy vain tällä tietokoneella.",
+      "unavailable": "Suojattua tallennustilaa ei löytynyt. Gotama muistaa kirjautumisen vain sovelluksen sulkemiseen asti."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama ei tunne osoitettasi. Kirjautuminen koskee tiliä, jonka valitsit selaimessa.",
+      "emailConfirmed": "Kirjautunut Google-tilillä, jonka vahvistit selaimessa."
+    }
+  },
+  "errors": {
+    "internal": "Sovellus ei voinut suorittaa pyyntöä. Yritä uudelleen.",
+    "not_configured": "Kirjautuminen ei ole käytettävissä tässä ohjelmassa. Asenna Gotama uudelleen.",
+    "not_connected": "Google-tiliä ei ole yhdistetty. Yhdistä ensin tilisi.",
+    "storage_unavailable": "Tässä tietokoneessa ei ole suojattua tallennustilaa. Gotama muistaa kirjautumisen vain sovelluksen sulkemiseen asti.",
+    "needs_reauth": "Yhteys on vanhentunut tai peruutettu. Yhdistä tili uudelleen.",
+    "forbidden": "Google ei myöntänyt täyttä käyttöoikeutta. Kirjaudu uudelleen ja vahvista kaikki valintaruudut.",
+    "not_found": "Kohdetta ei ole enää olemassa. Lataa luettelo uudelleen.",
+    "rate_limited": "Google rajoittaa pyyntöjä tällä hetkellä. Yritä myöhemmin uudelleen.",
+    "network": "Googleen ei saada yhteyttä. Tarkista internetyhteys.",
+    "api_error": "Google vastasi pyyntöön virheellä.",
+    "invalid_response": "Googlen vastaus oli odottamaton. Mitään ei muutettu.",
+    "invalid_config": "Kirjautuminen ei ole käytettävissä tässä ohjelmassa. Asenna Gotama uudelleen.",
+    "timeout": "Kirjautumista ei saatu päätökseen. Selain suljettiin tai aika loppui.",
+    "consent_denied": "Suostumus peruutettiin. Yhteyttä ei muodostettu.",
+    "state_mismatch": "Googlen vastaus ei vastaa tätä kirjautumista. Yritä uudelleen.",
+    "cancelled": "Kirjautuminen peruutettiin. Voit yrittää uudelleen.",
+    "invalid_code": "Vahvistuskoodi on virheellinen tai vanhentunut. Aloita kirjautuminen uudelleen.",
+    "browser_open_failed": "Järjestelmän selainta ei voitu avata.",
+    "no_refresh_token": "Google ei vahvistanut kirjautumista pysyvästi. Kirjaudu uudelleen ja salli käyttöoikeus.",
+    "services_unverified": "Asennus ei ole vielä valmis: kaikkien palveluiden (Gmail, Google Kalenteri, Google Tasks, Google Drive ja Google Docs) on ensin vastattava onnistuneesti.",
+    "profile_not_found": "Tätä profiilia ei ole enää olemassa. Lataa luettelo uudelleen.",
+    "services_unavailable": "Ainakin yksi palvelu ei vastaa.",
+    "profiles_not_saveable": "Profiileja ei voida tallentaa.",
+    "setup_status_not_saveable": "Asennustilaa ei voida tallentaa.",
+    "setup_status_reset_failed": "Asennustilaa ei voitu nollata.",
+    "config_dir_not_writable": "Asetuskansioon ei voi kirjoittaa.",
+    "config_not_saveable": "Asetuksia ei voida tallentaa.",
+    "file_not_writable": "Tiedostoa ei voitu kirjoittaa.",
+    "invalid_auth_uri": "Valtuutusosoite on virheellinen.",
+    "login_aborted": "Kirjautuminen keskeytettiin.",
+    "callback_port_open_failed": "Paikallista callback-porttia ei voitu avata.",
+    "callback_port_unreadable": "Paikallista callback-porttia ei voitu lukea.",
+    "callback_port_not_ready": "Paikallista callback-porttia ei voitu valmistella.",
+    "callback_port_failed": "Paikallinen callback-portti ilmoitti virheen.",
+    "token_not_stored": "Suojatussa tallennustilassa ei ole tallennettua päivitystunnusta.",
+    "secure_storage_rejected": "Suojattu tallennustila hylkäsi pyynnön. Mitään ei tallennettu.",
+    "invalid_scale": "Tätä skaalausta ei ole olemassa.",
+    "invalid_language": "Tätä kieltä ei ole olemassa.",
+    "invalid_appearance": "Tätä ulkoasua ei ole olemassa.",
+    "invalid_accent": "Tämä korostusväri on virheellinen. Valitse väri muodossa #RRGGBB.",
+    "preference_not_saveable": "Asetusta ei voida tallentaa.",
+    "check_service_disabled": "Palvelu ei ole tällä hetkellä saatavilla. Yritä myöhemmin uudelleen.",
+    "check_reauth": "Yhteys on vanhentunut tai peruutettu. Kirjaudu uudelleen ja tarkista sen jälkeen palvelut.",
+    "check_scope_forbidden": "Google ei myöntänyt täyttä käyttöoikeutta palveluun {{service}}. Kirjaudu uudelleen ja vahvista kaikki valintaruudut.",
+    "check_forbidden": "Google kielsi pääsyn. Tarkista tilin oikeudet ja yritä uudelleen.",
+    "check_rate_limited": "Palvelu {{service}} rajoittaa pyyntöjä tällä hetkellä. Yritä myöhemmin uudelleen.",
+    "check_server_error": "Palvelu {{service}} ei vastaa juuri nyt (palvelinvirhe {{status}}). Yritä myöhemmin uudelleen.",
+    "check_api_error": "Pyyntö hylättiin virheellä {{status}}. Yritä myöhemmin uudelleen.",
+    "invalid_verifier": "PKCE-vahvistin on virheellinen.",
+    "task_title_required": "Tehtävällä on oltava otsikko.",
+    "task_title_too_long": "Otsikko on liian pitkä.",
+    "task_notes_too_long": "Muistiinpano on liian pitkä.",
+    "task_due_invalid": "Eräpäivä on annettava muodossa VVVV-KK-PP.",
+    "task_list_invalid": "Tehtäväluettelo on virheellinen.",
+    "task_invalid": "Tehtävä on virheellinen.",
+    "task_notes_invalid": "Muistiinpano on virheellinen.",
+    "nothing_changed": "Mitään ei muutettu.",
+    "query_invalid": "Haku ei ole kelvollinen. Kirjoita lyhyempi hakusana.",
+    "mail_action_invalid": "Toiminto ei ole sallittu tälle viestille.",
+    "mail_subject_invalid": "Aihe ei ole kelvollinen.",
+    "mail_body_too_long": "Viesti on liian pitkä.",
+    "mail_recipient_invalid": "Anna vähintään yksi kelvollinen vastaanottaja.",
+    "attachment_too_large": "Liite on liian suuri ladattavaksi.",
+    "calendar_range_invalid": "Valittu ajanjakso ei ole kelvollinen.",
+    "drive_folder_invalid": "Kansio ei ole kelvollinen.",
+    "file_is_folder": "Tämä on kansio, ei tiedosto.",
+    "file_too_large": "Tiedosto on liian suuri ladattavaksi.",
+    "doc_complex": "Asiakirja sisältää taulukoita tai upotettuja objekteja. Sitä ei voi muokata täällä.",
+    "doc_too_long": "Asiakirja on liian pitkä muokattavaksi.",
+    "download_failed": "Tiedostoa ei voitu tallentaa.",
+    "doc_title_required": "Asiakirja tarvitsee otsikon.",
+    "doc_title_too_long": "Otsikko on liian pitkä."
+  },
+  "search": {
+    "eyebrow": "Hae kaikesta",
+    "title": "Haku",
+    "description": "Gmail, Google Kalenteri, Google Drive ja Google Tasks yhdessä paikassa. Ctrl+K avaa haun mistä tahansa näkymästä, Esc palaa takaisin.",
+    "placeholder": "Hae Gmailista, Google Kalenterista, Google Drivesta ja Google Tasksista",
+    "loadingLabel": "Tietoja ladataan",
+    "loadFailed": "Hakua ei voitu ladata.",
+    "browserOnly": "Haku lukee Google-tietojasi. Selainesikatselussa se ei hae mitään.",
+    "disconnected": "Haku vaatii, että Gotama on yhdistetty Google-tiliisi.",
+    "empty": {
+      "title": "Mitä etsit?",
+      "text_one": "Kirjoita ylhäällä hakusana. Haettavana on {{formattedCount}} kohde palveluista Gmail, Google Kalenteri, Google Drive ja Google Tasks.",
+      "text_other": "Kirjoita ylhäällä hakusana. Haettavana on {{formattedCount}} kohdetta palveluista Gmail, Google Kalenteri, Google Drive ja Google Tasks.",
+      "text_few": "Kirjoita ylhäällä hakusana. Haettavana on {{formattedCount}} kohdetta palveluista Gmail, Google Kalenteri, Google Drive ja Google Tasks.",
+      "text_many": "Kirjoita ylhäällä hakusana. Haettavana on {{formattedCount}} kohdetta palveluista Gmail, Google Kalenteri, Google Drive ja Google Tasks."
+    },
+    "noResults": {
+      "title": "Ei osumia",
+      "text": "Mikään kohde ei vastaa hakua ”{{query}}”. Kokeile lyhyempää sanaa."
+    },
+    "summary_one": "{{formattedCount}} osuma haulle ”{{query}}”",
+    "summary_other": "{{formattedCount}} osumaa haulle ”{{query}}”",
+    "summary_few": "{{formattedCount}} osumaa haulle ”{{query}}”",
+    "summary_many": "{{formattedCount}} osumaa haulle ”{{query}}”",
+    "groupHits_one": "{{formattedCount}} osuma",
+    "groupHits_other": "{{formattedCount}} osumaa",
+    "groupHits_few": "{{formattedCount}} osumaa",
+    "groupHits_many": "{{formattedCount}} osumaa",
+    "noSubject": "(ei aihetta)",
+    "unknownSender": "Tuntematon lähettäjä",
+    "fileKind": {
+      "docs": "Google Docs",
+      "sheets": "Google Sheets",
+      "slides": "Google Slides",
+      "folder": "Kansio",
+      "file": "Tiedosto"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Google Kalenteri",
+    "title": "Google Kalenteri",
+    "description": "Kuukausi, viikko ja päivä näkyvissä. Tapahtumat Google Kalenterista yhdessä paikassa.",
+    "view": "Näkymä",
+    "month": "Kuukausi",
+    "week": "Viikko",
+    "day": "Päivä",
+    "previousMonth": "Edellinen kuukausi",
+    "nextMonth": "Seuraava kuukausi",
+    "today": "Tänään",
+    "hint": "Löydät Google Kalenterin tapahtumat hausta.",
+    "events": "Tapahtumat",
+    "empty": {
+      "title": "Ei tapahtumia",
+      "text": "Valitulla jaksolla ei ole tapahtumia."
+    },
+    "weekdays": {
+      "monday": "Ma",
+      "tuesday": "Ti",
+      "wednesday": "Ke",
+      "thursday": "To",
+      "friday": "Pe",
+      "saturday": "La",
+      "sunday": "Su"
+    },
+    "disconnected": "Yhdistä Google-tili nähdäksesi tapahtumasi.",
+    "loadFailed": "Kalenteria ei voitu ladata.",
+    "loadingLabel": "Ladataan tapahtumia",
+    "previous": "Edellinen jakso",
+    "next": "Seuraava jakso",
+    "calendars": "Kalenterit",
+    "noCalendars": "Ei näkyviä kalentereita.",
+    "more": "{{count}} lisää",
+    "allDay": "Koko päivä",
+    "closeDetails": "Sulje",
+    "details": {
+      "time": "Aika",
+      "calendar": "Kalenteri",
+      "location": "Paikka",
+      "description": "Kuvaus"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Lue ja hae Gmailin viestejä. Erilliset sarakkeet kansioille, luettelolle ja sisällölle.",
+    "foldersTitle": "Kansiot",
+    "folders": {
+      "inbox": "Saapuneet",
+      "sent": "Lähetetyt",
+      "drafts": "Luonnokset",
+      "archive": "Arkisto",
+      "spam": "Roskaposti",
+      "trash": "Roskakori",
+      "all": "Kaikki viestit"
+    },
+    "unread": "Lukemattomat",
+    "back": "Takaisin",
+    "search": "Hae viestejä",
+    "filter": "Suodatin",
+    "all": "Kaikki",
+    "empty": {
+      "title": "Ei viestejä",
+      "text": "Tässä kansiossa ei ole viestejä.",
+      "search": "Viestejä ei löytynyt. Tarkista haku tai kansio."
+    },
+    "reader": {
+      "title": "Viestiä ei ole avattu",
+      "text": "Viestin sisältö näkyy tässä rauhallisella lukuleveydellä."
+    },
+    "compose": "Kirjoita",
+    "composeTitle": "Uusi viesti",
+    "actionsMenu": "Toiminnot",
+    "replyTitle": "Vastaa",
+    "forwardTitle": "Välitä",
+    "fields": {
+      "from": "Lähettäjä",
+      "to": "Vastaanottaja",
+      "cc": "Kopio",
+      "date": "Päivämäärä",
+      "subject": "Aihe",
+      "body": "Viesti"
+    },
+    "send": "Lähetä",
+    "sending": "Lähetetään …",
+    "sent": "Viesti lähetetty.",
+    "sendFailed": "Viestiä ei voitu lähettää.",
+    "disconnected": "Yhdistä Google-tili nähdäksesi postilaatikkosi.",
+    "loadFailed": "Viestejä ei voitu ladata.",
+    "loadingLabel": "Ladataan viestejä",
+    "detailLoadFailed": "Viestiä ei voitu ladata.",
+    "loadMore": "Lataa lisää",
+    "noSubject": "(ei aihetta)",
+    "attachments": "Liitteet",
+    "download": "Lataa",
+    "actions": {
+      "reply": "Vastaa",
+      "forward": "Välitä",
+      "markRead": "Merkitse luetuksi",
+      "markUnread": "Merkitse lukemattomaksi",
+      "archive": "Arkistoi",
+      "trash": "Poista",
+      "restore": "Palauta",
+      "replyAll": "Vastaa kaikille",
+      "spam": "Merkitse roskapostiksi",
+      "notSpam": "Ei roskapostia",
+      "moveInbox": "Siirrä saapuneisiin"
+    },
+    "searchScope": "Hakualue",
+    "searchInFolder": "Kansiossa",
+    "searchEverywhere": "Kaikkialta"
+  },
+  "drive": {
+    "eyebrow": "Google Drive",
+    "title": "Google Drive",
+    "description": "Kansiot, asiakirjat ja viimeksi muokatut tiedostot Google Drivessa. Google Docs -tiedostot tunnistetaan ja näytetään erikseen.",
+    "myStorage": "Oma tallennustila",
+    "googleDocs": "Google Docs",
+    "search": "Hae tiedostoja",
+    "view": "Näkymä",
+    "list": "Luettelo",
+    "grid": "Ruudukko",
+    "columns": {
+      "name": "Nimi",
+      "modified": "Muokattu",
+      "size": "Koko"
+    },
+    "empty": {
+      "title": "Ei tiedostoja",
+      "text": "Tässä kansiossa ei ole tiedostoja."
+    },
+    "loadFailed": "Tiedostoja ei voitu ladata.",
+    "loadingLabel": "Ladataan tiedostoja",
+    "loadMore": "Lataa lisää",
+    "disconnected": "Yhdistä Google-tili nähdäksesi tiedostosi.",
+    "noResults": {
+      "title": "Ei tuloksia",
+      "text": "Tiedostoja ei löytynyt. Tarkista haku."
+    },
+    "preview": {
+      "title": "Esikatselu",
+      "loading": "Ladataan esikatselua …",
+      "unavailable": "Tälle tiedostotyypille ei ole tekstiesikatselua. Voit ladata tiedoston.",
+      "failed": "Esikatselua ei voitu ladata.",
+      "zoomIn": "Lähennä",
+      "zoomOut": "Loitonna",
+      "zoomReset": "Alkuperäinen koko",
+      "fullscreen": "Koko näyttö",
+      "exitFullscreen": "Poistu koko näytöstä",
+      "page": "Sivu {{current}} / {{total}}",
+      "previousPage": "Edellinen sivu",
+      "nextPage": "Seuraava sivu",
+      "pdfUnavailable": "PDF-esikatselu ei ole käytettävissä tällä laitteella. Voit ladata tiedoston."
+    },
+    "download": "Lataa",
+    "downloading": "Ladataan …",
+    "downloadFailed": "Tiedostoa ei voitu ladata.",
+    "openInDocs": "Avaa asiakirja",
+    "breadcrumb": "Polku",
+    "downloadSaved": "Tallennettu: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Google Docs",
+    "title": "Google Docs",
+    "description": "Google Docs -asiakirjat Google Drivesta.",
+    "loadFailed": "Google Docs -asiakirjoja ei voitu ladata.",
+    "browserOnly": "Google Docs lukee Google Docs -tiedostoja Google Driven kautta. Selainesikatselussa tilitietoja ei ladata.",
+    "loadingLabel": "Ladataan Google Docs -asiakirjoja",
+    "disconnected": "Yhdistä Google-tili, jotta näet Google Docs -asiakirjasi.",
+    "empty": {
+      "title": "Ei Google Docs -asiakirjoja",
+      "text": "Google Driven viimeksi muokatuissa tiedostoissa ei ole Google Docs -asiakirjaa. Täydellisen tiedostoluettelon näet Google Drivesta."
+    },
+    "toDrive": "Google Driveen",
+    "count_one": "{{formattedCount}} asiakirja",
+    "count_other": "{{formattedCount}} asiakirjaa",
+    "count_few": "{{formattedCount}} asiakirjaa",
+    "count_many": "{{formattedCount}} asiakirjaa",
+    "unnamed": "Nimetön",
+    "documents": "Asiakirjat",
+    "edit": "Muokkaa",
+    "save": "Tallenna",
+    "saving": "Tallennetaan …",
+    "saveFailed": "Asiakirjaa ei voitu tallentaa.",
+    "editableHint": "Lue ja muokkaa",
+    "readOnlyHint": "Vain luku",
+    "editNote": "Muokkaa tekstiä yksinkertaisina kappaleina. Muotoilu, kuten lihavointi tai luettelot, poistetaan tallennettaessa.",
+    "complex": "Asiakirja sisältää taulukoita tai upotettuja objekteja. Sitä voi vain lukea täällä.",
+    "emptyDocument": {
+      "title": "Tyhjä asiakirja",
+      "text": "Asiakirjassa ei ole vielä tekstiä."
+    },
+    "search": "Hae asiakirjoja",
+    "newDocument": "Uusi asiakirja",
+    "newDocumentTitle": "Uusi asiakirja",
+    "titleLabel": "Otsikko",
+    "titlePlaceholder": "Asiakirjan otsikko",
+    "create": "Luo",
+    "creating": "Luodaan …",
+    "createFailed": "Asiakirjaa ei voitu luoda.",
+    "clearSearch": "Tyhjennä haku",
+    "noResults": {
+      "title": "Ei tuloksia",
+      "text": "Asiakirjoja ei löytynyt. Tarkista haku."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Google Tasks",
+    "title": "Google Tasks",
+    "description": "Omat listasi Google Tasks -palvelussa: luo, muokkaa, merkitse tehdyksi ja poista.",
+    "working": "Työskentelee …",
+    "titleRequired": "Tehtävällä on oltava otsikko.",
+    "disconnected": {
+      "title": "Google-tiliä ei ole yhdistetty",
+      "text": "Yhdistä tilisi asetuksissa. Sen jälkeen tässä näkyvät vain oman tilisi Google Tasks -listat."
+    },
+    "lists": "Listat",
+    "reloadLists": "Lataa uudelleen",
+    "reloadListsLabel": "Lataa listat uudelleen",
+    "listsLoadFailed": "Listoja ei voitu ladata.",
+    "noLists": "Tilillä ei näy yhtään listaa.",
+    "railFoot": "Suoraan Google Tasks -palvelusta",
+    "openCount_one": "{{formattedCount}} avoin tehtävä",
+    "openCount_other": "{{formattedCount}} avointa tehtävää",
+    "openCount_few": "{{formattedCount}} avointa tehtävää",
+    "openCount_many": "{{formattedCount}} avointa tehtävää",
+    "filter": "Tehtäväsuodatin",
+    "open": "Avoimet",
+    "withCompleted": "Sisältää valmiit",
+    "newTask": "Uusi tehtävä",
+    "discardNewLabel": "Hylkää uusi tehtävä",
+    "discard": "Hylkää",
+    "fields": {
+      "title": "Otsikko",
+      "titlePlaceholder": "Mitä pitää tehdä?",
+      "due": "Eräpäivä",
+      "notes": "Muistiinpano",
+      "notesPlaceholder": "Valinnainen"
+    },
+    "saveTask": "Tallenna tehtävä",
+    "saveChanges": "Tallenna muutokset",
+    "loadingLabel": "Tehtäviä ladataan",
+    "empty": {
+      "all": {
+        "title": "Ei tehtäviä tässä listassa",
+        "text": "Tässä listassa ei ole tehtäviä."
+      },
+      "open": {
+        "title": "Ei avoimia tehtäviä",
+        "text": "Kaikki on tehty. Luo uusia tehtäviä kohdasta ”Uusi tehtävä”."
+      }
+    },
+    "addTask": "Luo tehtävä",
+    "aria": {
+      "reopen": "Avaa tehtävä ”{{title}}” uudelleen",
+      "complete": "Merkitse tehtävä ”{{title}}” tehdyksi",
+      "edit": "Muokkaa tehtävää ”{{title}}”",
+      "delete": "Poista tehtävä ”{{title}}”"
+    },
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "overdue": "Myöhässä {{date}}",
+    "due": "Eräpäivä {{date}}",
+    "noDue": "Ei eräpäivää",
+    "done": "Valmis",
+    "deleteDialog": {
+      "title": "Poistetaanko tehtävä?",
+      "text": "”{{title}}” poistetaan pysyvästi listasta ”{{list}}”.",
+      "defaultList": "luettelo"
+    }
+  },
+  "settings": {
+    "title": "Asetukset",
+    "description": "Ulkoasu, Google-profiilit, suojattu tallennustila ja tietoja sovelluksesta.",
+    "actionFailed": "Toiminto epäonnistui.",
+    "scaleSaveFailed": "Skaalausta ei voitu tallentaa.",
+    "setupOpenFailed": "Ohjattua asennusta ei voitu avata.",
+    "browserBanner": "Google-yhteys, profiilit ja tallennettu skaalaus toimivat vain työpöytäsovelluksessa. Tämä sivu ei näytä tallennettua tilaa.",
+    "reauth": {
+      "title": "Yhteys vanhentunut",
+      "text": "Aktiivisen profiilin yhteys on vanhentunut tai peruutettu. Yhdistä tili uudelleen, jotta voit jatkaa Google-palveluiden käyttöä."
+    },
+    "scale": {
+      "label": "Skaalaus",
+      "compact": "Kompakti",
+      "standard": "Vakio",
+      "large": "Suuri",
+      "xlarge": "Erittäin suuri"
+    },
+    "appearance": {
+      "title": "Ulkoasu",
+      "hint": "Värit ja korostus",
+      "note": "Valinta tulee voimaan heti ja säilyy uudelleenkäynnistyksen jälkeen.",
+      "label": "Teema",
+      "standard": "Vakio",
+      "dark": "Tumma",
+      "light": "Vaalea",
+      "custom": "Oma väri",
+      "accentLabel": "Korostusväri",
+      "accentNote": "Painikkeiden, valinnan ja kohdistuksen väri. Tekstin väri säätyy automaattisesti, jotta kontrasti pysyy luettavana."
+    },
+    "language": {
+      "title": "Kieli",
+      "hint": "Näyttökieli",
+      "label": "Näyttökieli",
+      "note": "Valinta tulee heti voimaan koko sovelluksessa ja pysyy tallennettuna.",
+      "ariaLabel": "Kieli",
+      "saveFailed": "Kieltä ei voitu tallentaa."
+    },
+    "messages": {
+      "connectedPersistent": "Tili yhdistetty. Kirjautuminen on tämän tietokoneen suojatussa tallennustilassa.",
+      "connectedSession": "Tili yhdistetty tätä istuntoa varten. Tässä tietokoneessa ei ole suojattua tallennustilaa.",
+      "profileAdded": "Profiili {{email}} lisätty ja aktivoitu.",
+      "profileAddedGeneric": "Toinen profiili lisätty ja aktivoitu.",
+      "profileSwitched": "Aktiivinen profiili: {{email}}.",
+      "profileSwitchedGeneric": "Profiili vaihdettu.",
+      "verifyOk": "Kaikki palvelut vastaavat: Gmail, Google Kalenteri, Google Tasks, Google Drive ja Google Docs.",
+      "disconnectedRevoked": "Tili irrotettu. Käyttöoikeus peruutettiin Googlessa.",
+      "disconnectedWarning": "Tili irrotettu. Huomautus: {{warning}}",
+      "disconnectedNone": "Tili irrotettu. Tallennettua kirjautumista ei ollut."
+    },
+    "profiles": {
+      "title": "Profiilit",
+      "hint": "Google-tilit",
+      "empty": "Yhtään Google-tiliä ei ole vielä yhdistetty. Ensiasennus tai alla oleva painike luo ensimmäisen profiilin.",
+      "metaPersistent": " · oma merkintä suojatussa tallennustilassa",
+      "metaSession": " · vain tämä istunto",
+      "switching": "Vaihdetaan …",
+      "switch": "Vaihda",
+      "note": "Lisättäessä Google-kirjautuminen avautuu selaimeen. Siellä voit valita toisen Google-tilin. Jokaisella profiililla on omat tunnuksensa ja omat tietonsa; Gmailin, Google Kalenterin, Google Tasks -palvelun ja Google Driven tietoja ei sekoiteta profiilien kesken."
+    },
+    "connection": {
+      "title": "Google-yhteys",
+      "activeProfile": "Aktiivinen profiili",
+      "activeAccount": "Aktiivinen tili",
+      "accountFallback": "Sovellus toimii ainoastaan omalla Google-tililläsi.",
+      "connectedSince": "Yhdistetty {{date}} lähtien",
+      "addressForDisplay": " · osoite vain näyttöä varten",
+      "reconnect": "Yhdistä uudelleen",
+      "connect": "Yhdistä tili",
+      "verifying": "Tarkistetaan …",
+      "verify": "Tarkista yhteys",
+      "disconnecting": "Irrotetaan …",
+      "disconnectProfile": "Irrota tämä profiili",
+      "note": "Yhdistettäessä kirjautuminen avautuu selaimeen. Gotama ei näe salasanaasi. Käyttöoikeutta pyydetään Gmailiin (luku, hallinta, lähetys), Google Kalenteriin (tapahtumat ja kalenteriluettelo), Google Tasks -palveluun, Google Driveen (valitut tiedostot ja luku) sekä Google Docsiin (luku ja muokkaus).",
+      "persistent": "Tallennettu pysyvästi",
+      "sessionOnly": "Vain tämä istunto"
+    },
+    "setup": {
+      "title": "Ensiasennus",
+      "hint": "Ohjattu avustaja",
+      "restartTitle": "Käynnistä avustaja uudelleen",
+      "restartText": "Avustaja käy vielä kerran läpi Google-kirjautumisen. Nykyiset profiilit säilyvät sen ajan.",
+      "opening": "Avataan …",
+      "restart": "Käynnistä asennus uudelleen"
+    },
+    "storage": {
+      "title": "Suojattu tallennustila",
+      "hint": "Järjestelmän avainnippu",
+      "management": "Avainten hallinta",
+      "text": "Kirjautumiset ovat ainoastaan järjestelmän suojatussa tallennustilassa. Jokaisella profiililla on siellä oma merkintänsä. Tallennusta ei ole selväkielisenä eikä selaimessa.",
+      "unavailable": "Ei käytettävissä",
+      "status": "Tila",
+      "statusBrowser": "Natiivi kerros ilmoittaa tallennustilan tilan vain työpöytäsovelluksessa.",
+      "unavailableNote": "Ilman suojattua tallennustilaa yhteys on voimassa vain sovelluksen sulkemiseen asti. Useat profiilit tarvitsevat suojatun tallennustilan."
+    },
+    "about": {
+      "title": "Tietoja Gotamasta",
+      "version": "Versio {{version}}",
+      "platform": "Alusta",
+      "platformDesktop": "Työpöytä",
+      "scope": "Laajuus",
+      "scopeValue": "Gmail, Google Kalenteri, Google Tasks, Google Drive ja Google Docs",
+      "dataPath": "Tietoreitti",
+      "dataPathValue": "Suoraan Googleen",
+      "note": "Sovellus käyttää kirjoitusoikeuksia Gmailiin, Google Kalenteriin, Google Tasks -palveluun, Google Docsiin ja valittuihin tiedostoihin Google Drivessa. Sovellus ei siirrä tietoja omille palvelimilleen. Kaikki pyynnöt menevät suoraan Googlelle. Google-palveluiden tavaramerkit osoittavat vain kyseisen palvelun. Itsenäinen tuote, ei virallinen Google-tuote."
+    },
+    "disconnectDialog": {
+      "title": "Irrotetaanko profiili?",
+      "textWithEmail": "Käyttöoikeus tilille {{email}} perutaan Googlessa ja poistetaan tästä tietokoneesta. Tehtävät eivät ole sen jälkeen näkyvissä tässä profiilissa ennen kuin yhdistät uudelleen.",
+      "textGeneric": "Käyttöoikeus perutaan Googlessa ja poistetaan tästä tietokoneesta. Tehtävät eivät ole sen jälkeen näkyvissä ennen kuin yhdistät uudelleen.",
+      "confirm": "Irrota profiili",
+      "hint": "Google-tilisi pysyy muuttumattomana. Vain tämän profiilin käyttöoikeus poistetaan Gotamasta. Muut profiilit säilyvät."
+    }
+  },
+  "setup": {
+    "languageLabel": "Kieli",
+    "progressLabel": "Asennuksen vaiheet",
+    "stepOf": "Vaihe {{current}} / {{total}}",
+    "checkingTitle": "Tarkistetaan palveluita",
+    "steps": {
+      "welcome": "Tervetuloa",
+      "login": "Kirjaudu",
+      "done": "Valmis"
+    },
+    "browserOnly": "Kirjautuminen vaatii työpöytäsovelluksen. Selainesikatselussa tiliä ei yhdistetä.",
+    "errors": {
+      "checksFailed": "Palveluiden tarkistus ei onnistunut. Yritä uudelleen.",
+      "loginFailed": "Kirjautuminen ei onnistunut. Yritä uudelleen.",
+      "finishFailed": "Asennusta ei voitu viimeistellä."
+    },
+    "step1": {
+      "title": "Tervetuloa Gotamaan",
+      "lead": "Gotama näyttää Gmailin, Google Kalenterin, Google Tasks -palvelun ja tiedostot yhdessä paikassa. Kaikki pysyy tällä tietokoneella.",
+      "point1": "Paina painiketta ja kirjaudu Googleen.",
+      "point2": "Gotama ei näe salasanaasi koskaan. Kirjautuminen tapahtuu selaimessa.",
+      "point3": "Voit irrottaa yhteyden milloin tahansa.",
+      "note": "Tämä kestää noin minuutin. Tarvitset vain Google-tilisi.",
+      "start": "Aloitetaan"
+    },
+    "step2": {
+      "title": "Kirjaudu Googlella",
+      "lead": "Selaimesi avautuu. Valitse siellä Google-tilisi ja vahvista käyttöoikeus. Sen jälkeen palaat tänne.",
+      "waitingTitle": "Odotetaan vahvistusta selaimessa …",
+      "waitingText": "Valitse tilisi ja napsauta ”Salli”. Voit peruuttaa milloin tahansa.",
+      "checkingWaitTitle": "Tarkistetaan palveluita …",
+      "checkingWaitText": "Gotama testaa Gmailin, Google Kalenterin, Google Tasks -palvelun, Google Driven ja Google Docsin oikealla pyynnöllä.",
+      "checkErrorTitle": "Tarkistus ei onnistu",
+      "failedTitle": "Asennus ei ole vielä valmis",
+      "failedText": "Ainakin yksi palvelu ei vastaa. Korjaa alla olevat kohdat ja tarkista sen jälkeen uudelleen.",
+      "checkOk": ": vastaa.",
+      "loginErrorTitle": "Tämä ei onnistunut",
+      "note": "Gotama pyytää käyttöoikeutta Gmailiin, Google Kalenteriin, Google Tasks -palveluun, Google Driveen ja Google Docsiin. Sovellus ei näe salasanaasi koskaan.",
+      "waitingHint": "Sovellus odottaa Googlea.",
+      "cancelling": "Peruutetaan …",
+      "checkingHint": "Palveluita tarkistetaan …",
+      "retry": "Tarkista uudelleen",
+      "relogin": "Kirjaudu uudelleen",
+      "tryAgain": "Yritä uudelleen",
+      "loginButton": "Kirjaudu Googlella"
+    },
+    "step3": {
+      "title": "Yhdistetty",
+      "lead": "Kaikki palvelut vastaavat. Gotama on valmis, sinun ei tarvitse tehdä mitään muuta.",
+      "account": "Tili",
+      "yourAccount": "Google-tilisi",
+      "allowedText": "Gmail (luku, hallinta, lähetys), Google Kalenteri (tapahtumat ja kalenteriluettelo), Google Tasks (hallinta), Google Drive (valitut tiedostot ja luku) ja Google Docs (luku ja muokkaus).",
+      "storage": "Missä se säilyy",
+      "storagePersistent": "Kirjautuminen on tämän tietokoneen suojatussa tallennustilassa. Mitään ei mene palvelimellemme.",
+      "storageSession": "Kirjautuminen on voimassa vain sovelluksen sulkemiseen asti. Tässä tietokoneessa ei ole suojattua tallennustilaa.",
+      "note": "Voit irrottaa yhteyden milloin tahansa asetuksissa.",
+      "closing": "Viimeistellään …",
+      "finish": "Valmis"
+    }
+  }
+}

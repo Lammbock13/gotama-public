@@ -1,0 +1,77 @@
+name: macOS-Build
+
+# Erzeugt den macOS-Installer (DMG, universal für Intel und Apple Silicon) auf
+# einem GitHub-macOS-Rechner. Signatur und Notarisierung fehlen noch; ohne Apple
+# Developer ID blockiert Gatekeeper den ersten Start.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    name: Tauri-Bundle (macOS universal)
+    runs-on: macos-15-intel
+    permissions:
+      contents: read
+    steps:
+      - name: Quellen laden
+        uses: actions/checkout@v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Rust einrichten
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Abhängigkeiten installieren
+        run: npm ci --no-audit --no-fund
+
+      - name: Typprüfung und Frontend-Build
+        run: npm run build
+
+      - name: Sicherheitsprüfung
+        run: npm run check:security
+
+      - name: Desktop-Bundle bauen
+        run: npm run tauri build -- --target universal-apple-darwin --bundles dmg
+
+      - name: Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: gotama-macos
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+
+  release:
+    name: Release-Anhang (nur bei Tag)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: dmg
+    runs-on: ubuntu-latest
+    # Schreibrechte nur hier: der Bau-Job bleibt lesend.
+    permissions:
+      contents: write
+    steps:
+      - name: Artefakt laden
+        uses: actions/download-artifact@v4
+        with:
+          name: gotama-macos
+          path: dist-macos
+
+      - name: Installer an das Release anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "Gotama $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist-macos/*.dmg --clobber

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name={{name}}
+GenericName=Google-Dienste
+Comment={{comment}}
+Exec={{exec}}{{exec_arg}}
+Icon={{icon}}
+Terminal=false
+Categories=Office;
+Keywords=Google;Mail;Kalender;Aufgaben;Drive;Docs;Dashboard;
+StartupNotify=true
+StartupWMClass=gotama

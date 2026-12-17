@@ -1,0 +1,67 @@
+# Umgebungsvariablen und Geheimnisse
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+build/
+coverage/
+.cache/
+
+# Rust / Tauri
+src-tauri/target/
+# Android-Projekt (gen/android) ist für Icon, Manifest und OAuth-Rücksprung
+# versioniert; nur die erzeugten Schemas bleiben außen vor.
+src-tauri/gen/schemas/
+target/
+*.deb
+*.AppImage
+*.AppImage.zsync
+*.rpm
+*.dmg
+*.msi
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# Editor und Betriebssystem
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Lokale Google-Anbindung: niemals ins Repository
+# Importierte OAuth-Client-Konfiguration und Verbindungsmetadaten
+.secrets/
+**/oauth-client.json
+**/product-client.json
+**/connection.json
+**/client_secret*.json
+**/google-tasks-token.json
+
+# Ausgabe der Paketquelle (scripts/build-apt-repo.sh)
+dist-apt/
+
+# Landing-Page: Installer werden beim Deploy aus dist-apt/downloads/ kopiert
+landing/downloads/

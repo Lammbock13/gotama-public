@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama se spouští …",
+    "skipToContent": "Přeskočit na obsah",
+    "independentNote": "Nezávislý produkt, není produktem Google.",
+    "independentOfficialNote": "Samostatný produkt, není oficiálním produktem Google."
+  },
+  "common": {
+    "connected": "Připojeno",
+    "disconnected": "Nepřipojeno",
+    "active": "Aktivní",
+    "needsReauth": "Vyžadováno přihlášení",
+    "connectionChecking": "Kontrola připojení",
+    "waitingForBrowser": "Čeká se na prohlížeč …",
+    "addProfile": "Přidat další profil",
+    "toSettings": "Přejít do nastavení",
+    "googleAccount": "Účet Google",
+    "untitled": "Bez názvu",
+    "loading": "Načítání …",
+    "refresh": "Obnovit",
+    "retry": "Zkusit znovu",
+    "cancel": "Zrušit",
+    "dismiss": "Skrýt",
+    "unknown": "neznámé",
+    "desktopOnlyTitle": "Pouze v desktopové aplikaci",
+    "browserPreview": "Náhled v prohlížeči",
+    "allowed": "Co Gotama smí",
+    "modified": "Změněno {{date}}",
+    "back": "Zpět"
+  },
+  "nav": {
+    "search": {
+      "label": "Hledat",
+      "description": "Prohledat Gmail, Kalendář Google, Disk Google a Úkoly Google"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Zprávy z Gmailu"
+    },
+    "calendar": {
+      "label": "Kalendář Google",
+      "description": "Události z Kalendáře Google"
+    },
+    "tasks": {
+      "label": "Úkoly Google",
+      "description": "Seznamy z Úkolů Google"
+    },
+    "drive": {
+      "label": "Disk Google",
+      "description": "Soubory z Disku Google"
+    },
+    "docs": {
+      "label": "Dokumenty Google",
+      "description": "Dokumenty z Dokumentů Google"
+    },
+    "settings": {
+      "label": "Nastavení",
+      "description": "Připojení, úložiště a informace o aplikaci"
+    }
+  },
+  "sidebar": {
+    "navigation": "Hlavní navigace",
+    "groups": {
+      "start": "Start",
+      "google": "Služby Google",
+      "system": "Systém"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Kalendář Google",
+    "tasks": "Úkoly Google",
+    "drive": "Disk Google",
+    "docs": "Dokumenty Google"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – přejít na hledání",
+    "connectionManager": "Spravovat připojení Google",
+    "profile": {
+      "menuLabel": "Profily Google",
+      "title": "Profily Google",
+      "switch": "Přepnout profil",
+      "switchAria": "Přepnout profil {{account}}",
+      "switchFailed": "Přepnutí se nezdařilo.",
+      "addFailed": "Profil se nepodařilo přidat.",
+      "manage": "Spravovat profily"
+    }
+  },
+  "window": {
+    "controls": "Ovládání okna",
+    "minimize": "Minimalizovat",
+    "minimizeLabel": "Minimalizovat okno",
+    "maximize": "Maximalizovat",
+    "maximizeLabel": "Maximalizovat okno",
+    "restore": "Obnovit",
+    "restoreLabel": "Obnovit okno",
+    "close": "Zavřít",
+    "closeLabel": "Zavřít okno"
+  },
+  "dialog": {
+    "close": "Zavřít dialog"
+  },
+  "greeting": {
+    "morning": "Dobré ráno.",
+    "noon": "Dobrý den.",
+    "evening": "Dobrý večer."
+  },
+  "scopes": {
+    "tasks": "Úkoly Google",
+    "gmailModify": "Gmail (čtení a správa)",
+    "gmailSend": "Gmail (odesílání)",
+    "calendarEvents": "Kalendář Google (události)",
+    "calendarList": "Kalendář Google (seznam)",
+    "driveFile": "Disk Google (vybrané soubory)",
+    "driveReadonly": "Disk Google (čtení)",
+    "documents": "Dokumenty Google (čtení a úpravy)",
+    "account": "Adresa účtu"
+  },
+  "storage": {
+    "backends": {
+      "system": "Zabezpečené úložiště systému",
+      "windows": "Zabezpečené úložiště Windows",
+      "macos": "Klíčenka macOS",
+      "unsupported": "Nepodporovaný operační systém"
+    },
+    "messages": {
+      "available": "Přihlášení lze bezpečně uložit. Nachází se pouze na tomto počítači.",
+      "unavailable": "Nebylo nalezeno bezpečné úložiště. Gotama si přihlášení zapamatuje jen do ukončení aplikace."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama nezná vaši adresu. Přihlášení platí pro účet, který jste vybrali v prohlížeči.",
+      "emailConfirmed": "Přihlášeno účtem Google, který jste potvrdili v prohlížeči."
+    }
+  },
+  "errors": {
+    "internal": "Aplikace nemohla požadavek provést. Zkuste to prosím znovu.",
+    "not_configured": "Přihlášení není v tomto programu dostupné. Nainstalujte Gotama znovu.",
+    "not_connected": "Není připojen žádný účet Google. Nejprve připojte svůj účet.",
+    "storage_unavailable": "Tento počítač nemá zabezpečené úložiště. Gotama si přihlášení zapamatuje jen do ukončení aplikace.",
+    "needs_reauth": "Připojení vypršelo nebo bylo zrušeno. Připojte účet znovu.",
+    "forbidden": "Google neudělil úplný přístup. Přihlaste se znovu a potvrďte všechna zaškrtávací políčka.",
+    "not_found": "Záznam už neexistuje. Načtěte seznam znovu.",
+    "rate_limited": "Google momentálně omezuje požadavky. Zkuste to později znovu.",
+    "network": "Google není dostupný. Zkontrolujte připojení k internetu.",
+    "api_error": "Google odpověděl na požadavek chybou.",
+    "invalid_response": "Odpověď Googlu byla neočekávaná. Nic se nezměnilo.",
+    "invalid_config": "Přihlášení není v tomto programu dostupné. Nainstalujte Gotama znovu.",
+    "timeout": "Přihlášení nebylo dokončeno. Prohlížeč byl zavřen nebo vypršel čas.",
+    "consent_denied": "Souhlas byl zrušen. Spojení nebylo navázáno.",
+    "state_mismatch": "Odpověď Googlu neodpovídá tomuto přihlášení. Zkuste to prosím znovu.",
+    "cancelled": "Přihlášení bylo zrušeno. Můžete to zkusit znovu.",
+    "invalid_code": "Potvrzovací kód je neplatný nebo vypršel. Spusťte přihlášení znovu.",
+    "browser_open_failed": "Systémový prohlížeč se nepodařilo otevřít.",
+    "no_refresh_token": "Google přihlášení trvale nepotvrdil. Přihlaste se znovu a povolte přístup.",
+    "services_unverified": "Nastavení ještě není dokončeno: nejprve musí všech pět služeb (Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google) úspěšně odpovědět.",
+    "profile_not_found": "Tento profil už neexistuje. Načtěte seznam znovu.",
+    "services_unavailable": "Alespoň jedna služba neodpovídá.",
+    "profiles_not_saveable": "Profily nelze uložit.",
+    "setup_status_not_saveable": "Stav nastavení nelze uložit.",
+    "setup_status_reset_failed": "Stav nastavení se nepodařilo obnovit.",
+    "config_dir_not_writable": "Do složky konfigurace nelze zapisovat.",
+    "config_not_saveable": "Konfiguraci nelze uložit.",
+    "file_not_writable": "Soubor se nepodařilo zapsat.",
+    "invalid_auth_uri": "Adresa autorizace je neplatná.",
+    "login_aborted": "Proces přihlášení byl přerušen.",
+    "callback_port_open_failed": "Místní port zpětného volání se nepodařilo otevřít.",
+    "callback_port_unreadable": "Místní port zpětného volání nelze přečíst.",
+    "callback_port_not_ready": "Místní port zpětného volání se nepodařilo připravit.",
+    "callback_port_failed": "Místní port zpětného volání ohlásil chybu.",
+    "token_not_stored": "V úložišti klíčů není uložen žádný obnovovací token.",
+    "secure_storage_rejected": "Zabezpečené úložiště klíčů požadavek odmítlo. Nic se neuložilo.",
+    "invalid_scale": "Takové měřítko neexistuje.",
+    "invalid_language": "Takový jazyk neexistuje.",
+    "invalid_appearance": "Tento vzhled neexistuje.",
+    "invalid_accent": "Tato barva akcentu je neplatná. Vyberte barvu ve formátu #RRGGBB.",
+    "preference_not_saveable": "Nastavení nelze uložit.",
+    "check_service_disabled": "Služba není momentálně dostupná. Zkuste to prosím později.",
+    "check_reauth": "Připojení vypršelo nebo bylo zrušeno. Přihlaste se znovu a poté zkontrolujte služby.",
+    "check_scope_forbidden": "Google neudělil úplný přístup ke službě {{service}}. Přihlaste se znovu a potvrďte všechna zaškrtávací políčka.",
+    "check_forbidden": "Google odmítl přístup. Zkontrolujte oprávnění účtu a zkuste to znovu.",
+    "check_rate_limited": "Služba {{service}} momentálně omezuje požadavky. Zkuste to později znovu.",
+    "check_server_error": "Služba {{service}} momentálně neodpovídá (chyba serveru {{status}}). Zkuste to později znovu.",
+    "check_api_error": "Požadavek byl odmítnut s chybou {{status}}. Zkuste to později.",
+    "invalid_verifier": "Ověřovací řetězec PKCE je neplatný.",
+    "task_title_required": "Úkol potřebuje název.",
+    "task_title_too_long": "Název je příliš dlouhý.",
+    "task_notes_too_long": "Poznámka je příliš dlouhá.",
+    "task_due_invalid": "Datum splnění musí být uvedeno ve formátu RRRR-MM-DD.",
+    "task_list_invalid": "Seznam úkolů je neplatný.",
+    "task_invalid": "Úkol je neplatný.",
+    "task_notes_invalid": "Poznámka je neplatná.",
+    "nothing_changed": "Nic nebylo změněno.",
+    "query_invalid": "Hledání je neplatné. Zadejte kratší výraz.",
+    "mail_action_invalid": "Tato akce není pro zprávu povolena.",
+    "mail_subject_invalid": "Předmět je neplatný.",
+    "mail_body_too_long": "Zpráva je příliš dlouhá.",
+    "mail_recipient_invalid": "Zadejte alespoň jednoho platného příjemce.",
+    "attachment_too_large": "Příloha je příliš velká ke stažení.",
+    "calendar_range_invalid": "Vybrané období je neplatné.",
+    "drive_folder_invalid": "Složka je neplatná.",
+    "file_is_folder": "Toto je složka, ne soubor.",
+    "file_too_large": "Soubor je příliš velký ke stažení.",
+    "doc_complex": "Dokument obsahuje tabulky nebo vložené objekty. Zde ho nelze upravovat.",
+    "doc_too_long": "Dokument je příliš dlouhý na úpravy.",
+    "download_failed": "Soubor se nepodařilo uložit.",
+    "doc_title_required": "Dokument potřebuje název.",
+    "doc_title_too_long": "Název je příliš dlouhý."
+  },
+  "search": {
+    "eyebrow": "Prohledat vše",
+    "title": "Hledání",
+    "description": "Gmail, Kalendář Google, Disk Google a Úkoly Google na jednom místě. Ctrl+K otevře hledání z každého zobrazení, Esc se vrátí zpět.",
+    "placeholder": "Prohledat Gmail, Kalendář Google, Disk Google a Úkoly Google",
+    "loadingLabel": "Načítání dat",
+    "loadFailed": "Hledání se nepodařilo načíst.",
+    "browserOnly": "Hledání čte vaše data Google. V náhledu v prohlížeči nic nehledá.",
+    "disconnected": "Pro hledání musí být Gotama připojena k vašemu účtu Google.",
+    "empty": {
+      "title": "Co hledáte?",
+      "text_one": "Napište nahoře hledaný výraz. Prohledává se {{formattedCount}} položka z Gmailu, Kalendáře Google, Disku Google a Úkolů Google.",
+      "text_other": "Napište nahoře hledaný výraz. Prohledává se {{formattedCount}} položek z Gmailu, Kalendáře Google, Disku Google a Úkolů Google.",
+      "text_few": "Napište nahoře hledaný výraz. Prohledávají se {{formattedCount}} položky z Gmailu, Kalendáře Google, Disku Google a Úkolů Google.",
+      "text_many": "Napište nahoře hledaný výraz. Prohledává se {{formattedCount}} položky z Gmailu, Kalendáře Google, Disku Google a Úkolů Google."
+    },
+    "noResults": {
+      "title": "Žádné výsledky",
+      "text": "Žádná položka neodpovídá výrazu „{{query}}“. Zkuste kratší slovo."
+    },
+    "summary_one": "{{formattedCount}} výsledek pro „{{query}}“",
+    "summary_other": "{{formattedCount}} výsledků pro „{{query}}“",
+    "summary_few": "{{formattedCount}} výsledky pro „{{query}}“",
+    "summary_many": "{{formattedCount}} výsledku pro „{{query}}“",
+    "groupHits_one": "{{formattedCount}} výsledek",
+    "groupHits_other": "{{formattedCount}} výsledků",
+    "groupHits_few": "{{formattedCount}} výsledky",
+    "groupHits_many": "{{formattedCount}} výsledku",
+    "noSubject": "(bez předmětu)",
+    "unknownSender": "Neznámý odesílatel",
+    "fileKind": {
+      "docs": "Dokumenty Google",
+      "sheets": "Tabulky Google",
+      "slides": "Prezentace Google",
+      "folder": "Složka",
+      "file": "Soubor"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Kalendář Google",
+    "title": "Kalendář Google",
+    "description": "Měsíc, týden a den přehledně. Události z Kalendáře Google na jednom místě.",
+    "view": "Zobrazení",
+    "month": "Měsíc",
+    "week": "Týden",
+    "day": "Den",
+    "previousMonth": "Předchozí měsíc",
+    "nextMonth": "Následující měsíc",
+    "today": "Dnes",
+    "hint": "Události z Kalendáře Google najdete v hledání.",
+    "events": "Události",
+    "empty": {
+      "title": "Žádné události",
+      "text": "Ve vybraném období nejsou žádné události."
+    },
+    "weekdays": {
+      "monday": "Po",
+      "tuesday": "Út",
+      "wednesday": "St",
+      "thursday": "Čt",
+      "friday": "Pá",
+      "saturday": "So",
+      "sunday": "Ne"
+    },
+    "disconnected": "Připojte účet Google, abyste viděli své události.",
+    "loadFailed": "Kalendář se nepodařilo načíst.",
+    "loadingLabel": "Načítání událostí",
+    "previous": "Předchozí období",
+    "next": "Následující období",
+    "calendars": "Kalendáře",
+    "noCalendars": "Žádné viditelné kalendáře.",
+    "more": "Další {{count}}",
+    "allDay": "Celý den",
+    "closeDetails": "Zavřít",
+    "details": {
+      "time": "Čas",
+      "calendar": "Kalendář",
+      "location": "Místo",
+      "description": "Popis"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Čtení a prohledávání zpráv z Gmailu. Samostatné sloupce pro složky, seznam a obsah.",
+    "foldersTitle": "Složky",
+    "folders": {
+      "inbox": "Doručená pošta",
+      "sent": "Odeslaná pošta",
+      "drafts": "Koncepty",
+      "archive": "Archiv",
+      "spam": "Spam",
+      "trash": "Koš",
+      "all": "Všechny zprávy"
+    },
+    "unread": "Nepřečtené",
+    "back": "Zpět",
+    "search": "Prohledat zprávy",
+    "filter": "Filtr",
+    "all": "Vše",
+    "empty": {
+      "title": "Žádné zprávy",
+      "text": "V této složce nejsou žádné zprávy.",
+      "search": "Nebyly nalezeny žádné zprávy. Zkontrolujte hledání nebo složku."
+    },
+    "reader": {
+      "title": "Není otevřena žádná zpráva",
+      "text": "Obsah zprávy se zobrazí zde v klidné šířce pro čtení."
+    },
+    "compose": "Napsat",
+    "composeTitle": "Nová zpráva",
+    "actionsMenu": "Akce",
+    "replyTitle": "Odpovědět",
+    "forwardTitle": "Přeposlat",
+    "fields": {
+      "from": "Od",
+      "to": "Komu",
+      "cc": "Kopie",
+      "date": "Datum",
+      "subject": "Předmět",
+      "body": "Zpráva"
+    },
+    "send": "Odeslat",
+    "sending": "Odesílání …",
+    "sent": "Zpráva odeslána.",
+    "sendFailed": "Zprávu se nepodařilo odeslat.",
+    "disconnected": "Připojte účet Google, abyste viděli svou schránku.",
+    "loadFailed": "Zprávy se nepodařilo načíst.",
+    "loadingLabel": "Načítání zpráv",
+    "detailLoadFailed": "Zprávu se nepodařilo načíst.",
+    "loadMore": "Načíst další",
+    "noSubject": "(bez předmětu)",
+    "attachments": "Přílohy",
+    "download": "Stáhnout",
+    "actions": {
+      "reply": "Odpovědět",
+      "forward": "Přeposlat",
+      "markRead": "Označit jako přečtené",
+      "markUnread": "Označit jako nepřečtené",
+      "archive": "Archivovat",
+      "trash": "Smazat",
+      "restore": "Obnovit",
+      "replyAll": "Odpovědět všem",
+      "spam": "Označit jako spam",
+      "notSpam": "Není spam",
+      "moveInbox": "Přesunout do doručené pošty"
+    },
+    "searchScope": "Rozsah hledání",
+    "searchInFolder": "Ve složce",
+    "searchEverywhere": "Všude"
+  },
+  "drive": {
+    "eyebrow": "Disk Google",
+    "title": "Disk Google",
+    "description": "Složky, dokumenty a naposledy změněné soubory na Disku Google. Dokumenty Google jsou rozpoznány a vedeny odděleně.",
+    "myStorage": "Můj disk",
+    "googleDocs": "Dokumenty Google",
+    "search": "Prohledat soubory",
+    "view": "Zobrazení",
+    "list": "Seznam",
+    "grid": "Mřížka",
+    "columns": {
+      "name": "Název",
+      "modified": "Změněno",
+      "size": "Velikost"
+    },
+    "empty": {
+      "title": "Žádné soubory",
+      "text": "V této složce nejsou žádné soubory."
+    },
+    "loadFailed": "Soubory se nepodařilo načíst.",
+    "loadingLabel": "Načítání souborů",
+    "loadMore": "Načíst další",
+    "disconnected": "Připojte účet Google, abyste viděli své soubory.",
+    "noResults": {
+      "title": "Žádné výsledky",
+      "text": "Nebyly nalezeny žádné soubory. Zkontrolujte hledání."
+    },
+    "preview": {
+      "title": "Náhled",
+      "loading": "Načítání náhledu …",
+      "unavailable": "Pro tento typ souboru není textový náhled. Soubor můžete stáhnout.",
+      "failed": "Náhled se nepodařilo načíst.",
+      "zoomIn": "Přiblížit",
+      "zoomOut": "Oddálit",
+      "zoomReset": "Původní velikost",
+      "fullscreen": "Celá obrazovka",
+      "exitFullscreen": "Ukončit celou obrazovku",
+      "page": "Strana {{current}} z {{total}}",
+      "previousPage": "Předchozí strana",
+      "nextPage": "Další strana",
+      "pdfUnavailable": "Náhled PDF není na tomto zařízení k dispozici. Soubor můžeš stáhnout."
+    },
+    "download": "Stáhnout",
+    "downloading": "Stahování …",
+    "downloadFailed": "Soubor se nepodařilo stáhnout.",
+    "openInDocs": "Otevřít dokument",
+    "breadcrumb": "Cesta",
+    "downloadSaved": "Uloženo: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Dokumenty Google",
+    "title": "Dokumenty Google",
+    "description": "Dokumenty Google z vašeho Disku Google.",
+    "loadFailed": "Dokumenty Google se nepodařilo načíst.",
+    "browserOnly": "Dokumenty Google čtou soubory z Dokumentů Google přes Disk Google. V náhledu v prohlížeči se nenačítají žádná data účtu.",
+    "loadingLabel": "Načítání Dokumentů Google",
+    "disconnected": "Připojte účet Google, abyste viděli své dokumenty v Dokumentech Google.",
+    "empty": {
+      "title": "Žádné dokumenty v Dokumentech Google",
+      "text": "V naposledy změněných souborech vašeho Disku Google není žádný dokument v Dokumentech Google. Úplný seznam souborů zobrazí Disk Google."
+    },
+    "toDrive": "Přejít na Disk Google",
+    "count_one": "{{formattedCount}} dokument",
+    "count_other": "{{formattedCount}} dokumentů",
+    "count_few": "{{formattedCount}} dokumenty",
+    "count_many": "{{formattedCount}} dokumentu",
+    "unnamed": "Bez názvu",
+    "documents": "Dokumenty",
+    "edit": "Upravit",
+    "save": "Uložit",
+    "saving": "Ukládání …",
+    "saveFailed": "Dokument se nepodařilo uložit.",
+    "editableHint": "Číst a upravovat",
+    "readOnlyHint": "Pouze pro čtení",
+    "editNote": "Upravte text jako jednoduché odstavce. Formátování, jako tučné písmo nebo seznamy, se při uložení odstraní.",
+    "complex": "Dokument obsahuje tabulky nebo vložené objekty. Zde ho lze pouze číst.",
+    "emptyDocument": {
+      "title": "Prázdný dokument",
+      "text": "Dokument zatím neobsahuje žádný text."
+    },
+    "search": "Hledat dokumenty",
+    "newDocument": "Nový dokument",
+    "newDocumentTitle": "Nový dokument",
+    "titleLabel": "Název",
+    "titlePlaceholder": "Název dokumentu",
+    "create": "Vytvořit",
+    "creating": "Vytváření …",
+    "createFailed": "Dokument se nepodařilo vytvořit.",
+    "clearSearch": "Vymazat hledání",
+    "noResults": {
+      "title": "Žádné výsledky",
+      "text": "Nebyly nalezeny žádné dokumenty. Zkontrolujte hledání."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Úkoly Google",
+    "title": "Úkoly Google",
+    "description": "Vaše vlastní seznamy v Úkolech Google: vytvářet, upravovat, odškrtávat a mazat.",
+    "working": "Pracuje …",
+    "titleRequired": "Úkol potřebuje název.",
+    "disconnected": {
+      "title": "Není připojen žádný účet Google",
+      "text": "Připojte svůj účet v nastavení. Poté se zde zobrazí výhradně seznamy úkolů vašeho účtu."
+    },
+    "lists": "Seznamy",
+    "reloadLists": "Obnovit",
+    "reloadListsLabel": "Znovu načíst seznamy",
+    "listsLoadFailed": "Seznamy se nepodařilo načíst.",
+    "noLists": "V účtu není vidět žádný seznam.",
+    "railFoot": "Přímo z Úkolů Google",
+    "openCount_one": "{{formattedCount}} otevřený úkol",
+    "openCount_other": "{{formattedCount}} otevřených úkolů",
+    "openCount_few": "{{formattedCount}} otevřené úkoly",
+    "openCount_many": "{{formattedCount}} otevřeného úkolu",
+    "filter": "Filtr úkolů",
+    "open": "Otevřené",
+    "withCompleted": "Včetně dokončených",
+    "newTask": "Nový úkol",
+    "discardNewLabel": "Zahodit nový úkol",
+    "discard": "Zahodit",
+    "fields": {
+      "title": "Název",
+      "titlePlaceholder": "Co je potřeba udělat?",
+      "due": "Termín",
+      "notes": "Poznámka",
+      "notesPlaceholder": "Volitelné"
+    },
+    "saveTask": "Uložit úkol",
+    "saveChanges": "Uložit změny",
+    "loadingLabel": "Načítání úkolů",
+    "empty": {
+      "all": {
+        "title": "V tomto seznamu nejsou žádné úkoly",
+        "text": "V tomto seznamu nejsou žádné úkoly."
+      },
+      "open": {
+        "title": "Žádné otevřené úkoly",
+        "text": "Vše je hotové. Nové úkoly vytvoříte přes „Nový úkol“."
+      }
+    },
+    "addTask": "Vytvořit úkol",
+    "aria": {
+      "reopen": "Znovu otevřít úkol „{{title}}“",
+      "complete": "Označit úkol „{{title}}“ jako hotový",
+      "edit": "Upravit úkol „{{title}}“",
+      "delete": "Smazat úkol „{{title}}“"
+    },
+    "edit": "Upravit",
+    "delete": "Smazat",
+    "overdue": "Po termínu {{date}}",
+    "due": "Termín {{date}}",
+    "noDue": "Bez termínu",
+    "done": "Hotovo",
+    "deleteDialog": {
+      "title": "Smazat úkol?",
+      "text": "„{{title}}“ bude trvale odstraněn ze seznamu „{{list}}“.",
+      "defaultList": "seznamu"
+    }
+  },
+  "settings": {
+    "title": "Nastavení",
+    "description": "Vzhled, profily Google, zabezpečené úložiště a informace o aplikaci.",
+    "actionFailed": "Operace se nezdařila.",
+    "scaleSaveFailed": "Měřítko se nepodařilo uložit.",
+    "setupOpenFailed": "Průvodce se nepodařilo otevřít.",
+    "browserBanner": "Připojení Google, profily a uložené měřítko fungují pouze v desktopové aplikaci. Tato stránka nezobrazuje uložený stav.",
+    "reauth": {
+      "title": "Připojení vypršelo",
+      "text": "Připojení aktivního profilu vypršelo nebo bylo zrušeno. Připojte účet znovu, abyste mohli dál používat služby Google."
+    },
+    "scale": {
+      "label": "Měřítko",
+      "compact": "Kompaktní",
+      "standard": "Standardní",
+      "large": "Velké",
+      "xlarge": "Velmi velké"
+    },
+    "appearance": {
+      "title": "Vzhled",
+      "hint": "Barvy a akcent",
+      "note": "Volba platí okamžitě a zůstane uložená i po restartu.",
+      "label": "Motiv",
+      "standard": "Standardní",
+      "dark": "Tmavý",
+      "light": "Světlý",
+      "custom": "Vlastní barva",
+      "accentLabel": "Barva akcentu",
+      "accentNote": "Barva tlačítek, výběru a fokusu. Barva textu se přizpůsobí automaticky, aby kontrast zůstal čitelný."
+    },
+    "language": {
+      "title": "Jazyk",
+      "hint": "Jazyk zobrazení",
+      "label": "Jazyk zobrazení",
+      "note": "Volba platí okamžitě pro celou aplikaci a zůstane uložena.",
+      "ariaLabel": "Jazyk",
+      "saveFailed": "Jazyk se nepodařilo uložit."
+    },
+    "messages": {
+      "connectedPersistent": "Účet připojen. Přihlášení je uloženo v zabezpečeném úložišti tohoto počítače.",
+      "connectedSession": "Účet připojen pro tuto relaci. Tento počítač nemá zabezpečené úložiště.",
+      "profileAdded": "Profil {{email}} byl přidán a aktivován.",
+      "profileAddedGeneric": "Další profil byl přidán a aktivován.",
+      "profileSwitched": "Aktivní profil: {{email}}.",
+      "profileSwitchedGeneric": "Profil přepnut.",
+      "verifyOk": "Všechny služby odpovídají: Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google.",
+      "disconnectedRevoked": "Účet odpojen. Přístup byl v Google zrušen.",
+      "disconnectedWarning": "Účet odpojen. Upozornění: {{warning}}",
+      "disconnectedNone": "Účet odpojen. Nebylo uloženo žádné přihlášení."
+    },
+    "profiles": {
+      "title": "Profily",
+      "hint": "Účty Google",
+      "empty": "Zatím není připojen žádný účet Google. První profil vytvoří úvodní nastavení nebo tlačítko níže.",
+      "metaPersistent": " · vlastní položka v zabezpečeném úložišti",
+      "metaSession": " · pouze tato relace",
+      "switching": "Přepínání …",
+      "switch": "Přepnout",
+      "note": "Při přidávání se v prohlížeči otevře přihlášení Google. Tam můžete vybrat jiný účet Google. Každý profil má vlastní tokeny a vlastní data; Gmail, Kalendář Google, Úkoly Google a Disk Google se mezi profily nikdy nemíchají."
+    },
+    "connection": {
+      "title": "Připojení Google",
+      "activeProfile": "Aktivní profil",
+      "activeAccount": "Aktivní účet",
+      "accountFallback": "Aplikace pracuje výhradně s vaším vlastním účtem Google.",
+      "connectedSince": "Připojeno od {{date}}",
+      "addressForDisplay": " · adresa pouze k zobrazení",
+      "reconnect": "Připojit znovu",
+      "connect": "Připojit účet",
+      "verifying": "Kontroluje …",
+      "verify": "Zkontrolovat připojení",
+      "disconnecting": "Odpojování …",
+      "disconnectProfile": "Odpojit tento profil",
+      "note": "Při připojování se v prohlížeči otevře přihlášení. Gotama nevidí vaše heslo. Žádá o přístup ke Gmailu (čtení, správa, odesílání), Kalendáři Google (události a seznam kalendářů), Úkolům Google, Disku Google (vybrané soubory a čtení) a Dokumentům Google (čtení a úpravy).",
+      "persistent": "Trvale uloženo",
+      "sessionOnly": "Pouze tato relace"
+    },
+    "setup": {
+      "title": "Úvodní nastavení",
+      "hint": "Průvodce krok za krokem",
+      "restartTitle": "Spustit průvodce znovu",
+      "restartText": "Průvodce vás znovu provede přihlášením k Googlu. Stávající profily zůstanou zachovány.",
+      "opening": "Otevírání …",
+      "restart": "Spustit nastavení znovu"
+    },
+    "storage": {
+      "title": "Zabezpečené úložiště",
+      "hint": "Systémové úložiště klíčů",
+      "management": "Správa klíčů",
+      "text": "Přihlášení jsou uložena výhradně v zabezpečeném úložišti systému. Každý profil tam má vlastní položku. Neexistuje uložení v čitelné podobě ani v prohlížeči.",
+      "unavailable": "Není k dispozici",
+      "status": "Stav",
+      "statusBrowser": "Nativní vrstva hlásí stav úložiště pouze v desktopové aplikaci.",
+      "unavailableNote": "Bez zabezpečeného úložiště platí připojení jen do ukončení aplikace. Další profily potřebují zabezpečené úložiště."
+    },
+    "about": {
+      "title": "O aplikaci Gotama",
+      "version": "Verze {{version}}",
+      "platform": "Platforma",
+      "platformDesktop": "Počítač",
+      "scope": "Rozsah",
+      "scopeValue": "Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google",
+      "dataPath": "Cesta dat",
+      "dataPathValue": "Přímo do Googlu",
+      "note": "Aplikace používá práva zápisu pro Gmail, Kalendář Google, Úkoly Google, Dokumenty Google a vybrané soubory na Disku Google. Aplikace nepřenáší data na vlastní servery. Všechna volání směřují přímo do Googlu. Značky služeb Google označují pouze příslušnou službu. Samostatný produkt, není oficiálním produktem Google."
+    },
+    "disconnectDialog": {
+      "title": "Odpojit profil?",
+      "textWithEmail": "Přístup pro {{email}} bude v Google zrušen a na tomto počítači smazán. Úkoly pak v tomto profilu nebudou vidět, dokud účet znovu nepřipojíte.",
+      "textGeneric": "Přístup bude v Google zrušen a na tomto počítači smazán. Úkoly pak nebudou vidět, dokud účet znovu nepřipojíte.",
+      "confirm": "Odpojit profil",
+      "hint": "Váš účet Google zůstane nezměněn. Odebere se pouze přístup tohoto profilu v Gotama. Ostatní profily zůstanou zachovány."
+    }
+  },
+  "setup": {
+    "languageLabel": "Jazyk",
+    "progressLabel": "Kroky nastavení",
+    "stepOf": "Krok {{current}} z {{total}}",
+    "checkingTitle": "Kontrola služeb",
+    "steps": {
+      "welcome": "Vítejte",
+      "login": "Přihlášení",
+      "done": "Hotovo"
+    },
+    "browserOnly": "Přihlášení potřebuje desktopovou aplikaci. V náhledu v prohlížeči se žádný účet nepřipojí.",
+    "errors": {
+      "checksFailed": "Služby se nepodařilo zkontrolovat. Zkuste to prosím znovu.",
+      "loginFailed": "Přihlášení se nezdařilo. Zkuste to prosím znovu.",
+      "finishFailed": "Nastavení se nepodařilo dokončit."
+    },
+    "step1": {
+      "title": "Vítejte v Gotama",
+      "lead": "Gotama vám ukáže Gmail, Kalendář Google, Úkoly Google a soubory na jednom místě. Vše zůstává na tomto počítači.",
+      "point1": "Stisknete tlačítko a přihlásíte se k Googlu.",
+      "point2": "Gotama nikdy neuvidí vaše heslo. Přihlášení probíhá v prohlížeči.",
+      "point3": "Připojení můžete kdykoli zase odpojit.",
+      "note": "Trvá to asi jednu minutu. Potřebujete jen svůj účet Google.",
+      "start": "Začít"
+    },
+    "step2": {
+      "title": "Přihlásit se přes Google",
+      "lead": "Otevře se váš prohlížeč. Vyberte tam svůj účet Google a potvrďte přístup. Pak se sem vrátíte.",
+      "waitingTitle": "Čeká se na potvrzení v prohlížeči …",
+      "waitingText": "Vyberte účet a klikněte na „Povolit“. Kdykoli můžete zrušit.",
+      "checkingWaitTitle": "Kontrola služeb …",
+      "checkingWaitText": "Gotama otestuje Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google skutečným požadavkem.",
+      "checkErrorTitle": "Kontrola není možná",
+      "failedTitle": "Nastavení ještě není hotové",
+      "failedText": "Alespoň jedna služba neodpovídá. Odstraňte problémy níže a poté zkontrolujte znovu.",
+      "checkOk": ": odpovídá.",
+      "loginErrorTitle": "To se nezdařilo",
+      "note": "Gotama žádá o přístup ke Gmailu, Kalendáři Google, Úkolům Google, Disku Google a Dokumentům Google. Aplikace nikdy neuvidí vaše heslo.",
+      "waitingHint": "Aplikace čeká na Google.",
+      "cancelling": "Rušení …",
+      "checkingHint": "Služby se kontrolují …",
+      "retry": "Zkontrolovat znovu",
+      "relogin": "Přihlásit znovu",
+      "tryAgain": "Zkusit znovu",
+      "loginButton": "Přihlásit se přes Google"
+    },
+    "step3": {
+      "title": "Připojeno",
+      "lead": "Všechny služby odpovídají. Gotama je nastavena, nemusíte dělat nic dalšího.",
+      "account": "Účet",
+      "yourAccount": "Váš účet Google",
+      "allowedText": "Gmail (čtení, správa, odesílání), Kalendář Google (události a seznam kalendářů), Úkoly Google (správa), Disk Google (vybrané soubory a čtení) a Dokumenty Google (čtení a úpravy).",
+      "storage": "Kde zůstávají",
+      "storagePersistent": "Přihlášení je uloženo v zabezpečeném úložišti tohoto počítače. Nic neodesíláme na žádný server.",
+      "storageSession": "Přihlášení platí jen do ukončení aplikace. Tento počítač nemá zabezpečené úložiště.",
+      "note": "Připojení můžete kdykoli odpojit v nastavení.",
+      "closing": "Dokončování …",
+      "finish": "Hotovo"
+    }
+  }
+}

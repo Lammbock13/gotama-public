@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.personalgoogledashboard.desktop</id>
+
+  <name>Gotama</name>
+  <summary>Google-Dienste in einer Oberfläche</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+
+  <description>
+    <p>
+      Gotama führt Gmail, Google Kalender, Google Tasks, Google Drive und
+      Google Docs mit einer Übersicht in einem einzigen Fenster zusammen.
+    </p>
+    <p>
+      Die Anwendung läuft vollständig auf dem eigenen Rechner: Es gibt kein
+      Hersteller-Backend und keine zentrale Kontoverwaltung. Die Anmeldung
+      erfolgt direkt bei Google im Systembrowser über OAuth 2.0 mit PKCE, die
+      Zugriffsschlüssel liegen im sicheren Speicher des Systems.
+    </p>
+    <p>
+      Für Linux stehen DEB-Paket, AppImage und eine signierte Paketquelle
+      bereit, Windows und macOS sind in Vorbereitung. Gotama ist ein eigenständiges Produkt
+      der MCWW und kein offizielles Google-Produkt.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">Gotama.desktop</launchable>
+
+  <icon type="stock">gotama</icon>
+
+  <url type="homepage">https://gotama.pages.dev/</url>
+
+  <developer id="app.personalgoogledashboard">
+    <name>MCWW</name>
+  </developer>
+
+  <categories>
+    <category>Office</category>
+    <category>Network</category>
+  </categories>
+
+  <keywords>
+    <keyword>Google</keyword>
+    <keyword>Gmail</keyword>
+    <keyword>Kalender</keyword>
+    <keyword>Tasks</keyword>
+    <keyword>Drive</keyword>
+    <keyword>Dashboard</keyword>
+  </keywords>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Kalender mit Monatsraster</caption>
+      <image type="source">https://gotama-apt.pages.dev/img/gotama-calendar-1280.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Gmail mit Ordnerleiste, Liste und Inhalt</caption>
+      <image type="source">https://gotama-apt.pages.dev/img/gotama-mail-1280.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="0.1.10" date="2026-12-16">
+      <description>
+        <p>Türkische Oberfläche, wählbare Darstellung mit Dunkel, Hell und eigener Akzentfarbe sowie aktualisierte Landing-Page.</p>
+      </description>
+    </release>
+    <release version="0.1.9" date="2026-12-16">
+      <description>
+        <p>Mehrsprachige Oberfläche mit 14 Sprachen, Sprachwahl in den Einstellungen und im Einrichtungsassistenten, Datums- und Zahlenformate nach Sprache sowie Fehlercodes statt fester Meldungstexte.</p>
+      </description>
+    </release>
+    <release version="0.1.8" date="2026-12-15">
+      <description>
+        <p>Vorschau und Übersicht entfernt, Suche oben in der Navigation, Schreibrechte für Gmail, Kalender und Docs sowie Prüfung aller Dienste im Einrichtungsassistenten.</p>
+      </description>
+    </release>
+    <release version="0.1.7" date="2026-12-15">
+      <description>
+        <p>Mehr Abstand und größere Schrift, Skalierung in den Einstellungen, offizielle Google-Dienstnamen und -Symbole in der Navigation sowie mehrere Google-Profile mit Avatar-Wechsel.</p>
+      </description>
+    </release>
+    <release version="0.1.6" date="2026-12-15">
+      <description>
+        <p>Suche als eigene Ansicht, mit Strg+K aus jeder Ansicht erreichbar.</p>
+      </description>
+    </release>
+    <release version="0.1.5" date="2026-12-15">
+      <description>
+        <p>Die Paketquelle liefert jetzt AppStream-Daten, damit Softwareläden den Eintrag kennen.</p>
+      </description>
+    </release>
+    <release version="0.1.4" date="2026-12-15">
+      <description>
+        <p>Das Zeichen in der Kopfzeile löst im Assistenten keinen Klick mehr aus.</p>
+      </description>
+    </release>
+    <release version="0.1.3" date="2026-12-14">
+      <description>
+        <p>Aufgeräumte Oberfläche ohne Hinweise aus der Entwicklung.</p>
+      </description>
+    </release>
+  </releases>
+
+  <content_rating type="oars-1.1" />
+
+  <provides>
+    <binary>gotama</binary>
+  </provides>
+</component>

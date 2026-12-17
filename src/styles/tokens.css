@@ -1,0 +1,208 @@
+/* Gotama Design-Tokens
+ * Ruhige, warme Graphit-Oberfläche mit Pflaumenstich. Eine Akzentfarbe
+ * (Salbei) für Aktionen und Auswahl, Koralle nur für Gefahr und Markenpunkt.
+ * Systemschriften und eigene SVGs; die Markenzeichen der Google-Dienste
+ * liegen als eigene SVG-Dateien unter src/assets/google.
+ * Die Standardgrößen sind gegenüber 0.1.6 angehoben: mehr Abstand, größere
+ * Schrift, gleiche Bedienbarkeit. Die Skalierung in den Einstellungen
+ * multipliziert die ganze Oberfläche zusätzlich.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Grundflächen */
+  --bg: #0f0c13;
+  --bg-deep: #0a080e;
+  --surface: #17131d;
+  --surface-2: #1d1825;
+  --surface-3: #251f2e;
+  --surface-raised: #1b1622;
+
+  /* Linien */
+  --line: #2a2434;
+  --line-soft: #221d2a;
+  --line-strong: #3a3246;
+
+  /* Text */
+  --text: #f3eee6;
+  --text-soft: #d8d0c7;
+  --muted: #ada3b4;
+  --dim: #857b91;
+
+  /* Marke */
+  --cream: #faf6ef;
+
+  /* Akzent und Zustände */
+  --accent: #aec8aa;
+  --accent-strong: #c3d8bf;
+  --accent-ink: #131a12;
+  --accent-text: #aec8aa;
+  --accent-rgb: 174, 200, 170;
+  --accent-soft: rgba(174, 200, 170, 0.13);
+  --accent-line: rgba(174, 200, 170, 0.3);
+  --ok: #a9c6a4;
+  --ok-soft: rgba(169, 198, 164, 0.12);
+  --warn: #e4c08b;
+  --warn-soft: rgba(228, 192, 139, 0.12);
+  --danger: #ee9c8b;
+  --danger-strong: #f4b3a5;
+  --danger-soft: rgba(238, 156, 139, 0.11);
+  --danger-line: rgba(238, 156, 139, 0.32);
+
+  /* Typografie */
+  --font-display: "Ubuntu", "Ubuntu Sans", "Noto Sans", system-ui, sans-serif;
+  --font-sans: "Noto Sans", "Ubuntu Sans", Ubuntu, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Ubuntu Mono", Menlo, monospace;
+
+  --fs-12: 0.8125rem;
+  --fs-13: 0.875rem;
+  --fs-14: 0.9375rem;
+  --fs-15: 1rem;
+  --fs-17: 1.125rem;
+  --fs-20: 1.375rem;
+  --fs-26: 1.75rem;
+
+  --lh-tight: 1.32;
+  --lh-normal: 1.6;
+
+  /* Abstand: 4-px-Raster, für mehr Luft leicht angehoben */
+  --space-1: 0.3125rem;
+  --space-2: 0.625rem;
+  --space-3: 0.875rem;
+  --space-4: 1.125rem;
+  --space-5: 1.375rem;
+  --space-6: 1.75rem;
+  --space-7: 2.25rem;
+  --space-8: 2.75rem;
+
+  /* Radien */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --radius-xl: 19px;
+  --radius-pill: 999px;
+
+  /* Schatten, Ringe und Gefahrfarben */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.45);
+  --line-hover: #463d53;
+  --row-hover: rgba(255, 255, 255, 0.014);
+  --row-hover-strong: rgba(255, 255, 255, 0.022);
+  --danger-ink: #22110d;
+  --close-hover: #b3402f;
+  --close-active: #9a3526;
+  --close-ink: #fff4ef;
+  --ring: 0 0 0 3px rgba(174, 200, 170, 0.24);
+
+  /* Bewegung */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+
+  /* Layout */
+  --titlebar-h: 54px;
+  --sidebar-w: 268px;
+  --z-dialog: 100;
+  --z-resize: 120;
+}
+
+/* Dunkle Darstellung: kühles Graphit mit Salbei-Akzent. */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+
+  --bg: #0c0d12;
+  --bg-deep: #07080b;
+  --surface: #14161c;
+  --surface-2: #1a1d25;
+  --surface-3: #232732;
+  --surface-raised: #171a21;
+
+  --line: #2a2f3a;
+  --line-soft: #21252e;
+  --line-strong: #3b4250;
+  --line-hover: #4a5364;
+
+  --text: #f2f4f8;
+  --text-soft: #d5dae2;
+  --muted: #aeb6c3;
+  --dim: #8d96a5;
+  --cream: #fafbfd;
+
+  --accent: #a9c8b0;
+  --accent-strong: #bed8c4;
+  --accent-ink: #0d1710;
+  --accent-text: #a9c8b0;
+  --accent-rgb: 169, 200, 176;
+  --accent-soft: rgba(169, 200, 176, 0.13);
+  --accent-line: rgba(169, 200, 176, 0.3);
+
+  --ok: #9fcba4;
+  --ok-soft: rgba(159, 203, 164, 0.12);
+  --warn: #e5c28a;
+  --warn-soft: rgba(229, 194, 138, 0.12);
+  --danger: #f0a08e;
+  --danger-strong: #f6b7a9;
+  --danger-soft: rgba(240, 160, 142, 0.11);
+  --danger-line: rgba(240, 160, 142, 0.32);
+  --danger-ink: #22110d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.45);
+  --row-hover: rgba(255, 255, 255, 0.018);
+  --row-hover-strong: rgba(255, 255, 255, 0.028);
+  --close-hover: #b3402f;
+  --close-active: #9a3526;
+  --close-ink: #fff4ef;
+  --ring: 0 0 0 3px rgba(169, 200, 176, 0.25);
+}
+
+/* Helle Darstellung: warmes Papier mit dunkler Tinte und Salbeigrün. */
+:root[data-appearance="light"] {
+  color-scheme: light;
+
+  --bg: #f3ede3;
+  --bg-deep: #e7dfd1;
+  --surface: #fffdf8;
+  --surface-2: #f8f2e8;
+  --surface-3: #eee5d7;
+  --surface-raised: #fffdf8;
+
+  --line: #d8cebe;
+  --line-soft: #e8e0d3;
+  --line-strong: #c2b5a1;
+  --line-hover: #a79882;
+
+  --text: #2a2230;
+  --text-soft: #463b4f;
+  --muted: #5d5166;
+  --dim: #6c6075;
+  --cream: #faf6ef;
+
+  --accent: #4d6a4a;
+  --accent-strong: #3e573b;
+  --accent-ink: #fffdf8;
+  --accent-text: #456242;
+  --accent-rgb: 69, 98, 66;
+  --accent-soft: rgba(69, 98, 66, 0.13);
+  --accent-line: rgba(69, 98, 66, 0.32);
+
+  --ok: #38643a;
+  --ok-soft: rgba(56, 100, 58, 0.12);
+  --warn: #7a5314;
+  --warn-soft: rgba(122, 83, 20, 0.12);
+  --danger: #a63a2a;
+  --danger-strong: #8c2b1e;
+  --danger-soft: rgba(166, 58, 42, 0.1);
+  --danger-line: rgba(166, 58, 42, 0.35);
+  --danger-ink: #fffaf7;
+
+  --shadow-sm: 0 1px 2px rgba(42, 34, 48, 0.12);
+  --shadow-lg: 0 26px 64px rgba(42, 34, 48, 0.22);
+  --row-hover: rgba(42, 34, 48, 0.045);
+  --row-hover-strong: rgba(42, 34, 48, 0.065);
+  --close-hover: #b3402f;
+  --close-active: #9a3526;
+  --close-ink: #fff7f3;
+  --ring: 0 0 0 3px rgba(69, 98, 66, 0.28);
+}

@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama uruchamia się …",
+    "skipToContent": "Przejdź do treści",
+    "independentNote": "Niezależny produkt, nie jest produktem Google.",
+    "independentOfficialNote": "Samodzielny produkt, nie jest oficjalnym produktem Google."
+  },
+  "common": {
+    "connected": "Połączono",
+    "disconnected": "Nie połączono",
+    "active": "Aktywne",
+    "needsReauth": "Wymagane logowanie",
+    "connectionChecking": "Sprawdzanie połączenia",
+    "waitingForBrowser": "Oczekiwanie na przeglądarkę …",
+    "addProfile": "Dodaj kolejny profil",
+    "toSettings": "Przejdź do ustawień",
+    "googleAccount": "Konto Google",
+    "untitled": "Bez tytułu",
+    "loading": "Ładowanie …",
+    "refresh": "Odśwież",
+    "retry": "Spróbuj ponownie",
+    "cancel": "Anuluj",
+    "dismiss": "Ukryj",
+    "unknown": "nieznane",
+    "desktopOnlyTitle": "Tylko w aplikacji na komputer",
+    "browserPreview": "Podgląd w przeglądarce",
+    "allowed": "Co Gotama może robić",
+    "modified": "Zmieniono {{date}}",
+    "back": "Wstecz"
+  },
+  "nav": {
+    "search": {
+      "label": "Szukaj",
+      "description": "Przeszukuj Gmail, Kalendarz Google, Dysk Google i Listy zadań Google"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Wiadomości z Gmaila"
+    },
+    "calendar": {
+      "label": "Kalendarz Google",
+      "description": "Wydarzenia z Kalendarza Google"
+    },
+    "tasks": {
+      "label": "Listy zadań Google",
+      "description": "Listy z usługi Listy zadań Google"
+    },
+    "drive": {
+      "label": "Dysk Google",
+      "description": "Pliki z Dysku Google"
+    },
+    "docs": {
+      "label": "Dokumenty Google",
+      "description": "Dokumenty z Dokumentów Google"
+    },
+    "settings": {
+      "label": "Ustawienia",
+      "description": "Połączenie, pamięć i informacje o aplikacji"
+    }
+  },
+  "sidebar": {
+    "navigation": "Nawigacja główna",
+    "groups": {
+      "start": "Start",
+      "google": "Usługi Google",
+      "system": "System"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Kalendarz Google",
+    "tasks": "Listy zadań Google",
+    "drive": "Dysk Google",
+    "docs": "Dokumenty Google"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – przejdź do wyszukiwania",
+    "connectionManager": "Zarządzaj połączeniem z Google",
+    "profile": {
+      "menuLabel": "Profile Google",
+      "title": "Profile Google",
+      "switch": "Przełącz profil",
+      "switchAria": "Przełącz profil {{account}}",
+      "switchFailed": "Przełączenie nie powiodło się.",
+      "addFailed": "Nie udało się dodać profilu.",
+      "manage": "Zarządzaj profilami"
+    }
+  },
+  "window": {
+    "controls": "Sterowanie oknem",
+    "minimize": "Minimalizuj",
+    "minimizeLabel": "Minimalizuj okno",
+    "maximize": "Maksymalizuj",
+    "maximizeLabel": "Maksymalizuj okno",
+    "restore": "Przywróć",
+    "restoreLabel": "Przywróć okno",
+    "close": "Zamknij",
+    "closeLabel": "Zamknij okno"
+  },
+  "dialog": {
+    "close": "Zamknij okno dialogowe"
+  },
+  "greeting": {
+    "morning": "Dzień dobry.",
+    "noon": "Dzień dobry.",
+    "evening": "Dobry wieczór."
+  },
+  "scopes": {
+    "tasks": "Listy zadań Google",
+    "gmailModify": "Gmail (czytanie i zarządzanie)",
+    "gmailSend": "Gmail (wysyłanie)",
+    "calendarEvents": "Kalendarz Google (wydarzenia)",
+    "calendarList": "Kalendarz Google (lista)",
+    "driveFile": "Dysk Google (wybrane pliki)",
+    "driveReadonly": "Dysk Google (czytanie)",
+    "documents": "Dokumenty Google (czytanie i edycja)",
+    "account": "Adres konta"
+  },
+  "storage": {
+    "backends": {
+      "system": "Bezpieczny magazyn systemu",
+      "windows": "Bezpieczny magazyn Windows",
+      "macos": "Pęk kluczy macOS",
+      "unsupported": "Nieobsługiwany system operacyjny"
+    },
+    "messages": {
+      "available": "Logowanie można bezpiecznie zapisać. Znajduje się ono tylko na tym komputerze.",
+      "unavailable": "Nie znaleziono bezpiecznego magazynu. Gotama zapamięta logowanie tylko do zamknięcia aplikacji."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama nie zna Twojego adresu. Logowanie dotyczy konta wybranego w przeglądarce.",
+      "emailConfirmed": "Zalogowano za pomocą konta Google potwierdzonego w przeglądarce."
+    }
+  },
+  "errors": {
+    "internal": "Aplikacja nie mogła wykonać żądania. Spróbuj ponownie.",
+    "not_configured": "Logowanie nie jest dostępne w tym programie. Zainstaluj Gotama ponownie.",
+    "not_connected": "Nie połączono żadnego konta Google. Najpierw połącz swoje konto.",
+    "storage_unavailable": "Ten komputer nie ma bezpiecznego magazynu. Gotama zapamięta logowanie tylko do zamknięcia aplikacji.",
+    "needs_reauth": "Połączenie wygasło lub zostało odwołane. Połącz konto ponownie.",
+    "forbidden": "Google nie przyznał pełnego dostępu. Zaloguj się ponownie i zatwierdź wszystkie pola wyboru.",
+    "not_found": "Ten wpis już nie istnieje. Odśwież listę.",
+    "rate_limited": "Google na razie ogranicza liczbę żądań. Spróbuj ponownie później.",
+    "network": "Google jest nieosiągalny. Sprawdź połączenie z internetem.",
+    "api_error": "Google odpowiedział na żądanie błędem.",
+    "invalid_response": "Odpowiedź Google była nieoczekiwana. Nic nie zostało zmienione.",
+    "invalid_config": "Logowanie nie jest dostępne w tym programie. Zainstaluj Gotama ponownie.",
+    "timeout": "Logowanie nie zostało zakończone. Przeglądarka została zamknięta lub upłynął czas.",
+    "consent_denied": "Zgoda została anulowana. Nie ustanowiono połączenia.",
+    "state_mismatch": "Odpowiedź Google nie pasuje do tego logowania. Spróbuj ponownie.",
+    "cancelled": "Logowanie zostało przerwane. Możesz spróbować ponownie.",
+    "invalid_code": "Kod potwierdzający jest nieprawidłowy lub wygasł. Rozpocznij logowanie od nowa.",
+    "browser_open_failed": "Nie udało się otworzyć przeglądarki systemowej.",
+    "no_refresh_token": "Google nie potwierdził trwale logowania. Zaloguj się ponownie i zezwól na dostęp.",
+    "services_unverified": "Konfiguracja nie jest jeszcze gotowa: najpierw wszystkie usługi (Gmail, Kalendarz Google, Listy zadań Google, Dysk Google i Dokumenty Google) muszą pomyślnie odpowiedzieć.",
+    "profile_not_found": "Ten profil już nie istnieje. Odśwież listę.",
+    "services_unavailable": "Co najmniej jedna usługa nie odpowiada.",
+    "profiles_not_saveable": "Nie można zapisać profili.",
+    "setup_status_not_saveable": "Nie można zapisać stanu konfiguracji.",
+    "setup_status_reset_failed": "Nie udało się zresetować stanu konfiguracji.",
+    "config_dir_not_writable": "Nie można zapisać w folderze konfiguracji.",
+    "config_not_saveable": "Nie można zapisać konfiguracji.",
+    "file_not_writable": "Nie udało się zapisać pliku.",
+    "invalid_auth_uri": "Nieprawidłowy adres autoryzacji.",
+    "login_aborted": "Proces logowania został przerwany.",
+    "callback_port_open_failed": "Nie udało się otworzyć lokalnego portu wywołania zwrotnego.",
+    "callback_port_unreadable": "Nie można odczytać lokalnego portu wywołania zwrotnego.",
+    "callback_port_not_ready": "Nie udało się przygotować lokalnego portu wywołania zwrotnego.",
+    "callback_port_failed": "Lokalny port wywołania zwrotnego zgłosił błąd.",
+    "token_not_stored": "W magazynie kluczy nie zapisano tokenu odświeżania.",
+    "secure_storage_rejected": "Bezpieczny magazyn kluczy odrzucił żądanie. Nic nie zostało zapisane.",
+    "invalid_scale": "Taka skala nie istnieje.",
+    "invalid_language": "Taki język nie istnieje.",
+    "invalid_appearance": "Ten wygląd nie istnieje.",
+    "invalid_accent": "Ten kolor akcentu jest nieprawidłowy. Wybierz kolor w formacie #RRGGBB.",
+    "preference_not_saveable": "Nie można zapisać ustawienia.",
+    "check_service_disabled": "Usługa jest chwilowo niedostępna. Spróbuj ponownie później.",
+    "check_reauth": "Połączenie wygasło lub zostało odwołane. Zaloguj się ponownie i sprawdź usługi.",
+    "check_scope_forbidden": "Google nie przyznał pełnego dostępu do usługi {{service}}. Zaloguj się ponownie i zatwierdź wszystkie pola wyboru.",
+    "check_forbidden": "Google odmówił dostępu. Sprawdź uprawnienia konta i spróbuj ponownie.",
+    "check_rate_limited": "Usługa {{service}} na razie ogranicza liczbę żądań. Spróbuj ponownie później.",
+    "check_server_error": "Usługa {{service}} teraz nie odpowiada (błąd serwera {{status}}). Spróbuj ponownie później.",
+    "check_api_error": "Żądanie zostało odrzucone z błędem {{status}}. Spróbuj ponownie później.",
+    "invalid_verifier": "Verifier kodu PKCE jest nieprawidłowy.",
+    "task_title_required": "Zadanie musi mieć tytuł.",
+    "task_title_too_long": "Tytuł jest za długi.",
+    "task_notes_too_long": "Notatka jest za długa.",
+    "task_due_invalid": "Termin musi być podany w formacie RRRR-MM-DD.",
+    "task_list_invalid": "Lista zadań jest nieprawidłowa.",
+    "task_invalid": "Zadanie jest nieprawidłowe.",
+    "task_notes_invalid": "Notatka jest nieprawidłowa.",
+    "nothing_changed": "Nic nie zostało zmienione.",
+    "query_invalid": "Wyszukiwanie jest nieprawidłowe. Wpisz krótsze hasło.",
+    "mail_action_invalid": "Ta operacja nie jest dozwolona dla tej wiadomości.",
+    "mail_subject_invalid": "Temat jest nieprawidłowy.",
+    "mail_body_too_long": "Wiadomość jest za długa.",
+    "mail_recipient_invalid": "Podaj co najmniej jednego prawidłowego odbiorcę.",
+    "attachment_too_large": "Załącznik jest za duży do pobrania.",
+    "calendar_range_invalid": "Wybrany okres jest nieprawidłowy.",
+    "drive_folder_invalid": "Folder jest nieprawidłowy.",
+    "file_is_folder": "To jest folder, a nie plik.",
+    "file_too_large": "Plik jest za duży do pobrania.",
+    "doc_complex": "Ten dokument zawiera tabele lub osadzone obiekty. Nie można go tu edytować.",
+    "doc_too_long": "Dokument jest za długi do edycji.",
+    "download_failed": "Nie udało się zapisać pliku.",
+    "doc_title_required": "Dokument wymaga tytułu.",
+    "doc_title_too_long": "Tytuł jest za długi."
+  },
+  "search": {
+    "eyebrow": "Przeszukaj wszystko",
+    "title": "Wyszukiwanie",
+    "description": "Gmail, Kalendarz Google, Dysk Google i Listy zadań Google w jednym miejscu. Ctrl+K otwiera wyszukiwanie z każdego widoku, Esc wraca.",
+    "placeholder": "Przeszukaj Gmail, Kalendarz Google, Dysk Google i Listy zadań Google",
+    "loadingLabel": "Ładowanie danych",
+    "loadFailed": "Nie udało się wczytać wyników wyszukiwania.",
+    "browserOnly": "Wyszukiwanie czyta Twoje dane Google. W podglądzie w przeglądarce niczego nie wyszukuje.",
+    "disconnected": "Do wyszukiwania Gotama musi być połączona z Twoim kontem Google.",
+    "empty": {
+      "title": "Czego szukasz?",
+      "text_one": "Wpisz u góry hasło. Przeszukiwany jest {{formattedCount}} wpis z Gmaila, Kalendarza Google, Dysku Google i List zadań Google.",
+      "text_other": "Wpisz u góry hasło. Przeszukiwane jest {{formattedCount}} wpisu z Gmaila, Kalendarza Google, Dysku Google i List zadań Google.",
+      "text_few": "Wpisz u góry hasło. Przeszukiwane są {{formattedCount}} wpisy z Gmaila, Kalendarza Google, Dysku Google i List zadań Google.",
+      "text_many": "Wpisz u góry hasło. Przeszukiwane jest {{formattedCount}} wpisów z Gmaila, Kalendarza Google, Dysku Google i List zadań Google."
+    },
+    "noResults": {
+      "title": "Brak wyników",
+      "text": "Żaden wpis nie pasuje do „{{query}}”. Spróbuj krótszego słowa."
+    },
+    "summary_one": "{{formattedCount}} wynik dla „{{query}}”",
+    "summary_other": "{{formattedCount}} wyniku dla „{{query}}”",
+    "summary_few": "{{formattedCount}} wyniki dla „{{query}}”",
+    "summary_many": "{{formattedCount}} wyników dla „{{query}}”",
+    "groupHits_one": "{{formattedCount}} wynik",
+    "groupHits_other": "{{formattedCount}} wyniku",
+    "groupHits_few": "{{formattedCount}} wyniki",
+    "groupHits_many": "{{formattedCount}} wyników",
+    "noSubject": "(bez tematu)",
+    "unknownSender": "Nieznany nadawca",
+    "fileKind": {
+      "docs": "Dokumenty Google",
+      "sheets": "Arkusze Google",
+      "slides": "Prezentacje Google",
+      "folder": "Folder",
+      "file": "Plik"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Kalendarz Google",
+    "title": "Kalendarz Google",
+    "description": "Miesiąc, tydzień i dzień w jednym widoku. Wydarzenia z Kalendarza Google w jednym miejscu.",
+    "view": "Widok",
+    "month": "Miesiąc",
+    "week": "Tydzień",
+    "day": "Dzień",
+    "previousMonth": "Poprzedni miesiąc",
+    "nextMonth": "Następny miesiąc",
+    "today": "Dzisiaj",
+    "hint": "Wydarzenia z Kalendarza Google znajdziesz w wyszukiwaniu.",
+    "events": "Wydarzenia",
+    "empty": {
+      "title": "Brak wydarzeń",
+      "text": "W wybranym okresie nie ma wydarzeń."
+    },
+    "weekdays": {
+      "monday": "Pn",
+      "tuesday": "Wt",
+      "wednesday": "Śr",
+      "thursday": "Czw",
+      "friday": "Pt",
+      "saturday": "So",
+      "sunday": "Nd"
+    },
+    "disconnected": "Połącz konto Google, aby zobaczyć swoje wydarzenia.",
+    "loadFailed": "Nie udało się wczytać kalendarza.",
+    "loadingLabel": "Wczytywanie wydarzeń",
+    "previous": "Poprzedni okres",
+    "next": "Następny okres",
+    "calendars": "Kalendarze",
+    "noCalendars": "Brak widocznych kalendarzy.",
+    "more": "Jeszcze {{count}}",
+    "allDay": "Cały dzień",
+    "closeDetails": "Zamknij",
+    "details": {
+      "time": "Godzina",
+      "calendar": "Kalendarz",
+      "location": "Miejsce",
+      "description": "Opis"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Czytaj i przeszukuj wiadomości z Gmaila. Osobne kolumny dla folderów, listy i treści.",
+    "foldersTitle": "Foldery",
+    "folders": {
+      "inbox": "Odebrane",
+      "sent": "Wysłane",
+      "drafts": "Wersje robocze",
+      "archive": "Archiwum",
+      "spam": "Spam",
+      "trash": "Kosz",
+      "all": "Wszystkie wiadomości"
+    },
+    "unread": "Nieprzeczytane",
+    "back": "Wstecz",
+    "search": "Przeszukaj wiadomości",
+    "filter": "Filtr",
+    "all": "Wszystkie",
+    "empty": {
+      "title": "Brak wiadomości",
+      "text": "W tym folderze nie ma wiadomości.",
+      "search": "Nie znaleziono wiadomości. Sprawdź wyszukiwanie lub folder."
+    },
+    "reader": {
+      "title": "Nie otwarto żadnej wiadomości",
+      "text": "Treść wiadomości pojawi się tutaj w spokojnej szerokości do czytania."
+    },
+    "compose": "Nowa wiadomość",
+    "composeTitle": "Nowa wiadomość",
+    "actionsMenu": "Akcje",
+    "replyTitle": "Odpowiedz",
+    "forwardTitle": "Przekaż dalej",
+    "fields": {
+      "from": "Od",
+      "to": "Do",
+      "cc": "DW",
+      "date": "Data",
+      "subject": "Temat",
+      "body": "Wiadomość"
+    },
+    "send": "Wyślij",
+    "sending": "Wysyłanie …",
+    "sent": "Wiadomość wysłana.",
+    "sendFailed": "Nie udało się wysłać wiadomości.",
+    "disconnected": "Połącz konto Google, aby zobaczyć skrzynkę.",
+    "loadFailed": "Nie udało się wczytać wiadomości.",
+    "loadingLabel": "Wczytywanie wiadomości",
+    "detailLoadFailed": "Nie udało się wczytać wiadomości.",
+    "loadMore": "Wczytaj więcej",
+    "noSubject": "(bez tematu)",
+    "attachments": "Załączniki",
+    "download": "Pobierz",
+    "actions": {
+      "reply": "Odpowiedz",
+      "forward": "Przekaż dalej",
+      "markRead": "Oznacz jako przeczytane",
+      "markUnread": "Oznacz jako nieprzeczytane",
+      "archive": "Archiwizuj",
+      "trash": "Usuń",
+      "restore": "Przywróć",
+      "replyAll": "Odpowiedz wszystkim",
+      "spam": "Oznacz jako spam",
+      "notSpam": "To nie spam",
+      "moveInbox": "Przenieś do skrzynki odbiorczej"
+    },
+    "searchScope": "Zakres wyszukiwania",
+    "searchInFolder": "W folderze",
+    "searchEverywhere": "Wszędzie"
+  },
+  "drive": {
+    "eyebrow": "Dysk Google",
+    "title": "Dysk Google",
+    "description": "Foldery, dokumenty i ostatnio zmienione pliki na Dysku Google. Dokumenty Google są rozpoznawane i prowadzone osobno.",
+    "myStorage": "Moje pliki",
+    "googleDocs": "Dokumenty Google",
+    "search": "Przeszukaj pliki",
+    "view": "Wyświetlanie",
+    "list": "Lista",
+    "grid": "Siatka",
+    "columns": {
+      "name": "Nazwa",
+      "modified": "Zmieniono",
+      "size": "Rozmiar"
+    },
+    "empty": {
+      "title": "Brak plików",
+      "text": "W tym folderze nie ma plików."
+    },
+    "loadFailed": "Nie udało się wczytać plików.",
+    "loadingLabel": "Wczytywanie plików",
+    "loadMore": "Wczytaj więcej",
+    "disconnected": "Połącz konto Google, aby zobaczyć swoje pliki.",
+    "noResults": {
+      "title": "Brak wyników",
+      "text": "Nie znaleziono plików. Sprawdź wyszukiwanie."
+    },
+    "preview": {
+      "title": "Podgląd",
+      "loading": "Wczytywanie podglądu …",
+      "unavailable": "Dla tego typu plików nie ma podglądu tekstowego. Możesz pobrać plik.",
+      "failed": "Nie udało się wczytać podglądu.",
+      "zoomIn": "Powiększ",
+      "zoomOut": "Pomniejsz",
+      "zoomReset": "Rozmiar oryginalny",
+      "fullscreen": "Pełny ekran",
+      "exitFullscreen": "Zamknij pełny ekran",
+      "page": "Strona {{current}} z {{total}}",
+      "previousPage": "Poprzednia strona",
+      "nextPage": "Następna strona",
+      "pdfUnavailable": "Podgląd PDF nie jest dostępny na tym urządzeniu. Możesz pobrać plik."
+    },
+    "download": "Pobierz",
+    "downloading": "Pobieranie …",
+    "downloadFailed": "Nie udało się pobrać pliku.",
+    "openInDocs": "Otwórz dokument",
+    "breadcrumb": "Ścieżka",
+    "downloadSaved": "Zapisano: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Dokumenty Google",
+    "title": "Dokumenty Google",
+    "description": "Dokumenty w Dokumentach Google z Twojego Dysku Google.",
+    "loadFailed": "Nie udało się wczytać Dokumentów Google.",
+    "browserOnly": "Dokumenty Google czytają pliki z Dokumentów Google przez Dysk Google. W podglądzie w przeglądarce nie są wczytywane żadne dane konta.",
+    "loadingLabel": "Ładowanie Dokumentów Google",
+    "disconnected": "Połącz konto Google, aby zobaczyć swoje dokumenty w Dokumentach Google.",
+    "empty": {
+      "title": "Brak dokumentów w Dokumentach Google",
+      "text": "W ostatnio zmienionych plikach Twojego Dysku Google nie ma dokumentu w Dokumentach Google. Pełną listę plików pokazuje Dysk Google."
+    },
+    "toDrive": "Przejdź do Dysku Google",
+    "count_one": "{{formattedCount}} dokument",
+    "count_other": "{{formattedCount}} dokumentu",
+    "count_few": "{{formattedCount}} dokumenty",
+    "count_many": "{{formattedCount}} dokumentów",
+    "unnamed": "Bez nazwy",
+    "documents": "Dokumenty",
+    "edit": "Edytuj",
+    "save": "Zapisz",
+    "saving": "Zapisywanie …",
+    "saveFailed": "Nie udało się zapisać dokumentu.",
+    "editableHint": "Czytaj i edytuj",
+    "readOnlyHint": "Tylko do odczytu",
+    "editNote": "Edytuj tekst jako proste akapity. Formatowanie, takie jak pogrubienie czy listy, zostanie usunięte przy zapisie.",
+    "complex": "Ten dokument zawiera tabele lub osadzone obiekty. Można go tu tylko czytać.",
+    "emptyDocument": {
+      "title": "Pusty dokument",
+      "text": "Ten dokument nie zawiera jeszcze tekstu."
+    },
+    "search": "Szukaj dokumentów",
+    "newDocument": "Nowy dokument",
+    "newDocumentTitle": "Nowy dokument",
+    "titleLabel": "Tytuł",
+    "titlePlaceholder": "Tytuł dokumentu",
+    "create": "Utwórz",
+    "creating": "Tworzenie …",
+    "createFailed": "Nie udało się utworzyć dokumentu.",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "noResults": {
+      "title": "Brak wyników",
+      "text": "Nie znaleziono dokumentów. Sprawdź wyszukiwanie."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Listy zadań Google",
+    "title": "Listy zadań Google",
+    "description": "Twoje własne listy w usłudze Listy zadań Google: tworzenie, edycja, oznaczanie i usuwanie.",
+    "working": "Pracuje …",
+    "titleRequired": "Zadanie musi mieć tytuł.",
+    "disconnected": {
+      "title": "Nie połączono konta Google",
+      "text": "Połącz swoje konto w ustawieniach. Potem pojawią się tutaj wyłącznie listy zadań Twojego konta."
+    },
+    "lists": "Listy",
+    "reloadLists": "Odśwież",
+    "reloadListsLabel": "Odśwież listy",
+    "listsLoadFailed": "Nie udało się wczytać list.",
+    "noLists": "Brak widocznej listy na koncie.",
+    "railFoot": "Bezpośrednio z usługi Listy zadań Google",
+    "openCount_one": "{{formattedCount}} otwarte zadanie",
+    "openCount_other": "{{formattedCount}} otwartego zadania",
+    "openCount_few": "{{formattedCount}} otwarte zadania",
+    "openCount_many": "{{formattedCount}} otwartych zadań",
+    "filter": "Filtr zadań",
+    "open": "Otwarte",
+    "withCompleted": "Z ukończonymi",
+    "newTask": "Nowe zadanie",
+    "discardNewLabel": "Odrzuć nowe zadanie",
+    "discard": "Odrzuć",
+    "fields": {
+      "title": "Tytuł",
+      "titlePlaceholder": "Co jest do zrobienia?",
+      "due": "Termin",
+      "notes": "Notatka",
+      "notesPlaceholder": "Opcjonalnie"
+    },
+    "saveTask": "Zapisz zadanie",
+    "saveChanges": "Zapisz zmiany",
+    "loadingLabel": "Ładowanie zadań",
+    "empty": {
+      "all": {
+        "title": "Brak zadań na tej liście",
+        "text": "Na tej liście nie ma żadnych zadań."
+      },
+      "open": {
+        "title": "Brak otwartych zadań",
+        "text": "Wszystko zrobione. Nowe zadania dodasz przez „Nowe zadanie”."
+      }
+    },
+    "addTask": "Utwórz zadanie",
+    "aria": {
+      "reopen": "Otwórz ponownie zadanie „{{title}}”",
+      "complete": "Oznacz jako wykonane zadanie „{{title}}”",
+      "edit": "Edytuj zadanie „{{title}}”",
+      "delete": "Usuń zadanie „{{title}}”"
+    },
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "overdue": "Po terminie {{date}}",
+    "due": "Termin {{date}}",
+    "noDue": "Bez terminu",
+    "done": "Wykonane",
+    "deleteDialog": {
+      "title": "Usunąć zadanie?",
+      "text": "„{{title}}” zostanie trwale usunięte z „{{list}}”.",
+      "defaultList": "listy"
+    }
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "description": "Wygląd, profile Google, bezpieczny magazyn i informacje o aplikacji.",
+    "actionFailed": "Operacja nie powiodła się.",
+    "scaleSaveFailed": "Nie udało się zapisać skali.",
+    "setupOpenFailed": "Nie udało się otworzyć kreatora.",
+    "browserBanner": "Połączenie z Google, profile i zapisana skala działają tylko w aplikacji na komputer. Ta strona nie pokazuje zapisanego stanu.",
+    "reauth": {
+      "title": "Połączenie wygasło",
+      "text": "Połączenie aktywnego profilu wygasło lub zostało odwołane. Połącz konto ponownie, aby dalej korzystać z usług Google."
+    },
+    "scale": {
+      "label": "Skala",
+      "compact": "Kompaktowa",
+      "standard": "Standardowa",
+      "large": "Duża",
+      "xlarge": "Bardzo duża"
+    },
+    "appearance": {
+      "title": "Wygląd",
+      "hint": "Kolory i akcent",
+      "note": "Wybór działa od razu i pozostaje zapisany po ponownym uruchomieniu.",
+      "label": "Motyw",
+      "standard": "Standardowy",
+      "dark": "Ciemny",
+      "light": "Jasny",
+      "custom": "Własny kolor",
+      "accentLabel": "Kolor akcentu",
+      "accentNote": "Kolor przycisków, zaznaczenia i fokusu. Kolor tekstu dostosowuje się automatycznie, aby zachować czytelny kontrast."
+    },
+    "language": {
+      "title": "Język",
+      "hint": "Język wyświetlania",
+      "label": "Język wyświetlania",
+      "note": "Wybór działa od razu w całej aplikacji i zostaje zapisany.",
+      "ariaLabel": "Język",
+      "saveFailed": "Nie udało się zapisać języka."
+    },
+    "messages": {
+      "connectedPersistent": "Konto połączone. Logowanie jest przechowywane w bezpiecznym magazynie tego komputera.",
+      "connectedSession": "Konto połączone na czas tej sesji. Ten komputer nie ma bezpiecznego magazynu.",
+      "profileAdded": "Profil {{email}} został dodany i aktywowany.",
+      "profileAddedGeneric": "Dodano i aktywowano kolejny profil.",
+      "profileSwitched": "Aktywny profil: {{email}}.",
+      "profileSwitchedGeneric": "Przełączono profil.",
+      "verifyOk": "Wszystkie usługi odpowiadają: Gmail, Kalendarz Google, Listy zadań Google, Dysk Google i Dokumenty Google.",
+      "disconnectedRevoked": "Konto rozłączone. Dostęp został odwołany w Google.",
+      "disconnectedWarning": "Konto rozłączone. Uwaga: {{warning}}",
+      "disconnectedNone": "Konto rozłączone. Nie zapisano żadnego logowania."
+    },
+    "profiles": {
+      "title": "Profile",
+      "hint": "Konta Google",
+      "empty": "Nie połączono jeszcze żadnego konta Google. Pierwszy profil utworzy konfiguracja wstępna lub przycisk poniżej.",
+      "metaPersistent": " · własny wpis w bezpiecznym magazynie",
+      "metaSession": " · tylko ta sesja",
+      "switching": "Przełączanie …",
+      "switch": "Przełącz",
+      "note": "Podczas dodawania otworzy się logowanie Google w przeglądarce. Tam możesz wybrać inne konto Google. Każdy profil ma własne tokeny i własne dane; Gmail, Kalendarz Google, Listy zadań Google i Dysk Google nigdy nie są mieszane między profilami."
+    },
+    "connection": {
+      "title": "Połączenie z Google",
+      "activeProfile": "Aktywny profil",
+      "activeAccount": "Aktywne konto",
+      "accountFallback": "Aplikacja działa wyłącznie z Twoim własnym kontem Google.",
+      "connectedSince": "Połączono od {{date}}",
+      "addressForDisplay": " · adres tylko do wyświetlenia",
+      "reconnect": "Połącz ponownie",
+      "connect": "Połącz konto",
+      "verifying": "Sprawdzanie …",
+      "verify": "Sprawdź połączenie",
+      "disconnecting": "Rozłączanie …",
+      "disconnectProfile": "Rozłącz ten profil",
+      "note": "Podczas łączenia otworzy się logowanie w przeglądarce. Gotama nie widzi Twojego hasła. Prosi o dostęp do Gmaila (czytanie, zarządzanie, wysyłanie), Kalendarza Google (wydarzenia i lista kalendarzy), List zadań Google, Dysku Google (wybrane pliki i czytanie) oraz Dokumentów Google (czytanie i edycja).",
+      "persistent": "Zapisano na stałe",
+      "sessionOnly": "Tylko ta sesja"
+    },
+    "setup": {
+      "title": "Konfiguracja wstępna",
+      "hint": "Kreator z przewodnikiem",
+      "restartTitle": "Uruchom kreator ponownie",
+      "restartText": "Kreator ponownie poprowadzi przez logowanie do Google. Obecne profile pozostaną nienaruszone.",
+      "opening": "Otwieranie …",
+      "restart": "Uruchom konfigurację ponownie"
+    },
+    "storage": {
+      "title": "Bezpieczny magazyn",
+      "hint": "Magazyn kluczy systemu",
+      "management": "Zarządzanie kluczami",
+      "text": "Logowania znajdują się wyłącznie w bezpiecznym magazynie systemu. Każdy profil ma tam własny wpis. Nie ma przechowywania w postaci jawnej ani w przeglądarce.",
+      "unavailable": "Niedostępny",
+      "status": "Status",
+      "statusBrowser": "Warstwa natywna podaje stan magazynu tylko w aplikacji na komputer.",
+      "unavailableNote": "Bez bezpiecznego magazynu połączenie obowiązuje tylko do zamknięcia aplikacji. Kolejne profile wymagają bezpiecznego magazynu."
+    },
+    "about": {
+      "title": "O aplikacji Gotama",
+      "version": "Wersja {{version}}",
+      "platform": "Platforma",
+      "platformDesktop": "Komputer",
+      "scope": "Zakres",
+      "scopeValue": "Gmail, Kalendarz Google, Listy zadań Google, Dysk Google i Dokumenty Google",
+      "dataPath": "Ścieżka danych",
+      "dataPathValue": "Bezpośrednio do Google",
+      "note": "Aplikacja używa praw zapisu dla Gmaila, Kalendarza Google, List zadań Google, Dokumentów Google i wybranych plików na Dysku Google. Aplikacja nie przesyła danych na własne serwery. Wszystkie wywołania trafiają bezpośrednio do Google. Znaki towarowe usług Google oznaczają tylko daną usługę. Samodzielny produkt, nie jest oficjalnym produktem Google."
+    },
+    "disconnectDialog": {
+      "title": "Rozłączyć profil?",
+      "textWithEmail": "Dostęp dla {{email}} zostanie odwołany w Google i usunięty na tym komputerze. Zadania nie będą już widoczne w tym profilu, dopóki ponownie nie połączysz konta.",
+      "textGeneric": "Dostęp zostanie odwołany w Google i usunięty na tym komputerze. Zadania nie będą już widoczne, dopóki ponownie nie połączysz konta.",
+      "confirm": "Rozłącz profil",
+      "hint": "Twoje konto Google pozostanie bez zmian. Odebrany zostanie tylko dostęp tego profilu w Gotama. Inne profile zostaną zachowane."
+    }
+  },
+  "setup": {
+    "languageLabel": "Język",
+    "progressLabel": "Kroki konfiguracji",
+    "stepOf": "Krok {{current}} z {{total}}",
+    "checkingTitle": "Sprawdzanie usług",
+    "steps": {
+      "welcome": "Powitanie",
+      "login": "Logowanie",
+      "done": "Gotowe"
+    },
+    "browserOnly": "Logowanie wymaga aplikacji na komputer. W podglądzie w przeglądarce żadne konto nie zostanie połączone.",
+    "errors": {
+      "checksFailed": "Nie udało się sprawdzić usług. Spróbuj ponownie.",
+      "loginFailed": "Logowanie nie powiodło się. Spróbuj ponownie.",
+      "finishFailed": "Nie udało się zakończyć konfiguracji."
+    },
+    "step1": {
+      "title": "Witaj w Gotama",
+      "lead": "Gotama pokazuje Gmail, Kalendarz Google, Listy zadań Google i pliki w jednym miejscu. Wszystko pozostaje na tym komputerze.",
+      "point1": "Naciskasz przycisk i logujesz się w Google.",
+      "point2": "Gotama nigdy nie widzi Twojego hasła. Logowanie odbywa się w przeglądarce.",
+      "point3": "Możesz w każdej chwili rozłączyć połączenie.",
+      "note": "To zajmuje około minuty. Potrzebujesz tylko swojego konta Google.",
+      "start": "Zaczynajmy"
+    },
+    "step2": {
+      "title": "Zaloguj się przez Google",
+      "lead": "Otworzy się Twoja przeglądarka. Wybierz tam swoje konto Google i potwierdź dostęp. Potem wrócisz tutaj.",
+      "waitingTitle": "Oczekiwanie na potwierdzenie w przeglądarce …",
+      "waitingText": "Wybierz konto i kliknij „Zezwól”. Możesz w każdej chwili anulować.",
+      "checkingWaitTitle": "Sprawdzanie usług …",
+      "checkingWaitText": "Gotama testuje Gmail, Kalendarz Google, Listy zadań Google, Dysk Google i Dokumenty Google prawdziwym żądaniem.",
+      "checkErrorTitle": "Sprawdzenie niemożliwe",
+      "failedTitle": "Konfiguracja nie jest jeszcze gotowa",
+      "failedText": "Co najmniej jedna usługa nie odpowiada. Usuń problemy poniżej i sprawdź ponownie.",
+      "checkOk": ": odpowiada.",
+      "loginErrorTitle": "To się nie udało",
+      "note": "Gotama prosi o dostęp do Gmaila, Kalendarza Google, List zadań Google, Dysku Google i Dokumentów Google. Aplikacja nigdy nie widzi Twojego hasła.",
+      "waitingHint": "Aplikacja czeka na Google.",
+      "cancelling": "Anulowanie …",
+      "checkingHint": "Usługi są sprawdzane …",
+      "retry": "Sprawdź ponownie",
+      "relogin": "Zaloguj ponownie",
+      "tryAgain": "Spróbuj ponownie",
+      "loginButton": "Zaloguj się przez Google"
+    },
+    "step3": {
+      "title": "Połączono",
+      "lead": "Wszystkie usługi odpowiadają. Gotama jest skonfigurowana, nie musisz nic więcej robić.",
+      "account": "Konto",
+      "yourAccount": "Twoje konto Google",
+      "allowedText": "Gmail (czytanie, zarządzanie, wysyłanie), Kalendarz Google (wydarzenia i lista kalendarzy), Listy zadań Google (zarządzanie), Dysk Google (wybrane pliki i czytanie) oraz Dokumenty Google (czytanie i edycja).",
+      "storage": "Gdzie są przechowywane dane",
+      "storagePersistent": "Logowanie jest przechowywane w bezpiecznym magazynie tego komputera. Nic nie trafia na nasz serwer.",
+      "storageSession": "Logowanie obowiązuje tylko do zamknięcia aplikacji. Ten komputer nie ma bezpiecznego magazynu.",
+      "note": "Możesz w każdej chwili rozłączyć połączenie w ustawieniach.",
+      "closing": "Zamykanie …",
+      "finish": "Gotowe"
+    }
+  }
+}

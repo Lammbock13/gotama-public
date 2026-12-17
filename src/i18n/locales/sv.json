@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama startas …",
+    "skipToContent": "Hoppa till innehållet",
+    "independentNote": "Oberoende produkt, ingen Google-produkt.",
+    "independentOfficialNote": "Fristående produkt, ingen officiell Google-produkt."
+  },
+  "common": {
+    "connected": "Ansluten",
+    "disconnected": "Inte ansluten",
+    "active": "Aktiv",
+    "needsReauth": "Inloggning krävs",
+    "connectionChecking": "Anslutningen kontrolleras",
+    "waitingForBrowser": "Väntar på webbläsaren …",
+    "addProfile": "Lägg till en profil till",
+    "toSettings": "Till inställningarna",
+    "googleAccount": "Google-konto",
+    "untitled": "Utan titel",
+    "loading": "Läser in …",
+    "refresh": "Uppdatera",
+    "retry": "Försök igen",
+    "cancel": "Avbryt",
+    "dismiss": "Dölj",
+    "unknown": "okänt",
+    "desktopOnlyTitle": "Endast i skrivbordsappen",
+    "browserPreview": "Webbläsarförhandsvisning",
+    "allowed": "Vad Gotama får göra",
+    "modified": "Ändrad {{date}}",
+    "back": "Tillbaka"
+  },
+  "nav": {
+    "search": {
+      "label": "Sök",
+      "description": "Sök i Gmail, Google Kalender, Google Drive och Google Tasks"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Meddelanden från Gmail"
+    },
+    "calendar": {
+      "label": "Google Kalender",
+      "description": "Händelser från Google Kalender"
+    },
+    "tasks": {
+      "label": "Google Tasks",
+      "description": "Listor från Google Tasks"
+    },
+    "drive": {
+      "label": "Google Drive",
+      "description": "Filer från Google Drive"
+    },
+    "docs": {
+      "label": "Google Dokument",
+      "description": "Dokument i Google Dokument"
+    },
+    "settings": {
+      "label": "Inställningar",
+      "description": "Anslutning, lagring och appinformation"
+    }
+  },
+  "sidebar": {
+    "navigation": "Huvudnavigering",
+    "groups": {
+      "start": "Start",
+      "google": "Google-tjänster",
+      "system": "System"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Google Kalender",
+    "tasks": "Google Tasks",
+    "drive": "Google Drive",
+    "docs": "Google Dokument"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – till sökningen",
+    "connectionManager": "Hantera Google-anslutningen",
+    "profile": {
+      "menuLabel": "Google-profiler",
+      "title": "Google-profiler",
+      "switch": "Byt profil",
+      "switchAria": "Byt profil {{account}}",
+      "switchFailed": "Bytet gick inte att genomföra.",
+      "addFailed": "Profilen kunde inte läggas till.",
+      "manage": "Hantera profiler"
+    }
+  },
+  "window": {
+    "controls": "Fönsterkontroller",
+    "minimize": "Minimera",
+    "minimizeLabel": "Minimera fönstret",
+    "maximize": "Maximera",
+    "maximizeLabel": "Maximera fönstret",
+    "restore": "Återställ",
+    "restoreLabel": "Återställ fönstret",
+    "close": "Stäng",
+    "closeLabel": "Stäng fönstret"
+  },
+  "dialog": {
+    "close": "Stäng dialogrutan"
+  },
+  "greeting": {
+    "morning": "God morgon.",
+    "noon": "God dag.",
+    "evening": "God kväll."
+  },
+  "scopes": {
+    "tasks": "Google Tasks",
+    "gmailModify": "Gmail (läsa och hantera)",
+    "gmailSend": "Gmail (skicka)",
+    "calendarEvents": "Google Kalender (händelser)",
+    "calendarList": "Google Kalender (lista)",
+    "driveFile": "Google Drive (valda filer)",
+    "driveReadonly": "Google Drive (läsa)",
+    "documents": "Google Dokument (läsa och redigera)",
+    "account": "Kontoadress"
+  },
+  "storage": {
+    "backends": {
+      "system": "Systemets säkra lagring",
+      "windows": "Windows säkra lagring",
+      "macos": "macOS nyckelring",
+      "unsupported": "Operativsystemet stöds inte"
+    },
+    "messages": {
+      "available": "Inloggningen kan sparas på ett säkert sätt. Den finns bara på den här datorn.",
+      "unavailable": "Ingen säker lagring hittades. Gotama kommer bara ihåg inloggningen till appen avslutas."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama känner inte till din adress. Inloggningen gäller kontot du valde i webbläsaren.",
+      "emailConfirmed": "Inloggad med Google-kontot du bekräftade i webbläsaren."
+    }
+  },
+  "errors": {
+    "internal": "Appen kunde inte utföra förfrågan. Försök igen.",
+    "not_configured": "Inloggningen är inte tillgänglig i det här programmet. Installera Gotama igen.",
+    "not_connected": "Inget Google-konto är anslutet. Anslut ditt konto först.",
+    "storage_unavailable": "Den här datorn har ingen säker lagring. Gotama kommer bara ihåg inloggningen till appen avslutas.",
+    "needs_reauth": "Anslutningen har gått ut eller har återkallats. Anslut kontot igen.",
+    "forbidden": "Google har inte gett fullständig åtkomst. Logga in igen och bekräfta alla kryssrutor.",
+    "not_found": "Posten finns inte längre. Läs in listan igen.",
+    "rate_limited": "Google begränsar förfrågningarna just nu. Försök igen senare.",
+    "network": "Google kan inte nås. Kontrollera internetanslutningen.",
+    "api_error": "Google svarade på förfrågan med ett fel.",
+    "invalid_response": "Svaret från Google var oväntat. Inget har ändrats.",
+    "invalid_config": "Inloggningen är inte tillgänglig i det här programmet. Installera Gotama igen.",
+    "timeout": "Inloggningen slutfördes inte. Webbläsaren stängdes eller tiden tog slut.",
+    "consent_denied": "Samtycket avbröts. Ingen anslutning upprättades.",
+    "state_mismatch": "Svaret från Google matchar inte den här inloggningen. Försök igen.",
+    "cancelled": "Inloggningen avbröts. Du kan försöka igen.",
+    "invalid_code": "Bekräftelsekoden är ogiltig eller har gått ut. Starta inloggningen igen.",
+    "browser_open_failed": "Systemwebbläsaren kunde inte öppnas.",
+    "no_refresh_token": "Google bekräftade inte inloggningen permanent. Logga in igen och tillåt åtkomst.",
+    "services_unverified": "Installationen är inte klar ännu: först måste alla tjänster (Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument) svara med lyckat resultat.",
+    "profile_not_found": "Profilen finns inte längre. Läs in listan igen.",
+    "services_unavailable": "Minst en tjänst svarar inte.",
+    "profiles_not_saveable": "Profilerna kan inte sparas.",
+    "setup_status_not_saveable": "Installationsstatusen kan inte sparas.",
+    "setup_status_reset_failed": "Installationsstatusen kunde inte återställas.",
+    "config_dir_not_writable": "Konfigurationsmappen är inte skrivbar.",
+    "config_not_saveable": "Konfigurationen kan inte sparas.",
+    "file_not_writable": "Filen kunde inte skrivas.",
+    "invalid_auth_uri": "Auktoriseringsadressen är ogiltig.",
+    "login_aborted": "Inloggningsprocessen avbröts.",
+    "callback_port_open_failed": "Den lokala returporten kunde inte öppnas.",
+    "callback_port_unreadable": "Den lokala returporten kan inte läsas.",
+    "callback_port_not_ready": "Den lokala returporten kunde inte förberedas.",
+    "callback_port_failed": "Den lokala returporten rapporterade ett fel.",
+    "token_not_stored": "Det finns ingen förnyelsenyckel lagrad i nyckelringen.",
+    "secure_storage_rejected": "Den säkra nyckelringen avvisade förfrågan. Inget sparades.",
+    "invalid_scale": "Den skalan finns inte.",
+    "invalid_language": "Det språket finns inte.",
+    "invalid_appearance": "Detta utseende finns inte.",
+    "invalid_accent": "Denna accentfärg är ogiltig. Välj en färg i formatet #RRGGBB.",
+    "preference_not_saveable": "Inställningen kan inte sparas.",
+    "check_service_disabled": "Tjänsten är inte tillgänglig just nu. Försök igen senare.",
+    "check_reauth": "Anslutningen har gått ut eller har återkallats. Logga in igen och kontrollera tjänsterna efteråt.",
+    "check_scope_forbidden": "Google har inte gett fullständig åtkomst till {{service}}. Logga in igen och bekräfta alla kryssrutor.",
+    "check_forbidden": "Google nekade åtkomst. Kontrollera kontots behörigheter och försök igen.",
+    "check_rate_limited": "{{service}} begränsar förfrågningarna just nu. Försök igen senare.",
+    "check_server_error": "{{service}} svarar inte just nu (serverfel {{status}}). Försök igen senare.",
+    "check_api_error": "Förfrågan avvisades med fel {{status}}. Försök igen senare.",
+    "invalid_verifier": "PKCE-kodverifieraren är ogiltig.",
+    "task_title_required": "Uppgiften behöver en titel.",
+    "task_title_too_long": "Titeln är för lång.",
+    "task_notes_too_long": "Anteckningen är för lång.",
+    "task_due_invalid": "Förfallodatumet måste anges i formatet ÅÅÅÅ-MM-DD.",
+    "task_list_invalid": "Uppgiftslistan är ogiltig.",
+    "task_invalid": "Uppgiften är ogiltig.",
+    "task_notes_invalid": "Anteckningen är ogiltig.",
+    "nothing_changed": "Ingenting ändrades.",
+    "query_invalid": "Sökningen är ogiltig. Ange en kortare sökterm.",
+    "mail_action_invalid": "Åtgärden är inte tillåten för meddelandet.",
+    "mail_subject_invalid": "Ämnet är ogiltigt.",
+    "mail_body_too_long": "Meddelandet är för långt.",
+    "mail_recipient_invalid": "Ange minst en giltig mottagare.",
+    "attachment_too_large": "Bilagan är för stor för att laddas ned.",
+    "calendar_range_invalid": "Den valda perioden är ogiltig.",
+    "drive_folder_invalid": "Mappen är ogiltig.",
+    "file_is_folder": "Detta är en mapp, inte en fil.",
+    "file_too_large": "Filen är för stor för att laddas ned.",
+    "doc_complex": "Dokumentet innehåller tabeller eller inbäddade objekt. Det kan inte redigeras här.",
+    "doc_too_long": "Dokumentet är för långt för att redigeras.",
+    "download_failed": "Filen kunde inte sparas.",
+    "doc_title_required": "Dokumentet behöver en titel.",
+    "doc_title_too_long": "Titeln är för lång."
+  },
+  "search": {
+    "eyebrow": "Sök i allt",
+    "title": "Sök",
+    "description": "Gmail, Google Kalender, Google Drive och Google Tasks på ett ställe. Ctrl+K öppnar sökningen från alla vyer, Esc går tillbaka.",
+    "placeholder": "Sök i Gmail, Google Kalender, Google Drive och Google Tasks",
+    "loadingLabel": "Data läses in",
+    "loadFailed": "Sökningen kunde inte läsas in.",
+    "browserOnly": "Sökningen läser dina Google-data. I webbläsarförhandsvisningen söker den inte.",
+    "disconnected": "För sökningen måste Gotama vara anslutet till ditt Google-konto.",
+    "empty": {
+      "title": "Vad letar du efter?",
+      "text_one": "Skriv ett ord ovan. {{formattedCount}} post från Gmail, Google Kalender, Google Drive och Google Tasks genomsöks.",
+      "text_other": "Skriv ett ord ovan. {{formattedCount}} poster från Gmail, Google Kalender, Google Drive och Google Tasks genomsöks.",
+      "text_few": "Skriv ett ord ovan. {{formattedCount}} poster från Gmail, Google Kalender, Google Drive och Google Tasks genomsöks.",
+      "text_many": "Skriv ett ord ovan. {{formattedCount}} poster från Gmail, Google Kalender, Google Drive och Google Tasks genomsöks."
+    },
+    "noResults": {
+      "title": "Inga träffar",
+      "text": "Ingen post matchar ”{{query}}”. Prova ett kortare ord."
+    },
+    "summary_one": "{{formattedCount}} träff för ”{{query}}”",
+    "summary_other": "{{formattedCount}} träffar för ”{{query}}”",
+    "summary_few": "{{formattedCount}} träffar för ”{{query}}”",
+    "summary_many": "{{formattedCount}} träffar för ”{{query}}”",
+    "groupHits_one": "{{formattedCount}} träff",
+    "groupHits_other": "{{formattedCount}} träffar",
+    "groupHits_few": "{{formattedCount}} träffar",
+    "groupHits_many": "{{formattedCount}} träffar",
+    "noSubject": "(utan ämne)",
+    "unknownSender": "Okänd avsändare",
+    "fileKind": {
+      "docs": "Google Dokument",
+      "sheets": "Google Kalkylark",
+      "slides": "Google Presentationer",
+      "folder": "Mapp",
+      "file": "Fil"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Google Kalender",
+    "title": "Google Kalender",
+    "description": "Månad, vecka och dag i överblick. Händelser från Google Kalender på ett ställe.",
+    "view": "Vy",
+    "month": "Månad",
+    "week": "Vecka",
+    "day": "Dag",
+    "previousMonth": "Föregående månad",
+    "nextMonth": "Nästa månad",
+    "today": "I dag",
+    "hint": "Händelser från Google Kalender hittar du i sökningen.",
+    "events": "Händelser",
+    "empty": {
+      "title": "Inga händelser",
+      "text": "Det finns inga händelser i den valda perioden."
+    },
+    "weekdays": {
+      "monday": "Mån",
+      "tuesday": "Tis",
+      "wednesday": "Ons",
+      "thursday": "Tor",
+      "friday": "Fre",
+      "saturday": "Lör",
+      "sunday": "Sön"
+    },
+    "disconnected": "Anslut ett Google-konto för att se dina händelser.",
+    "loadFailed": "Kalendern kunde inte laddas.",
+    "loadingLabel": "Händelser laddas",
+    "previous": "Föregående period",
+    "next": "Nästa period",
+    "calendars": "Kalendrar",
+    "noCalendars": "Inga kalendrar synliga.",
+    "more": "{{count}} fler",
+    "allDay": "Hela dagen",
+    "closeDetails": "Stäng",
+    "details": {
+      "time": "Tid",
+      "calendar": "Kalender",
+      "location": "Plats",
+      "description": "Beskrivning"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Läs och sök meddelanden från Gmail. Separata kolumner för mappar, lista och innehåll.",
+    "foldersTitle": "Mappar",
+    "folders": {
+      "inbox": "Inkorg",
+      "sent": "Skickat",
+      "drafts": "Utkast",
+      "archive": "Arkiv",
+      "spam": "Spam",
+      "trash": "Papperskorgen",
+      "all": "Alla meddelanden"
+    },
+    "unread": "Olästa",
+    "back": "Tillbaka",
+    "search": "Sök meddelanden",
+    "filter": "Filter",
+    "all": "Alla",
+    "empty": {
+      "title": "Inga meddelanden",
+      "text": "Det finns inga meddelanden i den här mappen.",
+      "search": "Inga meddelanden hittades. Kontrollera sökningen eller mappen."
+    },
+    "reader": {
+      "title": "Inget meddelande öppnat",
+      "text": "Innehållet i ett meddelande visas här i en lugn läskolumn."
+    },
+    "compose": "Skriv",
+    "composeTitle": "Nytt meddelande",
+    "actionsMenu": "Åtgärder",
+    "replyTitle": "Svara",
+    "forwardTitle": "Vidarebefordra",
+    "fields": {
+      "from": "Från",
+      "to": "Till",
+      "cc": "Kopia",
+      "date": "Datum",
+      "subject": "Ämne",
+      "body": "Meddelande"
+    },
+    "send": "Skicka",
+    "sending": "Skickar …",
+    "sent": "Meddelandet skickades.",
+    "sendFailed": "Meddelandet kunde inte skickas.",
+    "disconnected": "Anslut ett Google-konto för att se din inkorg.",
+    "loadFailed": "Meddelanden kunde inte laddas.",
+    "loadingLabel": "Meddelanden laddas",
+    "detailLoadFailed": "Meddelandet kunde inte laddas.",
+    "loadMore": "Ladda fler",
+    "noSubject": "(inget ämne)",
+    "attachments": "Bilagor",
+    "download": "Ladda ned",
+    "actions": {
+      "reply": "Svara",
+      "forward": "Vidarebefordra",
+      "markRead": "Markera som läst",
+      "markUnread": "Markera som oläst",
+      "archive": "Arkivera",
+      "trash": "Ta bort",
+      "restore": "Återställ",
+      "replyAll": "Svara alla",
+      "spam": "Markera som skräppost",
+      "notSpam": "Inte skräppost",
+      "moveInbox": "Flytta till inkorgen"
+    },
+    "searchScope": "Sökintervall",
+    "searchInFolder": "I mappen",
+    "searchEverywhere": "Överallt"
+  },
+  "drive": {
+    "eyebrow": "Google Drive",
+    "title": "Google Drive",
+    "description": "Mappar, dokument och senast ändrade filer i Google Drive. Google Dokument känns igen och visas separat.",
+    "myStorage": "Min lagring",
+    "googleDocs": "Google Dokument",
+    "search": "Sök filer",
+    "view": "Visning",
+    "list": "Lista",
+    "grid": "Rutnät",
+    "columns": {
+      "name": "Namn",
+      "modified": "Ändrad",
+      "size": "Storlek"
+    },
+    "empty": {
+      "title": "Inga filer",
+      "text": "Det finns inga filer i den här mappen."
+    },
+    "loadFailed": "Filerna kunde inte laddas.",
+    "loadingLabel": "Filer laddas",
+    "loadMore": "Ladda fler",
+    "disconnected": "Anslut ett Google-konto för att se dina filer.",
+    "noResults": {
+      "title": "Inga träffar",
+      "text": "Inga filer hittades. Kontrollera sökningen."
+    },
+    "preview": {
+      "title": "Förhandsvisning",
+      "loading": "Förhandsvisning laddas …",
+      "unavailable": "Det finns ingen textförhandsvisning för den här filtypen. Du kan ladda ned filen.",
+      "failed": "Förhandsvisningen kunde inte laddas.",
+      "zoomIn": "Zooma in",
+      "zoomOut": "Zooma ut",
+      "zoomReset": "Ursprunglig storlek",
+      "fullscreen": "Helskärm",
+      "exitFullscreen": "Avsluta helskärm",
+      "page": "Sida {{current}} av {{total}}",
+      "previousPage": "Föregående sida",
+      "nextPage": "Nästa sida",
+      "pdfUnavailable": "Förhandsvisning av PDF är inte tillgänglig på den här enheten. Du kan ladda ner filen."
+    },
+    "download": "Ladda ned",
+    "downloading": "Laddar ned …",
+    "downloadFailed": "Filen kunde inte laddas ned.",
+    "openInDocs": "Öppna dokument",
+    "breadcrumb": "Sökväg",
+    "downloadSaved": "Sparat: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Google Dokument",
+    "title": "Google Dokument",
+    "description": "Dokument i Google Dokument från din Google Drive.",
+    "loadFailed": "Google Dokument kunde inte läsas in.",
+    "browserOnly": "Google Dokument läser filer via Google Drive. I webbläsarförhandsvisningen läses inga kontodata.",
+    "loadingLabel": "Google Dokument läses in",
+    "disconnected": "Anslut ett Google-konto för att se dina dokument i Google Dokument.",
+    "empty": {
+      "title": "Inga dokument i Google Dokument",
+      "text": "I de senast ändrade filerna i din Google Drive finns inget dokument i Google Dokument. Hela fillistan visas i Google Drive."
+    },
+    "toDrive": "Till Google Drive",
+    "count_one": "{{formattedCount}} dokument",
+    "count_other": "{{formattedCount}} dokument",
+    "count_few": "{{formattedCount}} dokument",
+    "count_many": "{{formattedCount}} dokument",
+    "unnamed": "Utan namn",
+    "documents": "Dokument",
+    "edit": "Redigera",
+    "save": "Spara",
+    "saving": "Sparar …",
+    "saveFailed": "Dokumentet kunde inte sparas.",
+    "editableHint": "Läs och redigera",
+    "readOnlyHint": "Endast läsning",
+    "editNote": "Redigera texten som enkla stycken. Formatering som fetstil eller listor tas bort när du sparar.",
+    "complex": "Dokumentet innehåller tabeller eller inbäddade objekt. Det kan bara läsas här.",
+    "emptyDocument": {
+      "title": "Tomt dokument",
+      "text": "Dokumentet har ingen text än."
+    },
+    "search": "Sök dokument",
+    "newDocument": "Nytt dokument",
+    "newDocumentTitle": "Nytt dokument",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Dokumentets titel",
+    "create": "Skapa",
+    "creating": "Skapar …",
+    "createFailed": "Dokumentet kunde inte skapas.",
+    "clearSearch": "Rensa sökning",
+    "noResults": {
+      "title": "Inga träffar",
+      "text": "Inga dokument hittades. Kontrollera sökningen."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Google Tasks",
+    "title": "Google Tasks",
+    "description": "Dina egna listor i Google Tasks: skapa, redigera, bocka av och ta bort.",
+    "working": "Arbetar …",
+    "titleRequired": "Uppgiften behöver en titel.",
+    "disconnected": {
+      "title": "Inget Google-konto anslutet",
+      "text": "Anslut ditt konto i inställningarna. Därefter visas här endast uppgiftslistorna för ditt eget konto."
+    },
+    "lists": "Listor",
+    "reloadLists": "Läs in igen",
+    "reloadListsLabel": "Läs in listorna igen",
+    "listsLoadFailed": "Listorna kunde inte läsas in.",
+    "noLists": "Ingen lista synlig i kontot.",
+    "railFoot": "Direkt från Google Tasks",
+    "openCount_one": "{{formattedCount}} öppen uppgift",
+    "openCount_other": "{{formattedCount}} öppna uppgifter",
+    "openCount_few": "{{formattedCount}} öppna uppgifter",
+    "openCount_many": "{{formattedCount}} öppna uppgifter",
+    "filter": "Uppgiftsfilter",
+    "open": "Öppna",
+    "withCompleted": "Med slutförda",
+    "newTask": "Ny uppgift",
+    "discardNewLabel": "Kasta ny uppgift",
+    "discard": "Kasta",
+    "fields": {
+      "title": "Titel",
+      "titlePlaceholder": "Vad ska göras?",
+      "due": "Förfaller",
+      "notes": "Anteckning",
+      "notesPlaceholder": "Valfritt"
+    },
+    "saveTask": "Spara uppgift",
+    "saveChanges": "Spara ändringar",
+    "loadingLabel": "Uppgifter läses in",
+    "empty": {
+      "all": {
+        "title": "Inga uppgifter i den här listan",
+        "text": "Det finns inga uppgifter i den här listan."
+      },
+      "open": {
+        "title": "Inga öppna uppgifter",
+        "text": "Allt är klart. Nya uppgifter skapar du med ”Ny uppgift”."
+      }
+    },
+    "addTask": "Skapa uppgift",
+    "aria": {
+      "reopen": "Öppna uppgiften ”{{title}}” igen",
+      "complete": "Markera uppgiften ”{{title}}” som klar",
+      "edit": "Redigera uppgiften ”{{title}}”",
+      "delete": "Ta bort uppgiften ”{{title}}”"
+    },
+    "edit": "Redigera",
+    "delete": "Ta bort",
+    "overdue": "Försenad {{date}}",
+    "due": "Förfaller {{date}}",
+    "noDue": "Inget förfallodatum",
+    "done": "Klar",
+    "deleteDialog": {
+      "title": "Ta bort uppgift?",
+      "text": "”{{title}}” tas bort permanent från ”{{list}}”.",
+      "defaultList": "listan"
+    }
+  },
+  "settings": {
+    "title": "Inställningar",
+    "description": "Utseende, Google-profiler, säker lagring och information om appen.",
+    "actionFailed": "Åtgärden misslyckades.",
+    "scaleSaveFailed": "Skalningen kunde inte sparas.",
+    "setupOpenFailed": "Guiden kunde inte öppnas.",
+    "browserBanner": "Google-anslutning, profiler och sparad skalning fungerar bara i skrivbordsappen. Den här sidan visar inget sparat tillstånd.",
+    "reauth": {
+      "title": "Anslutningen har gått ut",
+      "text": "Anslutningen för den aktiva profilen har gått ut eller har återkallats. Anslut kontot igen för att fortsätta använda dina Google-tjänster."
+    },
+    "scale": {
+      "label": "Skalning",
+      "compact": "Kompakt",
+      "standard": "Standard",
+      "large": "Stor",
+      "xlarge": "Mycket stor"
+    },
+    "appearance": {
+      "title": "Utseende",
+      "hint": "Färger och accent",
+      "note": "Valet gäller direkt och sparas kvar efter omstart.",
+      "label": "Tema",
+      "standard": "Standard",
+      "dark": "Mörkt",
+      "light": "Ljust",
+      "custom": "Egen färg",
+      "accentLabel": "Accentfärg",
+      "accentNote": "Färg för knappar, markering och fokus. Textfärgen anpassas automatiskt så att kontrasten förblir läsbar."
+    },
+    "language": {
+      "title": "Språk",
+      "hint": "Visningsspråk",
+      "label": "Visningsspråk",
+      "note": "Valet gäller direkt för hela appen och sparas.",
+      "ariaLabel": "Språk",
+      "saveFailed": "Språket kunde inte sparas."
+    },
+    "messages": {
+      "connectedPersistent": "Kontot är anslutet. Inloggningen finns i den säkra lagringen på den här datorn.",
+      "connectedSession": "Kontot är anslutet för den här sessionen. Den här datorn har ingen säker lagring.",
+      "profileAdded": "Profilen {{email}} har lagts till och aktiverats.",
+      "profileAddedGeneric": "En ny profil har lagts till och aktiverats.",
+      "profileSwitched": "Aktiv profil: {{email}}.",
+      "profileSwitchedGeneric": "Profilen byttes.",
+      "verifyOk": "Alla tjänster svarar: Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument.",
+      "disconnectedRevoked": "Kontot är frånkopplat. Åtkomsten har återkallats hos Google.",
+      "disconnectedWarning": "Kontot är frånkopplat. Observera: {{warning}}",
+      "disconnectedNone": "Kontot är frånkopplat. Ingen inloggning var sparad."
+    },
+    "profiles": {
+      "title": "Profiler",
+      "hint": "Google-konton",
+      "empty": "Inget Google-konto är anslutet ännu. Första installationen eller knappen nedan skapar den första profilen.",
+      "metaPersistent": " · egen post i den säkra lagringen",
+      "metaSession": " · bara den här sessionen",
+      "switching": "Byter …",
+      "switch": "Byt",
+      "note": "När du lägger till en profil öppnas Google-inloggningen i webbläsaren. Där kan du välja ett annat Google-konto. Varje profil har egna inloggningsuppgifter och egna data; Gmail, Google Kalender, Google Tasks och Google Drive blandas aldrig mellan profiler."
+    },
+    "connection": {
+      "title": "Google-anslutning",
+      "activeProfile": "Aktiv profil",
+      "activeAccount": "Aktivt konto",
+      "accountFallback": "Appen arbetar uteslutande med ditt eget Google-konto.",
+      "connectedSince": "Ansluten sedan {{date}}",
+      "addressForDisplay": " · Adressen visas bara för information",
+      "reconnect": "Anslut igen",
+      "connect": "Anslut konto",
+      "verifying": "Kontrollerar …",
+      "verify": "Kontrollera anslutningen",
+      "disconnecting": "Kopplar från …",
+      "disconnectProfile": "Koppla från den här profilen",
+      "note": "När du ansluter öppnas inloggningen i webbläsaren. Gotama ser aldrig ditt lösenord. Åtkomst begärs för Gmail (läsa, hantera, skicka), Google Kalender (händelser och kalenderlista), Google Tasks, Google Drive (valda filer och läsa) och Google Dokument (läsa och redigera).",
+      "persistent": "Sparat permanent",
+      "sessionOnly": "Bara den här sessionen"
+    },
+    "setup": {
+      "title": "Första installationen",
+      "hint": "Guidad guide",
+      "restartTitle": "Starta guiden igen",
+      "restartText": "Guiden tar dig ännu en gång genom Google-inloggningen. De aktuella profilerna finns kvar under tiden.",
+      "opening": "Öppnar …",
+      "restart": "Starta installationen igen"
+    },
+    "storage": {
+      "title": "Säker lagring",
+      "hint": "Systemets nyckelring",
+      "management": "Nyckelhantering",
+      "text": "Inloggningarna finns uteslutande i systemets säkra lagring. Varje profil har en egen post där. Det finns ingen lagring i klartext och ingen lagring i webbläsaren.",
+      "unavailable": "Inte tillgänglig",
+      "status": "Status",
+      "statusBrowser": "Det inbyggda lagret rapporterar lagringsstatusen bara i skrivbordsappen.",
+      "unavailableNote": "Utan säker lagring gäller anslutningen bara till appen avslutas. Fler profiler kräver den säkra lagringen."
+    },
+    "about": {
+      "title": "Om Gotama",
+      "version": "Version {{version}}",
+      "platform": "Plattform",
+      "platformDesktop": "Skrivbord",
+      "scope": "Omfattning",
+      "scopeValue": "Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument",
+      "dataPath": "Dataväg",
+      "dataPathValue": "Direkt till Google",
+      "note": "Appen använder skrivbehörigheter för Gmail, Google Kalender, Google Tasks, Google Dokument och valda filer i Google Drive. Appen skickar inga data till egna servrar. Alla anrop går direkt till Google. Google-tjänsternas märken anger endast respektive tjänst. Fristående produkt, ingen officiell Google-produkt."
+    },
+    "disconnectDialog": {
+      "title": "Koppla från profilen?",
+      "textWithEmail": "Åtkomsten för {{email}} återkallas hos Google och raderas på den här datorn. Uppgifterna syns då inte längre i den här profilen förrän du ansluter igen.",
+      "textGeneric": "Åtkomsten återkallas hos Google och raderas på den här datorn. Uppgifterna syns då inte längre förrän du ansluter igen.",
+      "confirm": "Koppla från profil",
+      "hint": "Ditt Google-konto är oförändrat. Bara åtkomsten för den här profilen i Gotama tas bort. Andra profiler finns kvar."
+    }
+  },
+  "setup": {
+    "languageLabel": "Språk",
+    "progressLabel": "Installationens steg",
+    "stepOf": "Steg {{current}} av {{total}}",
+    "checkingTitle": "Kontrollera tjänster",
+    "steps": {
+      "welcome": "Välkommen",
+      "login": "Logga in",
+      "done": "Klar"
+    },
+    "browserOnly": "Inloggningen kräver skrivbordsappen. I webbläsarförhandsvisningen ansluts inget konto.",
+    "errors": {
+      "checksFailed": "Tjänsterna kunde inte kontrolleras. Försök igen.",
+      "loginFailed": "Inloggningen gick inte att genomföra. Försök igen.",
+      "finishFailed": "Installationen kunde inte slutföras."
+    },
+    "step1": {
+      "title": "Välkommen till Gotama",
+      "lead": "Gotama visar Gmail, Google Kalender, Google Tasks och filer på ett ställe. Allt stannar på den här datorn.",
+      "point1": "Du trycker på en knapp och loggar in hos Google.",
+      "point2": "Gotama ser aldrig ditt lösenord. Inloggningen sker i webbläsaren.",
+      "point3": "Du kan när som helst koppla från anslutningen igen.",
+      "note": "Det tar ungefär en minut. Du behöver bara ditt Google-konto.",
+      "start": "Nu börjar vi"
+    },
+    "step2": {
+      "title": "Logga in med Google",
+      "lead": "Din webbläsare öppnas. Välj ditt Google-konto där och bekräfta åtkomsten. Sedan är du tillbaka här.",
+      "waitingTitle": "Väntar på bekräftelse i webbläsaren …",
+      "waitingText": "Välj ditt konto och klicka på ”Tillåt”. Du kan avbryta när som helst.",
+      "checkingWaitTitle": "Tjänster kontrolleras …",
+      "checkingWaitText": "Gotama testar Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument med en riktig förfrågan.",
+      "checkErrorTitle": "Kontrollen är inte möjlig",
+      "failedTitle": "Installationen är inte klar ännu",
+      "failedText": "Minst en tjänst svarar inte. Åtgärda punkterna nedan och kontrollera sedan igen.",
+      "checkOk": ": svarar.",
+      "loginErrorTitle": "Det gick inte",
+      "note": "Gotama begär åtkomst till Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument. Appen ser aldrig ditt lösenord.",
+      "waitingHint": "Appen väntar på Google.",
+      "cancelling": "Avbryter …",
+      "checkingHint": "Tjänsterna kontrolleras …",
+      "retry": "Kontrollera igen",
+      "relogin": "Logga in igen",
+      "tryAgain": "Försök igen",
+      "loginButton": "Logga in med Google"
+    },
+    "step3": {
+      "title": "Ansluten",
+      "lead": "Alla tjänster svarar. Gotama är klart, du behöver inte göra något mer.",
+      "account": "Konto",
+      "yourAccount": "Ditt Google-konto",
+      "allowedText": "Gmail (läsa, hantera, skicka), Google Kalender (händelser och kalenderlista), Google Tasks (hantera), Google Drive (valda filer och läsa) och Google Dokument (läsa och redigera).",
+      "storage": "Var det sparas",
+      "storagePersistent": "Inloggningen finns i den säkra lagringen på den här datorn. Inget skickas till en server hos oss.",
+      "storageSession": "Inloggningen gäller bara till appen avslutas. Den här datorn har ingen säker lagring.",
+      "note": "Du kan när som helst koppla från anslutningen i inställningarna.",
+      "closing": "Slutför …",
+      "finish": "Klar"
+    }
+  }
+}

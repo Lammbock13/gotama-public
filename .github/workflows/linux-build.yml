@@ -1,0 +1,60 @@
+name: Linux-Build
+
+# Erzeugt DEB und AppImage.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: Tauri-Bundle (Ubuntu 22.04)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Quellen laden
+        uses: actions/checkout@v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Rust einrichten
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Systempakete installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libxdo-dev \
+            patchelf
+
+      - name: Abhängigkeiten installieren
+        run: npm ci --no-audit --no-fund
+
+      - name: Typprüfung, Frontend-Build und Sicherheitsprüfung
+        run: |
+          npm run build
+          npm run check:security
+
+      - name: Desktop-Bundle bauen
+        run: npm run tauri build
+
+      - name: Artefakte ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: gotama-linux
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+          if-no-files-found: error

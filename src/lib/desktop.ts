@@ -1,0 +1,619 @@
+import { demoInvoke, isDemoCapture } from "../demo/capture";
+
+export interface AppInfo {
+  name: string;
+  version: string;
+  platform: string;
+}
+
+export interface SecureStorageStatus {
+  available: boolean;
+  backend: string;
+  messageCode: string;
+}
+
+export interface ConnectionStatus {
+  configured: boolean;
+  connected: boolean;
+  persistent: boolean;
+  connectedAt: number | null;
+  scopes: string[];
+  storageAvailable: boolean;
+  needsReauth: boolean;
+  accountNoteCode: string;
+  accountEmail: string | null;
+}
+
+export interface ProfileSummary {
+  id: string;
+  accountEmail: string | null;
+  connectedAt: number | null;
+  scopes: string[];
+  active: boolean;
+  persistent: boolean;
+  connected: boolean;
+  needsReauth: boolean;
+}
+
+export interface UiPreferences {
+  uiScale: string;
+  language: string | null;
+  appearance: string;
+  accent: string;
+}
+
+export interface SetupStatus {
+  completed: boolean;
+  dismissed: boolean;
+  showWizard: boolean;
+  completedAt: number | null;
+  configured: boolean;
+  connected: boolean;
+}
+
+export interface ErrorPayload {
+  code: string;
+  params?: Record<string, unknown> | null;
+}
+
+export interface DisconnectOutcome {
+  revoked: boolean;
+  warning: ErrorPayload | null;
+}
+
+export interface VerifyResult {
+  ok: boolean;
+  listCount: number;
+}
+
+export interface ServiceCheck {
+  id: string;
+  ok: boolean;
+  code: string | null;
+  params?: Record<string, unknown> | null;
+}
+
+export interface TaskList {
+  id: string;
+  title: string;
+  updated: string | null;
+}
+
+export interface MailMessage {
+  id: string;
+  subject: string;
+  from: string;
+  date: string;
+  snippet: string;
+  threadId?: string;
+  fromEmail?: string;
+  to?: string;
+  unread?: boolean;
+}
+
+export interface GmailListResult {
+  messages: MailMessage[];
+  nextPageToken: string | null;
+}
+
+export interface GmailAttachment {
+  id: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+}
+
+export interface GmailDetail {
+  id: string;
+  threadId: string;
+  subject: string;
+  from: string;
+  fromEmail: string;
+  to: string;
+  cc: string;
+  date: string;
+  bodyText: string;
+  unread: boolean;
+  attachments: GmailAttachment[];
+  messageIdHeader: string;
+}
+
+export interface GmailSendResult {
+  id: string;
+  threadId: string;
+}
+
+export interface CalendarInfo {
+  id: string;
+  summary: string;
+  primary: boolean;
+  backgroundColor: string | null;
+  foregroundColor: string | null;
+  accessRole: string | null;
+  selected: boolean | null;
+}
+
+export interface CalendarEventItem {
+  id: string;
+  title: string;
+  start: string;
+  end: string | null;
+  allDay: boolean;
+  location: string | null;
+  description?: string | null;
+  calendarId?: string;
+  calendarTitle?: string;
+  color?: string | null;
+}
+
+export interface DriveFile {
+  id: string;
+  name: string;
+  mimeType: string;
+  modified: string | null;
+  size: string | null;
+  parents?: string[];
+}
+
+export interface DriveListResult {
+  files: DriveFile[];
+  nextPageToken: string | null;
+}
+
+export interface DrivePreview {
+  id: string;
+  name: string;
+  mimeType: string;
+  kind: "text" | "image" | "pdf" | "none";
+  text: string | null;
+  dataBase64?: string;
+  pages?: string[];
+  pageCount?: number;
+}
+
+export interface DriveDownload {
+  filename: string;
+  mimeType: string;
+  dataBase64: string;
+}
+
+export interface SavedDownload {
+  filename: string;
+  location: string;
+}
+
+export interface DocsRun {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strike?: boolean;
+}
+
+export interface DocsBlock {
+  kind: "title" | "subtitle" | "heading" | "paragraph" | "listItem" | "table";
+  level?: number;
+  runs?: DocsRun[];
+  text?: string;
+  ordered?: boolean;
+  rows?: string[][];
+}
+
+export interface DocsDocument {
+  documentId: string;
+  title: string;
+  revisionId: string;
+  text: string;
+  editable: boolean;
+  blocks?: DocsBlock[];
+}
+
+export interface TaskItem {
+  id: string;
+  listId: string;
+  title: string;
+  notes: string | null;
+  due: string | null;
+  status: string;
+  completed: string | null;
+  parent: string | null;
+  updated: string | null;
+}
+
+/** Ereignis, wenn sich der Verbindungsstatus ändert (verbinden/trennen). */
+export const CONNECTION_EVENT = "gotama:connection-changed";
+
+/** Ereignis, wenn das aktive Profil wechselt oder ein Profil hinzukommt. */
+export const PROFILE_EVENT = "gotama:profile-changed";
+
+export function announceConnectionChange(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(CONNECTION_EVENT));
+  }
+}
+
+export function announceProfileChange(): void {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(PROFILE_EVENT));
+  }
+}
+
+/**
+ * Die Oberfläche läuft auch im Browser (Vite-Vorschau). Tauri-Aufrufe sind
+ * dort nicht verfügbar und liefern null.
+ */
+export function isDesktop(): boolean {
+  return (
+    isDemoCapture() ||
+    (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window)
+  );
+}
+
+/** Fehler der nativen Schicht. Die Kennung übersetzt die Oberfläche. */
+export class DesktopError extends Error {
+  readonly code: string;
+  readonly params?: Record<string, unknown> | null;
+
+  constructor(code: string, params?: Record<string, unknown> | null) {
+    super(code);
+    this.name = "DesktopError";
+    this.code = code;
+    this.params = params;
+  }
+}
+
+function toDesktopError(raw: unknown): DesktopError {
+  if (typeof raw === "object" && raw !== null && "code" in raw) {
+    const record = raw as { code: unknown; params?: unknown };
+    const params =
+      typeof record.params === "object" && record.params !== null
+        ? (record.params as Record<string, unknown>)
+        : undefined;
+    return new DesktopError(String(record.code), params);
+  }
+
+  return new DesktopError("internal");
+}
+
+async function invokeCommand<T>(
+  command: string,
+  args?: Record<string, unknown>,
+): Promise<T> {
+  /* Aufnahme-Modus: Antworten kommen aus den Beispielinhalten, nicht aus der
+   * nativen Schicht. Im normalen Betrieb ist der Schalter nicht gesetzt. */
+  if (isDemoCapture()) {
+    try {
+      const value = demoInvoke(command, args);
+      if (value !== undefined) return value as T;
+    } catch (error) {
+      throw toDesktopError(error);
+    }
+    throw new DesktopError("internal");
+  }
+
+  try {
+    const { invoke } = await import("@tauri-apps/api/core");
+    return await invoke<T>(command, args);
+  } catch (error) {
+    throw toDesktopError(error);
+  }
+}
+
+export async function getAppInfo(): Promise<AppInfo | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<AppInfo>("app_info");
+  } catch {
+    return null;
+  }
+}
+
+export async function getSecureStorageStatus(): Promise<SecureStorageStatus | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<SecureStorageStatus>("secure_storage_status");
+  } catch {
+    return null;
+  }
+}
+
+export async function getConnectionStatus(): Promise<ConnectionStatus | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<ConnectionStatus>("connection_status");
+  } catch {
+    return null;
+  }
+}
+
+export async function connectAccount(): Promise<ConnectionStatus> {
+  return invokeCommand<ConnectionStatus>("oauth_connect");
+}
+
+/** Verbindet ein weiteres Google-Konto als eigenes Profil. */
+export async function addProfileAccount(): Promise<ConnectionStatus> {
+  return invokeCommand<ConnectionStatus>("oauth_add_profile");
+}
+
+export async function getProfiles(): Promise<ProfileSummary[] | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<ProfileSummary[]>("profiles_list");
+  } catch {
+    return null;
+  }
+}
+
+export async function switchProfile(profileId: string): Promise<ConnectionStatus> {
+  return invokeCommand<ConnectionStatus>("profile_switch", { profileId });
+}
+
+export async function getUiPreferences(): Promise<UiPreferences | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<UiPreferences>("preferences_get");
+  } catch {
+    return null;
+  }
+}
+
+export async function setUiScalePreference(scale: string): Promise<UiPreferences> {
+  return invokeCommand<UiPreferences>("preferences_set_scale", { scale });
+}
+
+export async function setLanguagePreference(language: string): Promise<UiPreferences> {
+  return invokeCommand<UiPreferences>("preferences_set_language", { language });
+}
+
+export async function setAppearancePreference(appearance: string): Promise<UiPreferences> {
+  return invokeCommand<UiPreferences>("preferences_set_appearance", { appearance });
+}
+
+export async function setAccentPreference(accent: string): Promise<UiPreferences> {
+  return invokeCommand<UiPreferences>("preferences_set_accent", { accent });
+}
+
+/** Beendet das Warten auf die Browser-Bestätigung. */
+export async function cancelConnect(): Promise<void> {
+  await invokeCommand<void>("oauth_cancel");
+}
+
+export async function getSetupStatus(): Promise<SetupStatus | null> {
+  if (!isDesktop()) return null;
+
+  try {
+    return await invokeCommand<SetupStatus>("setup_status");
+  } catch {
+    return null;
+  }
+}
+
+export async function completeSetup(): Promise<SetupStatus> {
+  return invokeCommand<SetupStatus>("setup_complete");
+}
+
+/** „Später einrichten“: nicht erneut automatisch beim Start anbieten. */
+export async function dismissSetup(): Promise<SetupStatus> {
+  return invokeCommand<SetupStatus>("setup_dismiss");
+}
+
+export async function resetSetup(): Promise<SetupStatus> {
+  return invokeCommand<SetupStatus>("setup_reset");
+}
+
+export async function verifyConnection(): Promise<VerifyResult> {
+  return invokeCommand<VerifyResult>("connection_verify");
+}
+
+/** Prüft Gmail, Kalender, Tasks, Drive und Docs mit einem echten Aufruf. */
+export async function checkServices(): Promise<ServiceCheck[]> {
+  return invokeCommand<ServiceCheck[]>("services_check");
+}
+
+export async function disconnectAccount(): Promise<DisconnectOutcome> {
+  return invokeCommand<DisconnectOutcome>("connection_disconnect");
+}
+
+export async function listGmailMessages(): Promise<MailMessage[]> {
+  return invokeCommand<MailMessage[]>("gmail_messages");
+}
+
+export async function listCalendarEvents(): Promise<CalendarEventItem[]> {
+  return invokeCommand<CalendarEventItem[]>("calendar_events");
+}
+
+export async function listDriveFiles(): Promise<DriveFile[]> {
+  return invokeCommand<DriveFile[]>("drive_files");
+}
+
+export async function listTaskLists(): Promise<TaskList[]> {
+  return invokeCommand<TaskList[]>("tasks_lists");
+}
+
+export async function listTasks(
+  listId: string,
+  showCompleted: boolean,
+): Promise<TaskItem[]> {
+  return invokeCommand<TaskItem[]>("tasks_list", { listId, showCompleted });
+}
+
+export async function createTask(input: {
+  listId: string;
+  title: string;
+  notes?: string;
+  due?: string;
+}): Promise<TaskItem> {
+  return invokeCommand<TaskItem>("task_create", {
+    listId: input.listId,
+    title: input.title,
+    notes: input.notes ?? null,
+    due: input.due ?? null,
+  });
+}
+
+export async function updateTask(input: {
+  listId: string;
+  taskId: string;
+  title?: string;
+  notes?: string;
+  due?: string;
+}): Promise<TaskItem> {
+  return invokeCommand<TaskItem>("task_update", {
+    listId: input.listId,
+    taskId: input.taskId,
+    title: input.title ?? null,
+    notes: input.notes ?? null,
+    due: input.due ?? null,
+  });
+}
+
+export async function setTaskCompleted(input: {
+  listId: string;
+  taskId: string;
+  completed: boolean;
+}): Promise<TaskItem> {
+  return invokeCommand<TaskItem>("task_set_completed", {
+    listId: input.listId,
+    taskId: input.taskId,
+    completed: input.completed,
+  });
+}
+
+export async function deleteTask(listId: string, taskId: string): Promise<void> {
+  await invokeCommand<void>("task_delete", { listId, taskId });
+}
+
+export async function listMail(input: {
+  folder: string;
+  unreadOnly: boolean;
+  query: string;
+  pageToken?: string | null;
+}): Promise<GmailListResult> {
+  return invokeCommand<GmailListResult>("gmail_list", {
+    folder: input.folder,
+    unreadOnly: input.unreadOnly,
+    query: input.query,
+    pageToken: input.pageToken ?? null,
+  });
+}
+
+export async function getMail(messageId: string): Promise<GmailDetail> {
+  return invokeCommand<GmailDetail>("gmail_get", { messageId });
+}
+
+export async function modifyMail(
+  messageId: string,
+  addLabels: string[],
+  removeLabels: string[],
+): Promise<void> {
+  await invokeCommand<void>("gmail_modify", { messageId, addLabels, removeLabels });
+}
+
+export async function trashMail(messageId: string): Promise<void> {
+  await invokeCommand<void>("gmail_trash", { messageId });
+}
+
+export async function untrashMail(messageId: string): Promise<void> {
+  await invokeCommand<void>("gmail_untrash", { messageId });
+}
+
+export async function sendMail(input: {
+  to: string;
+  cc?: string;
+  subject: string;
+  body: string;
+  threadId?: string | null;
+  inReplyTo?: string | null;
+  references?: string | null;
+}): Promise<GmailSendResult> {
+  return invokeCommand<GmailSendResult>("gmail_send", {
+    to: input.to,
+    cc: input.cc ?? null,
+    subject: input.subject,
+    body: input.body,
+    threadId: input.threadId ?? null,
+    inReplyTo: input.inReplyTo ?? null,
+    references: input.references ?? null,
+  });
+}
+
+export async function getMailAttachment(
+  messageId: string,
+  attachmentId: string,
+): Promise<string> {
+  const result = await invokeCommand<{ dataBase64: string }>("gmail_attachment", {
+    messageId,
+    attachmentId,
+  });
+  return result.dataBase64;
+}
+
+export async function listCalendars(): Promise<CalendarInfo[]> {
+  return invokeCommand<CalendarInfo[]>("calendar_list");
+}
+
+export async function listCalendarRange(input: {
+  timeMin: string;
+  timeMax: string;
+  calendarIds: string[];
+}): Promise<CalendarEventItem[]> {
+  return invokeCommand<CalendarEventItem[]>("calendar_range", {
+    timeMin: input.timeMin,
+    timeMax: input.timeMax,
+    calendarIds: input.calendarIds,
+  });
+}
+
+export async function listDrive(input: {
+  folderId?: string | null;
+  query?: string | null;
+  pageToken?: string | null;
+}): Promise<DriveListResult> {
+  return invokeCommand<DriveListResult>("drive_list", {
+    folderId: input.folderId ?? null,
+    query: input.query ?? null,
+    pageToken: input.pageToken ?? null,
+  });
+}
+
+export async function previewDriveFile(fileId: string): Promise<DrivePreview> {
+  return invokeCommand<DrivePreview>("drive_preview", { fileId });
+}
+
+export async function downloadDriveFile(fileId: string): Promise<DriveDownload> {
+  return invokeCommand<DriveDownload>("drive_download", { fileId });
+}
+
+/** Speichert eine Datei auf Android im Ordner „Downloads“. */
+export async function saveDownloadToDevice(input: {
+  filename: string;
+  mimeType: string;
+  dataBase64: string;
+}): Promise<SavedDownload> {
+  return invokeCommand<SavedDownload>("download_save", {
+    filename: input.filename,
+    mimeType: input.mimeType,
+    dataBase64: input.dataBase64,
+  });
+}
+
+export async function listDocs(): Promise<DriveFile[]> {
+  return invokeCommand<DriveFile[]>("docs_list");
+}
+
+export async function getDoc(documentId: string): Promise<DocsDocument> {
+  return invokeCommand<DocsDocument>("docs_get", { documentId });
+}
+
+export async function updateDoc(documentId: string, text: string): Promise<DocsDocument> {
+  return invokeCommand<DocsDocument>("docs_update", { documentId, text });
+}
+
+export async function createDoc(title: string): Promise<DocsDocument> {
+  return invokeCommand<DocsDocument>("docs_create", { title });
+}

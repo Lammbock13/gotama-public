@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="gotama-icon-title gotama-icon-desc">
+  <title id="gotama-icon-title">Gotama</title>
+  <desc id="gotama-icon-desc">Pflaumenfarbene Fläche mit weißem G. Der Querbalken des G endet in einer großen Pfeilspitze, die bis in die Mitte zeigt.</desc>
+  <defs>
+    <radialGradient id="gotama-plate-fade" cx="0.16" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#3E3557"/>
+  <rect width="512" height="512" rx="112" fill="url(#gotama-plate-fade)"/>
+  <path d="M 357.12 154.88 A 143 143 0 1 0 399 256 L 318 256" fill="none" stroke="#FFFFFF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 306 170 L 306 342 L 170 256 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama wordt gestart …",
+    "skipToContent": "Naar de inhoud springen",
+    "independentNote": "Onafhankelijk product, geen Google-product.",
+    "independentOfficialNote": "Zelfstandig product, geen officieel Google-product."
+  },
+  "common": {
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "active": "Actief",
+    "needsReauth": "Aanmelding nodig",
+    "connectionChecking": "Verbinding wordt gecontroleerd",
+    "waitingForBrowser": "Wachten op browser …",
+    "addProfile": "Nog een profiel toevoegen",
+    "toSettings": "Naar de instellingen",
+    "googleAccount": "Google-account",
+    "untitled": "Zonder titel",
+    "loading": "Laden …",
+    "refresh": "Vernieuwen",
+    "retry": "Opnieuw proberen",
+    "cancel": "Annuleren",
+    "dismiss": "Verbergen",
+    "unknown": "onbekend",
+    "desktopOnlyTitle": "Alleen in de desktop-app",
+    "browserPreview": "Browservoorbeeld",
+    "allowed": "Wat Gotama mag",
+    "modified": "Gewijzigd {{date}}",
+    "back": "Terug"
+  },
+  "nav": {
+    "search": {
+      "label": "Zoeken",
+      "description": "Gmail, Google Agenda, Google Drive en Google Tasks doorzoeken"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Berichten uit Gmail"
+    },
+    "calendar": {
+      "label": "Google Agenda",
+      "description": "Afspraken uit Google Agenda"
+    },
+    "tasks": {
+      "label": "Google Tasks",
+      "description": "Lijsten uit Google Tasks"
+    },
+    "drive": {
+      "label": "Google Drive",
+      "description": "Bestanden uit Google Drive"
+    },
+    "docs": {
+      "label": "Google Documenten",
+      "description": "Documenten in Google Documenten"
+    },
+    "settings": {
+      "label": "Instellingen",
+      "description": "Verbinding, opslag en app-info"
+    }
+  },
+  "sidebar": {
+    "navigation": "Hoofdnavigatie",
+    "groups": {
+      "start": "Start",
+      "google": "Google-diensten",
+      "system": "Systeem"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Google Agenda",
+    "tasks": "Google Tasks",
+    "drive": "Google Drive",
+    "docs": "Google Documenten"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – naar Zoeken",
+    "connectionManager": "Google-verbinding beheren",
+    "profile": {
+      "menuLabel": "Google-profielen",
+      "title": "Google-profielen",
+      "switch": "Profiel wisselen",
+      "switchAria": "Profiel {{account}} wisselen",
+      "switchFailed": "Het wisselen is niet gelukt.",
+      "addFailed": "Het profiel kon niet worden toegevoegd.",
+      "manage": "Profielen beheren"
+    }
+  },
+  "window": {
+    "controls": "Vensterbediening",
+    "minimize": "Minimaliseren",
+    "minimizeLabel": "Venster minimaliseren",
+    "maximize": "Maximaliseren",
+    "maximizeLabel": "Venster maximaliseren",
+    "restore": "Herstellen",
+    "restoreLabel": "Venster herstellen",
+    "close": "Sluiten",
+    "closeLabel": "Venster sluiten"
+  },
+  "dialog": {
+    "close": "Dialoogvenster sluiten"
+  },
+  "greeting": {
+    "morning": "Goedemorgen.",
+    "noon": "Goedendag.",
+    "evening": "Goedenavond."
+  },
+  "scopes": {
+    "tasks": "Google Tasks",
+    "gmailModify": "Gmail (lezen en beheren)",
+    "gmailSend": "Gmail (verzenden)",
+    "calendarEvents": "Google Agenda (afspraken)",
+    "calendarList": "Google Agenda (lijst)",
+    "driveFile": "Google Drive (geselecteerde bestanden)",
+    "driveReadonly": "Google Drive (lezen)",
+    "documents": "Google Documenten (lezen en bewerken)",
+    "account": "Accountadres"
+  },
+  "storage": {
+    "backends": {
+      "system": "Veilige opslag van het systeem",
+      "windows": "Veilige opslag van Windows",
+      "macos": "Sleutelbos van macOS",
+      "unsupported": "Niet ondersteund besturingssysteem"
+    },
+    "messages": {
+      "available": "De aanmelding kan veilig worden opgeslagen. Ze staat alleen op deze computer.",
+      "unavailable": "Geen veilige opslag gevonden. Gotama onthoudt de aanmelding alleen totdat de app wordt afgesloten."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama kent je adres niet. De aanmelding geldt voor het account dat je in de browser hebt gekozen.",
+      "emailConfirmed": "Aangemeld met het Google-account dat je in de browser hebt bevestigd."
+    }
+  },
+  "errors": {
+    "internal": "De toepassing kon het verzoek niet uitvoeren. Probeer het opnieuw.",
+    "not_configured": "Aanmelden is in dit programma niet beschikbaar. Installeer Gotama opnieuw.",
+    "not_connected": "Er is geen Google-account verbonden. Verbind eerst je account.",
+    "storage_unavailable": "Deze computer heeft geen veilige opslag. Gotama onthoudt de aanmelding alleen totdat de app wordt afgesloten.",
+    "needs_reauth": "De verbinding is verlopen of ingetrokken. Verbind het account opnieuw.",
+    "forbidden": "Google heeft de toegang niet volledig toegestaan. Meld je opnieuw aan en bevestig alle vinkjes.",
+    "not_found": "Het item bestaat niet meer. Laad de lijst opnieuw.",
+    "rate_limited": "Google beperkt de verzoeken op dit moment. Probeer het later opnieuw.",
+    "network": "Google is niet bereikbaar. Controleer de internetverbinding.",
+    "api_error": "Google heeft het verzoek met een fout beantwoord.",
+    "invalid_response": "Het antwoord van Google was onverwacht. Er is niets gewijzigd.",
+    "invalid_config": "Aanmelden is in dit programma niet beschikbaar. Installeer Gotama opnieuw.",
+    "timeout": "De aanmelding is niet afgerond. De browser is gesloten of de tijd is verstreken.",
+    "consent_denied": "De toestemming is geannuleerd. Er is geen verbinding tot stand gekomen.",
+    "state_mismatch": "Het antwoord van Google past niet bij deze aanmelding. Probeer het opnieuw.",
+    "cancelled": "De aanmelding is geannuleerd. Je kunt het opnieuw proberen.",
+    "invalid_code": "De bevestigingscode is ongeldig of verlopen. Start de aanmelding opnieuw.",
+    "browser_open_failed": "De systeembrowser kon niet worden geopend.",
+    "no_refresh_token": "Google heeft de aanmelding niet blijvend bevestigd. Meld je opnieuw aan en geef toegang.",
+    "services_unverified": "De instelling is nog niet klaar: eerst moeten alle diensten (Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten) met succes antwoorden.",
+    "profile_not_found": "Dit profiel bestaat niet meer. Laad de lijst opnieuw.",
+    "services_unavailable": "Ten minste één dienst antwoordt niet.",
+    "profiles_not_saveable": "De profielen kunnen niet worden opgeslagen.",
+    "setup_status_not_saveable": "De status van de instelling kan niet worden opgeslagen.",
+    "setup_status_reset_failed": "De status van de instelling kon niet worden gereset.",
+    "config_dir_not_writable": "De configuratiemap is niet schrijfbaar.",
+    "config_not_saveable": "De configuratie kan niet worden opgeslagen.",
+    "file_not_writable": "Het bestand kon niet worden geschreven.",
+    "invalid_auth_uri": "Het autorisatieadres is ongeldig.",
+    "login_aborted": "Het aanmeldingsproces is afgebroken.",
+    "callback_port_open_failed": "De lokale callback-poort kon niet worden geopend.",
+    "callback_port_unreadable": "De lokale callback-poort is niet leesbaar.",
+    "callback_port_not_ready": "De lokale callback-poort kon niet worden voorbereid.",
+    "callback_port_failed": "De lokale callback-poort heeft een fout gemeld.",
+    "token_not_stored": "Er is geen refresh-token in de sleutelopslag opgeslagen.",
+    "secure_storage_rejected": "De veilige sleutelopslag heeft het verzoek afgewezen. Er is niets opgeslagen.",
+    "invalid_scale": "Deze schaal bestaat niet.",
+    "invalid_language": "Deze taal bestaat niet.",
+    "invalid_appearance": "Deze weergave bestaat niet.",
+    "invalid_accent": "Deze accentkleur is ongeldig. Kies een kleur in het formaat #RRGGBB.",
+    "preference_not_saveable": "De instelling kan niet worden opgeslagen.",
+    "check_service_disabled": "De dienst is momenteel niet beschikbaar. Probeer het later opnieuw.",
+    "check_reauth": "De verbinding is verlopen of ingetrokken. Meld je opnieuw aan en controleer daarna de diensten.",
+    "check_scope_forbidden": "Google heeft de toegang tot {{service}} niet volledig toegestaan. Meld je opnieuw aan en bevestig alle vinkjes.",
+    "check_forbidden": "Google heeft de toegang geweigerd. Controleer de rechten van het account en probeer het opnieuw.",
+    "check_rate_limited": "De dienst {{service}} beperkt de verzoeken op dit moment. Probeer het later opnieuw.",
+    "check_server_error": "De dienst {{service}} antwoordt momenteel niet (serverfout {{status}}). Probeer het later opnieuw.",
+    "check_api_error": "Het verzoek is afgewezen met fout {{status}}. Probeer het later opnieuw.",
+    "invalid_verifier": "De PKCE-codeverifier is ongeldig.",
+    "task_title_required": "De taak heeft een titel nodig.",
+    "task_title_too_long": "De titel is te lang.",
+    "task_notes_too_long": "De notitie is te lang.",
+    "task_due_invalid": "De vervaldatum moet de indeling JJJJ-MM-DD hebben.",
+    "task_list_invalid": "De takenlijst is ongeldig.",
+    "task_invalid": "De taak is ongeldig.",
+    "task_notes_invalid": "De notitie is ongeldig.",
+    "nothing_changed": "Er is niets gewijzigd.",
+    "query_invalid": "De zoekopdracht is ongeldig. Voer een kortere zoekterm in.",
+    "mail_action_invalid": "Deze actie is niet toegestaan voor het bericht.",
+    "mail_subject_invalid": "Het onderwerp is ongeldig.",
+    "mail_body_too_long": "Het bericht is te lang.",
+    "mail_recipient_invalid": "Voer minstens één geldige ontvanger in.",
+    "attachment_too_large": "De bijlage is te groot om te downloaden.",
+    "calendar_range_invalid": "De gekozen periode is ongeldig.",
+    "drive_folder_invalid": "De map is ongeldig.",
+    "file_is_folder": "Dit is een map, geen bestand.",
+    "file_too_large": "Het bestand is te groot om te downloaden.",
+    "doc_complex": "Dit document bevat tabellen of ingesloten objecten. Het kan hier niet worden bewerkt.",
+    "doc_too_long": "Het document is te lang om te bewerken.",
+    "download_failed": "Het bestand kon niet worden opgeslagen.",
+    "doc_title_required": "Het document heeft een titel nodig.",
+    "doc_title_too_long": "De titel is te lang."
+  },
+  "search": {
+    "eyebrow": "Alles doorzoeken",
+    "title": "Zoeken",
+    "description": "Gmail, Google Agenda, Google Drive en Google Tasks op één plek. Ctrl+K opent Zoeken vanuit elke weergave, Esc gaat terug.",
+    "placeholder": "Gmail, Google Agenda, Google Drive en Google Tasks doorzoeken",
+    "loadingLabel": "Gegevens worden geladen",
+    "loadFailed": "Zoeken kon niet worden geladen.",
+    "browserOnly": "Zoeken leest je Google-gegevens. In het browservoorbeeld zoekt het niets.",
+    "disconnected": "Gotama moet met je Google-account zijn verbonden om te kunnen zoeken.",
+    "empty": {
+      "title": "Waar zoek je naar?",
+      "text_one": "Typ hierboven een term. Er wordt {{formattedCount}} item uit Gmail, Google Agenda, Google Drive en Google Tasks doorzocht.",
+      "text_other": "Typ hierboven een term. Er worden {{formattedCount}} items uit Gmail, Google Agenda, Google Drive en Google Tasks doorzocht.",
+      "text_few": "Typ hierboven een term. Er worden {{formattedCount}} items uit Gmail, Google Agenda, Google Drive en Google Tasks doorzocht.",
+      "text_many": "Typ hierboven een term. Er worden {{formattedCount}} items uit Gmail, Google Agenda, Google Drive en Google Tasks doorzocht."
+    },
+    "noResults": {
+      "title": "Geen resultaten",
+      "text": "Geen enkel item past bij “{{query}}”. Probeer een korter woord."
+    },
+    "summary_one": "{{formattedCount}} resultaat voor “{{query}}”",
+    "summary_other": "{{formattedCount}} resultaten voor “{{query}}”",
+    "summary_few": "{{formattedCount}} resultaten voor “{{query}}”",
+    "summary_many": "{{formattedCount}} resultaten voor “{{query}}”",
+    "groupHits_one": "{{formattedCount}} resultaat",
+    "groupHits_other": "{{formattedCount}} resultaten",
+    "groupHits_few": "{{formattedCount}} resultaten",
+    "groupHits_many": "{{formattedCount}} resultaten",
+    "noSubject": "(zonder onderwerp)",
+    "unknownSender": "Onbekende afzender",
+    "fileKind": {
+      "docs": "Google Documenten",
+      "sheets": "Google Spreadsheets",
+      "slides": "Google Presentaties",
+      "folder": "Map",
+      "file": "Bestand"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Google Agenda",
+    "title": "Google Agenda",
+    "description": "Maand, week en dag in één oogopslag. Afspraken uit Google Agenda op één plek.",
+    "view": "Weergave",
+    "month": "Maand",
+    "week": "Week",
+    "day": "Dag",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "today": "Vandaag",
+    "hint": "Afspraken uit Google Agenda vind je in Zoeken.",
+    "events": "Afspraken",
+    "empty": {
+      "title": "Geen afspraken",
+      "text": "Er zijn geen afspraken in de gekozen periode."
+    },
+    "weekdays": {
+      "monday": "Ma",
+      "tuesday": "Di",
+      "wednesday": "Wo",
+      "thursday": "Do",
+      "friday": "Vr",
+      "saturday": "Za",
+      "sunday": "Zo"
+    },
+    "disconnected": "Verbind een Google-account om je afspraken te zien.",
+    "loadFailed": "De agenda kon niet worden geladen.",
+    "loadingLabel": "Afspraken worden geladen",
+    "previous": "Vorige periode",
+    "next": "Volgende periode",
+    "calendars": "Agenda's",
+    "noCalendars": "Geen agenda's zichtbaar.",
+    "more": "{{count}} meer",
+    "allDay": "Hele dag",
+    "closeDetails": "Sluiten",
+    "details": {
+      "time": "Tijd",
+      "calendar": "Agenda",
+      "location": "Locatie",
+      "description": "Omschrijving"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Berichten uit Gmail lezen en doorzoeken. Aparte kolommen voor mappen, lijst en inhoud.",
+    "foldersTitle": "Mappen",
+    "folders": {
+      "inbox": "Postvak IN",
+      "sent": "Verzonden",
+      "drafts": "Concepten",
+      "archive": "Archief",
+      "spam": "Spam",
+      "trash": "Prullenbak",
+      "all": "Alle berichten"
+    },
+    "unread": "Ongelezen",
+    "back": "Terug",
+    "search": "Berichten doorzoeken",
+    "filter": "Filter",
+    "all": "Alle",
+    "empty": {
+      "title": "Geen berichten",
+      "text": "Er zijn geen berichten in deze map.",
+      "search": "Geen berichten gevonden. Controleer je zoekopdracht of map."
+    },
+    "reader": {
+      "title": "Geen bericht geopend",
+      "text": "De inhoud van een bericht verschijnt hier in een rustige leesbreedte."
+    },
+    "compose": "Opstellen",
+    "composeTitle": "Nieuw bericht",
+    "actionsMenu": "Acties",
+    "replyTitle": "Beantwoorden",
+    "forwardTitle": "Doorsturen",
+    "fields": {
+      "from": "Van",
+      "to": "Aan",
+      "cc": "Cc",
+      "date": "Datum",
+      "subject": "Onderwerp",
+      "body": "Bericht"
+    },
+    "send": "Verzenden",
+    "sending": "Verzenden …",
+    "sent": "Bericht verzonden.",
+    "sendFailed": "Het bericht kon niet worden verzonden.",
+    "disconnected": "Verbind een Google-account om je postvak te zien.",
+    "loadFailed": "Berichten konden niet worden geladen.",
+    "loadingLabel": "Berichten worden geladen",
+    "detailLoadFailed": "Het bericht kon niet worden geladen.",
+    "loadMore": "Meer laden",
+    "noSubject": "(geen onderwerp)",
+    "attachments": "Bijlagen",
+    "download": "Downloaden",
+    "actions": {
+      "reply": "Beantwoorden",
+      "forward": "Doorsturen",
+      "markRead": "Als gelezen markeren",
+      "markUnread": "Als ongelezen markeren",
+      "archive": "Archiveren",
+      "trash": "Verwijderen",
+      "restore": "Herstellen",
+      "replyAll": "Allen antwoorden",
+      "spam": "Als spam markeren",
+      "notSpam": "Geen spam",
+      "moveInbox": "Naar postvak IN verplaatsen"
+    },
+    "searchScope": "Zoekbereik",
+    "searchInFolder": "In map",
+    "searchEverywhere": "Overal"
+  },
+  "drive": {
+    "eyebrow": "Google Drive",
+    "title": "Google Drive",
+    "description": "Mappen, documenten en recent gewijzigde bestanden in Google Drive. Google Documenten worden herkend en apart getoond.",
+    "myStorage": "Mijn Drive",
+    "googleDocs": "Google Documenten",
+    "search": "Bestanden doorzoeken",
+    "view": "Weergave",
+    "list": "Lijst",
+    "grid": "Raster",
+    "columns": {
+      "name": "Naam",
+      "modified": "Gewijzigd",
+      "size": "Grootte"
+    },
+    "empty": {
+      "title": "Geen bestanden",
+      "text": "Er zijn geen bestanden in deze map."
+    },
+    "loadFailed": "Bestanden konden niet worden geladen.",
+    "loadingLabel": "Bestanden worden geladen",
+    "loadMore": "Meer laden",
+    "disconnected": "Verbind een Google-account om je bestanden te zien.",
+    "noResults": {
+      "title": "Geen resultaten",
+      "text": "Geen bestanden gevonden. Controleer je zoekopdracht."
+    },
+    "preview": {
+      "title": "Voorbeeld",
+      "loading": "Voorbeeld wordt geladen …",
+      "unavailable": "Er is geen tekstvoorbeeld voor dit bestandstype. Je kunt het bestand downloaden.",
+      "failed": "Het voorbeeld kon niet worden geladen.",
+      "zoomIn": "Inzoomen",
+      "zoomOut": "Uitzoomen",
+      "zoomReset": "Originele grootte",
+      "fullscreen": "Volledig scherm",
+      "exitFullscreen": "Volledig scherm sluiten",
+      "page": "Pagina {{current}} van {{total}}",
+      "previousPage": "Vorige pagina",
+      "nextPage": "Volgende pagina",
+      "pdfUnavailable": "PDF-voorbeeld is niet beschikbaar op dit apparaat. Je kunt het bestand downloaden."
+    },
+    "download": "Downloaden",
+    "downloading": "Downloaden …",
+    "downloadFailed": "Het bestand kon niet worden gedownload.",
+    "openInDocs": "Document openen",
+    "breadcrumb": "Pad",
+    "downloadSaved": "Opgeslagen: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Google Documenten",
+    "title": "Google Documenten",
+    "description": "Documenten in Google Documenten uit je Google Drive.",
+    "loadFailed": "Google Documenten konden niet worden geladen.",
+    "browserOnly": "Google Documenten leest bestanden via Google Drive. In het browservoorbeeld worden geen accountgegevens geladen.",
+    "loadingLabel": "Google Documenten worden geladen",
+    "disconnected": "Verbind een Google-account om je documenten in Google Documenten te zien.",
+    "empty": {
+      "title": "Geen documenten in Google Documenten",
+      "text": "In de recent gewijzigde bestanden van je Google Drive staat geen document in Google Documenten. Google Drive toont de volledige bestandenlijst."
+    },
+    "toDrive": "Naar Google Drive",
+    "count_one": "{{formattedCount}} document",
+    "count_other": "{{formattedCount}} documenten",
+    "count_few": "{{formattedCount}} documenten",
+    "count_many": "{{formattedCount}} documenten",
+    "unnamed": "Zonder naam",
+    "documents": "Documenten",
+    "edit": "Bewerken",
+    "save": "Opslaan",
+    "saving": "Opslaan …",
+    "saveFailed": "Het document kon niet worden opgeslagen.",
+    "editableHint": "Lezen en bewerken",
+    "readOnlyHint": "Alleen lezen",
+    "editNote": "Bewerk de tekst als eenvoudige alinea's. Opmaak zoals vet of lijsten wordt bij het opslaan verwijderd.",
+    "complex": "Dit document bevat tabellen of ingesloten objecten. Het kan hier alleen worden gelezen.",
+    "emptyDocument": {
+      "title": "Leeg document",
+      "text": "Dit document bevat nog geen tekst."
+    },
+    "search": "Documenten zoeken",
+    "newDocument": "Nieuw document",
+    "newDocumentTitle": "Nieuw document",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Titel van het document",
+    "create": "Aanmaken",
+    "creating": "Wordt aangemaakt …",
+    "createFailed": "Het document kon niet worden aangemaakt.",
+    "clearSearch": "Zoekopdracht wissen",
+    "noResults": {
+      "title": "Geen resultaten",
+      "text": "Geen documenten gevonden. Controleer je zoekopdracht."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Google Tasks",
+    "title": "Google Tasks",
+    "description": "Je eigen lijsten in Google Tasks: aanmaken, bewerken, afvinken en verwijderen.",
+    "working": "Bezig …",
+    "titleRequired": "De taak heeft een titel nodig.",
+    "disconnected": {
+      "title": "Geen Google-account verbonden",
+      "text": "Verbind je account in de instellingen. Daarna verschijnen hier uitsluitend de Takenlijsten van je eigen account."
+    },
+    "lists": "Lijsten",
+    "reloadLists": "Opnieuw laden",
+    "reloadListsLabel": "Lijsten opnieuw laden",
+    "listsLoadFailed": "Lijsten konden niet worden geladen.",
+    "noLists": "Geen lijst zichtbaar in het account.",
+    "railFoot": "Rechtstreeks uit Google Tasks",
+    "openCount_one": "{{formattedCount}} open taak",
+    "openCount_other": "{{formattedCount}} open taken",
+    "openCount_few": "{{formattedCount}} open taken",
+    "openCount_many": "{{formattedCount}} open taken",
+    "filter": "Taakfilter",
+    "open": "Open",
+    "withCompleted": "Met afgeronde",
+    "newTask": "Nieuwe taak",
+    "discardNewLabel": "Nieuwe taak verwerpen",
+    "discard": "Verwerpen",
+    "fields": {
+      "title": "Titel",
+      "titlePlaceholder": "Wat moet er gebeuren?",
+      "due": "Aflopen op",
+      "notes": "Notitie",
+      "notesPlaceholder": "Optioneel"
+    },
+    "saveTask": "Taak opslaan",
+    "saveChanges": "Wijzigingen opslaan",
+    "loadingLabel": "Google Tasks worden geladen",
+    "empty": {
+      "all": {
+        "title": "Geen taken in deze lijst",
+        "text": "In deze lijst staan geen taken."
+      },
+      "open": {
+        "title": "Geen open taken",
+        "text": "Alles klaar. Nieuwe taken maak je aan via ‘Nieuwe taak’."
+      }
+    },
+    "addTask": "Taak aanmaken",
+    "aria": {
+      "reopen": "Taak “{{title}}” heropenen",
+      "complete": "Taak “{{title}}” als afgerond markeren",
+      "edit": "Taak “{{title}}” bewerken",
+      "delete": "Taak “{{title}}” verwijderen"
+    },
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "overdue": "Te laat {{date}}",
+    "due": "Aflopend {{date}}",
+    "noDue": "Geen vervaldatum",
+    "done": "Afgerond",
+    "deleteDialog": {
+      "title": "Taak verwijderen?",
+      "text": "“{{title}}” wordt permanent verwijderd uit “{{list}}”.",
+      "defaultList": "de lijst"
+    }
+  },
+  "settings": {
+    "title": "Instellingen",
+    "description": "Weergave, Google-profielen, veilige opslag en informatie over de toepassing.",
+    "actionFailed": "De handeling is mislukt.",
+    "scaleSaveFailed": "De schaal kon niet worden opgeslagen.",
+    "setupOpenFailed": "De wizard kon niet worden geopend.",
+    "browserBanner": "Google-verbinding, profielen en opgeslagen schaal werken alleen in de desktop-app. Deze pagina toont geen opgeslagen status.",
+    "reauth": {
+      "title": "Verbinding verlopen",
+      "text": "De verbinding van het actieve profiel is verlopen of ingetrokken. Verbind het account opnieuw om je Google-diensten te blijven gebruiken."
+    },
+    "scale": {
+      "label": "Schaal",
+      "compact": "Compact",
+      "standard": "Standaard",
+      "large": "Groot",
+      "xlarge": "Extra groot"
+    },
+    "appearance": {
+      "title": "Weergave",
+      "hint": "Kleuren en accent",
+      "note": "De keuze werkt onmiddellijk en blijft na een herstart bewaard.",
+      "label": "Thema",
+      "standard": "Standaard",
+      "dark": "Donker",
+      "light": "Licht",
+      "custom": "Eigen kleur",
+      "accentLabel": "Accentkleur",
+      "accentNote": "Kleur voor knoppen, selectie en focus. De tekstkleur past zich automatisch aan zodat het contrast leesbaar blijft."
+    },
+    "language": {
+      "title": "Taal",
+      "hint": "Weergavetaal",
+      "label": "Weergavetaal",
+      "note": "De keuze geldt direct voor de hele app en blijft opgeslagen.",
+      "ariaLabel": "Taal",
+      "saveFailed": "De taal kon niet worden opgeslagen."
+    },
+    "messages": {
+      "connectedPersistent": "Account verbonden. De aanmelding staat in de veilige opslag van deze computer.",
+      "connectedSession": "Account verbonden voor deze sessie. Deze computer heeft geen veilige opslag.",
+      "profileAdded": "Profiel {{email}} toegevoegd en geactiveerd.",
+      "profileAddedGeneric": "Nog een profiel toegevoegd en geactiveerd.",
+      "profileSwitched": "Actief profiel: {{email}}.",
+      "profileSwitchedGeneric": "Profiel gewisseld.",
+      "verifyOk": "Alle diensten antwoorden: Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten.",
+      "disconnectedRevoked": "Account losgekoppeld. De toegang is bij Google ingetrokken.",
+      "disconnectedWarning": "Account losgekoppeld. Let op: {{warning}}",
+      "disconnectedNone": "Account losgekoppeld. Er was geen aanmelding opgeslagen."
+    },
+    "profiles": {
+      "title": "Profielen",
+      "hint": "Google-accounts",
+      "empty": "Nog geen Google-account verbonden. De eerste instelling of de knop hieronder maakt het eerste profiel aan.",
+      "metaPersistent": " · eigen item in de veilige opslag",
+      "metaSession": " · alleen deze sessie",
+      "switching": "Wisselen …",
+      "switch": "Wisselen",
+      "note": "Bij het toevoegen opent de Google-aanmelding in de browser. Daar kun je een ander Google-account kiezen. Elk profiel heeft eigen tokens en eigen gegevens; Gmail, Google Agenda, Google Tasks en Google Drive worden nooit tussen profielen vermengd."
+    },
+    "connection": {
+      "title": "Google-verbinding",
+      "activeProfile": "Actief profiel",
+      "activeAccount": "Actief account",
+      "accountFallback": "De app werkt uitsluitend met je eigen Google-account.",
+      "connectedSince": "Verbonden sinds {{date}}",
+      "addressForDisplay": " · adres alleen ter weergave",
+      "reconnect": "Opnieuw verbinden",
+      "connect": "Account verbinden",
+      "verifying": "Controleren …",
+      "verify": "Verbinding controleren",
+      "disconnecting": "Loskoppelen …",
+      "disconnectProfile": "Dit profiel loskoppelen",
+      "note": "Bij het verbinden opent de aanmelding in de browser. Gotama ziet je wachtwoord niet. Gevraagd wordt om toegang tot Gmail (lezen, beheren, verzenden), Google Agenda (afspraken en agendalijst), Google Tasks, Google Drive (geselecteerde bestanden en lezen) en Google Documenten (lezen en bewerken).",
+      "persistent": "Permanent opgeslagen",
+      "sessionOnly": "Alleen deze sessie"
+    },
+    "setup": {
+      "title": "Eerste instelling",
+      "hint": "Begeleide wizard",
+      "restartTitle": "Wizard opnieuw starten",
+      "restartText": "De wizard leidt je nog een keer door de aanmelding bij Google. De huidige profielen blijven zolang bestaan.",
+      "opening": "Openen …",
+      "restart": "Instelling opnieuw starten"
+    },
+    "storage": {
+      "title": "Veilige opslag",
+      "hint": "Systeemsleutelopslag",
+      "management": "Sleutelbeheer",
+      "text": "De aanmeldingen staan uitsluitend in de veilige opslag van het systeem. Elk profiel heeft daar een eigen item. Er is geen opslag in platte tekst en geen opslag in de browser.",
+      "unavailable": "Niet beschikbaar",
+      "status": "Status",
+      "statusBrowser": "De native laag meldt de opslagstatus alleen in de desktop-app.",
+      "unavailableNote": "Zonder veilige opslag geldt de verbinding alleen totdat je de app afsluit. Extra profielen hebben de veilige opslag nodig."
+    },
+    "about": {
+      "title": "Over Gotama",
+      "version": "Versie {{version}}",
+      "platform": "Platform",
+      "platformDesktop": "Desktop",
+      "scope": "Omvang",
+      "scopeValue": "Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten",
+      "dataPath": "Gegevensweg",
+      "dataPathValue": "Rechtstreeks naar Google",
+      "note": "De app gebruikt schrijfrechten voor Gmail, Google Agenda, Google Tasks, Google Documenten en geselecteerde bestanden in Google Drive. De app verstuurt geen gegevens naar eigen servers. Alle aanroepen gaan rechtstreeks naar Google. De merktekens van de Google-diensten duiden alleen de betreffende dienst aan. Zelfstandig product, geen officieel Google-product."
+    },
+    "disconnectDialog": {
+      "title": "Profiel loskoppelen?",
+      "textWithEmail": "De toegang voor {{email}} wordt bij Google ingetrokken en op deze computer verwijderd. Taken zijn daarna in dit profiel niet meer zichtbaar totdat je opnieuw verbindt.",
+      "textGeneric": "De toegang wordt bij Google ingetrokken en op deze computer verwijderd. Taken zijn daarna niet meer zichtbaar totdat je opnieuw verbindt.",
+      "confirm": "Profiel loskoppelen",
+      "hint": "Je Google-account blijft ongewijzigd. Alleen de toegang van dit profiel in Gotama wordt ingetrokken. Andere profielen blijven bestaan."
+    }
+  },
+  "setup": {
+    "languageLabel": "Taal",
+    "progressLabel": "Stappen van de instelling",
+    "stepOf": "Stap {{current}} van {{total}}",
+    "checkingTitle": "Diensten controleren",
+    "steps": {
+      "welcome": "Welkom",
+      "login": "Aanmelden",
+      "done": "Klaar"
+    },
+    "browserOnly": "Aanmelden vereist de desktop-app. In het browservoorbeeld wordt geen account verbonden.",
+    "errors": {
+      "checksFailed": "De diensten konden niet worden gecontroleerd. Probeer het opnieuw.",
+      "loginFailed": "De aanmelding is niet gelukt. Probeer het opnieuw.",
+      "finishFailed": "De instelling kon niet worden afgerond."
+    },
+    "step1": {
+      "title": "Welkom bij Gotama",
+      "lead": "Gotama toont je Gmail, Google Agenda, Google Tasks en bestanden op één plek. Alles blijft op deze computer.",
+      "point1": "Je drukt op een knop en meldt je aan bij Google.",
+      "point2": "Gotama ziet je wachtwoord nooit. De aanmelding loopt in de browser.",
+      "point3": "Je kunt de verbinding altijd weer loskoppelen.",
+      "note": "Dat duurt ongeveer een minuut. Je hebt alleen je Google-account nodig.",
+      "start": "Aan de slag"
+    },
+    "step2": {
+      "title": "Aanmelden met Google",
+      "lead": "Je browser opent. Kies daar je Google-account en bevestig de toegang. Daarna ben je weer hier.",
+      "waitingTitle": "Wachten op de bevestiging in de browser …",
+      "waitingText": "Kies je account en klik op “Toestaan”. Je kunt altijd annuleren.",
+      "checkingWaitTitle": "Diensten worden gecontroleerd …",
+      "checkingWaitText": "Gotama test Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten met een echte aanvraag.",
+      "checkErrorTitle": "Controle niet mogelijk",
+      "failedTitle": "Instelling nog niet klaar",
+      "failedText": "Ten minste één dienst antwoordt niet. Los de punten hieronder op en controleer daarna opnieuw.",
+      "checkOk": ": antwoordt.",
+      "loginErrorTitle": "Dat is niet gelukt",
+      "note": "Gotama vraagt om toegang tot Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten. De app ziet je wachtwoord nooit.",
+      "waitingHint": "De app wacht op Google.",
+      "cancelling": "Annuleren …",
+      "checkingHint": "De diensten worden gecontroleerd …",
+      "retry": "Opnieuw controleren",
+      "relogin": "Opnieuw aanmelden",
+      "tryAgain": "Nog een keer proberen",
+      "loginButton": "Aanmelden met Google"
+    },
+    "step3": {
+      "title": "Verbonden",
+      "lead": "Alle diensten antwoorden. Gotama is ingesteld, je hoeft niets meer te doen.",
+      "account": "Account",
+      "yourAccount": "Je Google-account",
+      "allowedText": "Gmail (lezen, beheren, verzenden), Google Agenda (afspraken en agendalijst), Google Tasks (beheren), Google Drive (geselecteerde bestanden en lezen) en Google Documenten (lezen en bewerken).",
+      "storage": "Waar het blijft",
+      "storagePersistent": "De aanmelding staat in de veilige opslag van deze computer. Er gaat niets naar een server van ons.",
+      "storageSession": "De aanmelding geldt alleen totdat de app wordt afgesloten. Deze computer heeft geen veilige opslag.",
+      "note": "Je kunt de verbinding altijd in de instellingen loskoppelen.",
+      "closing": "Afronden …",
+      "finish": "Klaar"
+    }
+  }
+}

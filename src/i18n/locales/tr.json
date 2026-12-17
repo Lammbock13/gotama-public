@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama başlatılıyor …",
+    "skipToContent": "İçeriğe geç",
+    "independentNote": "Bağımsız ürün, Google ürünü değildir.",
+    "independentOfficialNote": "Bağımsız ürün, resmi bir Google ürünü değildir."
+  },
+  "common": {
+    "connected": "Bağlı",
+    "disconnected": "Bağlı değil",
+    "active": "Etkin",
+    "needsReauth": "Oturum açma gerekli",
+    "connectionChecking": "Bağlantı denetleniyor",
+    "waitingForBrowser": "Tarayıcı bekleniyor …",
+    "addProfile": "Başka profil ekle",
+    "toSettings": "Ayarlar’a git",
+    "googleAccount": "Google hesabı",
+    "untitled": "Başlıksız",
+    "loading": "Yükleniyor …",
+    "refresh": "Yenile",
+    "retry": "Tekrar dene",
+    "cancel": "İptal",
+    "dismiss": "Gizle",
+    "unknown": "bilinmiyor",
+    "desktopOnlyTitle": "Yalnızca masaüstü uygulaması",
+    "browserPreview": "Tarayıcı önizlemesi",
+    "allowed": "Gotama’nın erişebileceği veriler",
+    "modified": "{{date}} tarihinde değiştirildi",
+    "back": "Geri"
+  },
+  "nav": {
+    "search": {
+      "label": "Arama",
+      "description": "Gmail, Google Takvim, Google Drive ve Google Görevler’de ara"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Gmail iletileri"
+    },
+    "calendar": {
+      "label": "Google Takvim",
+      "description": "Google Takvim etkinlikleri"
+    },
+    "tasks": {
+      "label": "Google Görevler",
+      "description": "Google Görevler listeleri"
+    },
+    "drive": {
+      "label": "Google Drive",
+      "description": "Google Drive dosyaları"
+    },
+    "docs": {
+      "label": "Google Dokümanlar",
+      "description": "Google Dokümanlar belgeleri"
+    },
+    "settings": {
+      "label": "Ayarlar",
+      "description": "Bağlantı, depolama ve uygulama bilgileri"
+    }
+  },
+  "sidebar": {
+    "navigation": "Ana gezinme",
+    "groups": {
+      "start": "Başlangıç",
+      "google": "Google hizmetleri",
+      "system": "Sistem"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Google Takvim",
+    "tasks": "Google Görevler",
+    "drive": "Google Drive",
+    "docs": "Google Dokümanlar"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – Aramaya git",
+    "connectionManager": "Google bağlantısını yönet",
+    "profile": {
+      "menuLabel": "Google profilleri",
+      "title": "Google profilleri",
+      "switch": "Profil değiştir",
+      "switchAria": "{{account}} profilini değiştir",
+      "switchFailed": "Değiştirme işlemi yapılamadı.",
+      "addFailed": "Profil eklenemedi.",
+      "manage": "Profilleri yönet"
+    }
+  },
+  "window": {
+    "controls": "Pencere denetimleri",
+    "minimize": "Küçült",
+    "minimizeLabel": "Pencereyi küçült",
+    "maximize": "Büyüt",
+    "maximizeLabel": "Pencereyi büyüt",
+    "restore": "Geri yükle",
+    "restoreLabel": "Pencereyi geri yükle",
+    "close": "Kapat",
+    "closeLabel": "Pencereyi kapat"
+  },
+  "dialog": {
+    "close": "İletişim kutusunu kapat"
+  },
+  "greeting": {
+    "morning": "Günaydın.",
+    "noon": "Merhaba.",
+    "evening": "İyi akşamlar."
+  },
+  "scopes": {
+    "tasks": "Google Görevler",
+    "gmailModify": "Gmail (okuma ve yönetme)",
+    "gmailSend": "Gmail (gönderme)",
+    "calendarEvents": "Google Takvim (etkinlikler)",
+    "calendarList": "Google Takvim (liste)",
+    "driveFile": "Google Drive (seçili dosyalar)",
+    "driveReadonly": "Google Drive (okuma)",
+    "documents": "Google Dokümanlar (okuma ve düzenleme)",
+    "account": "Hesap adresi"
+  },
+  "storage": {
+    "backends": {
+      "system": "Sistem güvenli depolaması",
+      "windows": "Windows güvenli depolaması",
+      "macos": "macOS Anahtar Zinciri",
+      "unsupported": "Desteklenmeyen işletim sistemi"
+    },
+    "messages": {
+      "available": "Oturum açma güvenle saklanabilir. Yalnızca bu bilgisayarda kalır.",
+      "unavailable": "Güvenli depolama bulunamadı. Gotama oturum açmayı uygulama kapanana kadar saklar."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama adresinizi bilmiyor. Oturum açma, tarayıcıda seçtiğiniz hesap için geçerlidir.",
+      "emailConfirmed": "Tarayıcıda onayladığınız Google hesabıyla oturum açıldı."
+    }
+  },
+  "errors": {
+    "internal": "Uygulama isteği tamamlayamadı. Lütfen tekrar deneyin.",
+    "not_configured": "Bu programda oturum açma kullanılamıyor. Lütfen Gotama’yı yeniden yükleyin.",
+    "not_connected": "Bağlı Google hesabı yok. Önce hesabınızı bağlayın.",
+    "storage_unavailable": "Bu bilgisayarda güvenli depolama yok. Gotama oturum açmayı uygulama kapanana kadar saklar.",
+    "needs_reauth": "Bağlantının süresi doldu veya bağlantı iptal edildi. Lütfen hesabı yeniden bağlayın.",
+    "forbidden": "Google tam erişim vermedi. Lütfen yeniden oturum açın ve tüm onay kutularını işaretleyin.",
+    "not_found": "Öğe artık mevcut değil. Listeyi yeniden yükleyin.",
+    "rate_limited": "Google şu anda istek sayısını sınırlıyor. Daha sonra tekrar deneyin.",
+    "network": "Google’a ulaşılamıyor. İnternet bağlantısını denetleyin.",
+    "api_error": "Google isteğe bir hatayla yanıt verdi.",
+    "invalid_response": "Google’dan beklenmeyen bir yanıt geldi. Hiçbir şey değiştirilmedi.",
+    "invalid_config": "Bu programda oturum açma kullanılamıyor. Lütfen Gotama’yı yeniden yükleyin.",
+    "timeout": "Oturum açma tamamlanmadı. Tarayıcı kapatıldı veya süre doldu.",
+    "consent_denied": "İzin iptal edildi. Bağlantı kurulmadı.",
+    "state_mismatch": "Google’dan gelen yanıt bu oturum açmayla eşleşmiyor. Lütfen tekrar deneyin.",
+    "cancelled": "Oturum açma iptal edildi. Tekrar deneyebilirsiniz.",
+    "invalid_code": "Onay kodu geçersiz veya süresi dolmuş. Oturum açmayı yeniden başlatın.",
+    "browser_open_failed": "Sistem tarayıcısı açılamadı.",
+    "no_refresh_token": "Google oturum açmayı kalıcı olarak onaylamadı. Lütfen yeniden oturum açın ve erişime izin verin.",
+    "services_unverified": "Kurulum henüz tamamlanmadı: tüm hizmetlerin (Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar) önce başarıyla yanıt vermesi gerekir.",
+    "profile_not_found": "Bu profil artık mevcut değil. Lütfen listeyi yeniden yükleyin.",
+    "services_unavailable": "En az bir hizmet yanıt vermiyor.",
+    "profiles_not_saveable": "Profiller kaydedilemiyor.",
+    "setup_status_not_saveable": "Kurulum durumu kaydedilemiyor.",
+    "setup_status_reset_failed": "Kurulum durumu sıfırlanamadı.",
+    "config_dir_not_writable": "Yapılandırma klasörüne yazılamıyor.",
+    "config_not_saveable": "Yapılandırma kaydedilemiyor.",
+    "file_not_writable": "Dosya yazılamadı.",
+    "invalid_auth_uri": "Yetkilendirme adresi geçersiz.",
+    "login_aborted": "Oturum açma işlemi iptal edildi.",
+    "callback_port_open_failed": "Yerel geri arama bağlantı noktası açılamadı.",
+    "callback_port_unreadable": "Yerel geri arama bağlantı noktası okunamıyor.",
+    "callback_port_not_ready": "Yerel geri arama bağlantı noktası hazırlanamadı.",
+    "callback_port_failed": "Yerel geri arama bağlantı noktası bir hata bildirdi.",
+    "token_not_stored": "Anahtar deposunda yenileme belirteci saklanmıyor.",
+    "secure_storage_rejected": "Güvenli anahtar deposu isteği reddetti. Hiçbir şey kaydedilmedi.",
+    "invalid_scale": "Bu ölçek yok.",
+    "invalid_language": "Bu dil yok.",
+    "invalid_appearance": "Bu görünüm yok.",
+    "invalid_accent": "Bu vurgu rengi geçersiz. #RRGGBB biçiminde bir renk seçin.",
+    "preference_not_saveable": "Ayar kaydedilemiyor.",
+    "check_service_disabled": "Hizmet şu anda kullanılamıyor. Daha sonra tekrar deneyin.",
+    "check_reauth": "Bağlantının süresi doldu veya bağlantı iptal edildi. Yeniden oturum açın ve ardından hizmetleri denetleyin.",
+    "check_scope_forbidden": "Google {{service}} için tam erişim vermedi. Yeniden oturum açın ve tüm onay kutularını işaretleyin.",
+    "check_forbidden": "Google erişimi reddetti. Hesap izinlerini denetleyin ve tekrar deneyin.",
+    "check_rate_limited": "{{service}} şu anda istekleri sınırlıyor. Daha sonra tekrar deneyin.",
+    "check_server_error": "{{service}} şu anda yanıt vermiyor (sunucu hatası {{status}}). Daha sonra tekrar deneyin.",
+    "check_api_error": "İstek {{status}} hatasıyla reddedildi. Daha sonra tekrar deneyin.",
+    "invalid_verifier": "PKCE kod doğrulayıcısı geçersiz.",
+    "task_title_required": "Bir görevin başlığı olmalı.",
+    "task_title_too_long": "Başlık çok uzun.",
+    "task_notes_too_long": "Not çok uzun.",
+    "task_due_invalid": "Vade tarihi YYYY-MM-DD biçiminde olmalı.",
+    "task_list_invalid": "Görev listesi geçersiz.",
+    "task_invalid": "Görev geçersiz.",
+    "task_notes_invalid": "Not geçersiz.",
+    "nothing_changed": "Hiçbir şey değiştirilmedi.",
+    "query_invalid": "Arama geçersiz. Daha kısa bir arama terimi gir.",
+    "mail_action_invalid": "Bu işlem ileti için izinli değil.",
+    "mail_subject_invalid": "Konu geçersiz.",
+    "mail_body_too_long": "İleti çok uzun.",
+    "mail_recipient_invalid": "En az bir geçerli alıcı gir.",
+    "attachment_too_large": "Ek indirilemeyecek kadar büyük.",
+    "calendar_range_invalid": "Seçilen aralık geçersiz.",
+    "drive_folder_invalid": "Klasör geçersiz.",
+    "file_is_folder": "Bu bir dosya değil, klasör.",
+    "file_too_large": "Dosya indirilemeyecek kadar büyük.",
+    "doc_complex": "Bu belge tablolar veya gömülü nesneler içeriyor. Burada düzenlenemez.",
+    "doc_too_long": "Belge düzenlenemeyecek kadar uzun.",
+    "download_failed": "Dosya kaydedilemedi.",
+    "doc_title_required": "Belgenin bir başlığı olmalı.",
+    "doc_title_too_long": "Başlık çok uzun."
+  },
+  "search": {
+    "eyebrow": "Her şeyde ara",
+    "title": "Arama",
+    "description": "Gmail, Google Takvim, Google Drive ve Google Görevler tek yerde. Ctrl+K her görünümden Aramayı açar, Esc geri döner.",
+    "placeholder": "Gmail, Google Takvim, Google Drive ve Google Görevler’de ara",
+    "loadingLabel": "Veriler yükleniyor",
+    "loadFailed": "Arama yüklenemedi.",
+    "browserOnly": "Arama Google verilerinizi okur. Tarayıcı önizlemesinde hiçbir şey aranmaz.",
+    "disconnected": "Aramak için Gotama’nın Google hesabınıza bağlı olması gerekir.",
+    "empty": {
+      "title": "Ne arıyorsunuz?",
+      "text_one": "Yukarıya bir terim yazın. Gmail, Google Takvim, Google Drive ve Google Görevler’deki {{formattedCount}} öğe aranıyor.",
+      "text_other": "Yukarıya bir terim yazın. Gmail, Google Takvim, Google Drive ve Google Görevler’deki {{formattedCount}} öğe aranıyor.",
+      "text_few": "Yukarıya bir terim yazın. Gmail, Google Takvim, Google Drive ve Google Görevler’deki {{formattedCount}} öğe aranıyor.",
+      "text_many": "Yukarıya bir terim yazın. Gmail, Google Takvim, Google Drive ve Google Görevler’deki {{formattedCount}} öğe aranıyor."
+    },
+    "noResults": {
+      "title": "Sonuç yok",
+      "text": "“{{query}}” ile eşleşen öğe yok. Daha kısa bir sözcük deneyin."
+    },
+    "summary_one": "“{{query}}” için {{formattedCount}} sonuç",
+    "summary_other": "“{{query}}” için {{formattedCount}} sonuç",
+    "summary_few": "“{{query}}” için {{formattedCount}} sonuç",
+    "summary_many": "“{{query}}” için {{formattedCount}} sonuç",
+    "groupHits_one": "{{formattedCount}} sonuç",
+    "groupHits_other": "{{formattedCount}} sonuç",
+    "groupHits_few": "{{formattedCount}} sonuç",
+    "groupHits_many": "{{formattedCount}} sonuç",
+    "noSubject": "(konu yok)",
+    "unknownSender": "Bilinmeyen gönderen",
+    "fileKind": {
+      "docs": "Google Dokümanlar",
+      "sheets": "Google E-Tablolar",
+      "slides": "Google Slaytlar",
+      "folder": "Klasör",
+      "file": "Dosya"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Google Takvim",
+    "title": "Google Takvim",
+    "description": "Ay, hafta ve gün bir bakışta. Google Takvim etkinlikleri tek yerde.",
+    "view": "Görünüm",
+    "month": "Ay",
+    "week": "Hafta",
+    "day": "Gün",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "today": "Bugün",
+    "hint": "Google Takvim etkinliklerini Arama’da bulabilirsiniz.",
+    "events": "Etkinlikler",
+    "empty": {
+      "title": "Etkinlik yok",
+      "text": "Seçilen dönemde etkinlik yok."
+    },
+    "weekdays": {
+      "monday": "Pzt",
+      "tuesday": "Sal",
+      "wednesday": "Çar",
+      "thursday": "Per",
+      "friday": "Cum",
+      "saturday": "Cmt",
+      "sunday": "Paz"
+    },
+    "disconnected": "Etkinliklerini görmek için bir Google hesabı bağla.",
+    "loadFailed": "Takvim yüklenemedi.",
+    "loadingLabel": "Etkinlikler yükleniyor",
+    "previous": "Önceki dönem",
+    "next": "Sonraki dönem",
+    "calendars": "Takvimler",
+    "noCalendars": "Görünür takvim yok.",
+    "more": "{{count}} daha",
+    "allDay": "Tüm gün",
+    "closeDetails": "Kapat",
+    "details": {
+      "time": "Saat",
+      "calendar": "Takvim",
+      "location": "Yer",
+      "description": "Açıklama"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Gmail iletilerini okuyun ve arayın. Klasörler, liste ve içerik için ayrı sütunlar.",
+    "foldersTitle": "Klasörler",
+    "folders": {
+      "inbox": "Gelen kutusu",
+      "sent": "Gönderilenler",
+      "drafts": "Taslaklar",
+      "archive": "Arşiv",
+      "spam": "İstenmeyen",
+      "trash": "Çöp kutusu",
+      "all": "Tüm iletiler"
+    },
+    "unread": "Okunmamış",
+    "back": "Geri",
+    "search": "İletilerde ara",
+    "filter": "Filtre",
+    "all": "Tümü",
+    "empty": {
+      "title": "İleti yok",
+      "text": "Bu klasörde ileti yok.",
+      "search": "İleti bulunamadı. Aramayı veya klasörü kontrol et."
+    },
+    "reader": {
+      "title": "Açık ileti yok",
+      "text": "İletinin içeriği burada rahat bir okuma genişliğinde görünür."
+    },
+    "compose": "Yeni ileti",
+    "composeTitle": "Yeni ileti",
+    "actionsMenu": "İşlemler",
+    "replyTitle": "Yanıtla",
+    "forwardTitle": "İlet",
+    "fields": {
+      "from": "Gönderen",
+      "to": "Alıcı",
+      "cc": "Cc",
+      "date": "Tarih",
+      "subject": "Konu",
+      "body": "İleti"
+    },
+    "send": "Gönder",
+    "sending": "Gönderiliyor …",
+    "sent": "İleti gönderildi.",
+    "sendFailed": "İleti gönderilemedi.",
+    "disconnected": "Posta kutunu görmek için bir Google hesabı bağla.",
+    "loadFailed": "İletiler yüklenemedi.",
+    "loadingLabel": "İletiler yükleniyor",
+    "detailLoadFailed": "İleti yüklenemedi.",
+    "loadMore": "Daha fazla yükle",
+    "noSubject": "(konu yok)",
+    "attachments": "Ekler",
+    "download": "İndir",
+    "actions": {
+      "reply": "Yanıtla",
+      "forward": "İlet",
+      "markRead": "Okundu işaretle",
+      "markUnread": "Okunmadı işaretle",
+      "archive": "Arşivle",
+      "trash": "Sil",
+      "restore": "Geri yükle",
+      "replyAll": "Tümüne yanıtla",
+      "spam": "Spam olarak işaretle",
+      "notSpam": "Spam değil",
+      "moveInbox": "Gelen kutusuna taşı"
+    },
+    "searchScope": "Arama kapsamı",
+    "searchInFolder": "Klasörde",
+    "searchEverywhere": "Her yerde"
+  },
+  "drive": {
+    "eyebrow": "Google Drive",
+    "title": "Google Drive",
+    "description": "Google Drive’daki klasörler, belgeler ve son değiştirilen dosyalar. Google Dokümanlar tanınır ve ayrı listelenir.",
+    "myStorage": "Drive’ım",
+    "googleDocs": "Google Dokümanlar",
+    "search": "Dosyalarda ara",
+    "view": "Görünüm",
+    "list": "Liste",
+    "grid": "Izgara",
+    "columns": {
+      "name": "Ad",
+      "modified": "Değiştirilme",
+      "size": "Boyut"
+    },
+    "empty": {
+      "title": "Dosya yok",
+      "text": "Bu klasörde dosya yok."
+    },
+    "loadFailed": "Dosyalar yüklenemedi.",
+    "loadingLabel": "Dosyalar yükleniyor",
+    "loadMore": "Daha fazla yükle",
+    "disconnected": "Dosyalarını görmek için bir Google hesabı bağla.",
+    "noResults": {
+      "title": "Sonuç yok",
+      "text": "Dosya bulunamadı. Aramayı kontrol et."
+    },
+    "preview": {
+      "title": "Önizleme",
+      "loading": "Önizleme yükleniyor …",
+      "unavailable": "Bu dosya türü için metin önizlemesi yok. Dosyayı indirebilirsin.",
+      "failed": "Önizleme yüklenemedi.",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "zoomReset": "Özgün boyut",
+      "fullscreen": "Tam ekran",
+      "exitFullscreen": "Tam ekrandan çık",
+      "page": "Sayfa {{current}} / {{total}}",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "pdfUnavailable": "PDF önizlemesi bu cihazda kullanılamıyor. Dosyayı indirebilirsin."
+    },
+    "download": "İndir",
+    "downloading": "İndiriliyor …",
+    "downloadFailed": "Dosya indirilemedi.",
+    "openInDocs": "Belgeyi aç",
+    "breadcrumb": "Yol",
+    "downloadSaved": "Kaydedildi: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Google Dokümanlar",
+    "title": "Google Dokümanlar",
+    "description": "Google Drive’ınızdaki Google Dokümanlar belgeleri.",
+    "loadFailed": "Google Dokümanlar yüklenemedi.",
+    "browserOnly": "Google Dokümanlar, Google Drive üzerinden Google Dokümanlar dosyalarını okur. Tarayıcı önizlemesinde hesap verisi yüklenmez.",
+    "loadingLabel": "Google Dokümanlar yükleniyor",
+    "disconnected": "Google Dokümanlar belgelerinizi görmek için bir Google hesabı bağlayın.",
+    "empty": {
+      "title": "Google Dokümanlar belgesi yok",
+      "text": "Google Drive’ınızdaki son değiştirilen dosyalardan hiçbiri Google Dokümanlar belgesi değil. Google Drive tüm dosya listesini gösterir."
+    },
+    "toDrive": "Google Drive’a git",
+    "count_one": "{{formattedCount}} belge",
+    "count_other": "{{formattedCount}} belge",
+    "count_few": "{{formattedCount}} belge",
+    "count_many": "{{formattedCount}} belge",
+    "unnamed": "Başlıksız",
+    "documents": "Belgeler",
+    "edit": "Düzenle",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor …",
+    "saveFailed": "Belge kaydedilemedi.",
+    "editableHint": "Oku ve düzenle",
+    "readOnlyHint": "Salt okunur",
+    "editNote": "Metni basit paragraflar olarak düzenle. Kalın yazı veya listeler gibi biçimlendirme kaydederken kaldırılır.",
+    "complex": "Bu belge tablolar veya gömülü nesneler içeriyor. Burada yalnızca okunabilir.",
+    "emptyDocument": {
+      "title": "Boş belge",
+      "text": "Bu belgede henüz metin yok."
+    },
+    "search": "Belgelerde ara",
+    "newDocument": "Yeni belge",
+    "newDocumentTitle": "Yeni belge",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "Belge başlığı",
+    "create": "Oluştur",
+    "creating": "Oluşturuluyor …",
+    "createFailed": "Belge oluşturulamadı.",
+    "clearSearch": "Aramayı temizle",
+    "noResults": {
+      "title": "Sonuç yok",
+      "text": "Belge bulunamadı. Aramayı kontrol et."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Google Görevler",
+    "title": "Google Görevler",
+    "description": "Google Görevler’deki kendi listeleriniz: oluşturun, düzenleyin, işaretleyin ve silin.",
+    "working": "Çalışıyor …",
+    "titleRequired": "Görevin bir başlığı olmalı.",
+    "disconnected": {
+      "title": "Bağlı Google hesabı yok",
+      "text": "Hesabınızı Ayarlar’da bağlayın. Ardından burada yalnızca hesabınızdaki Google Görevler listeleri görünür."
+    },
+    "lists": "Listeler",
+    "reloadLists": "Yenile",
+    "reloadListsLabel": "Listeleri yenile",
+    "listsLoadFailed": "Listeler yüklenemedi.",
+    "noLists": "Hesapta görünür liste yok.",
+    "railFoot": "Doğrudan Google Görevler’den",
+    "openCount_one": "{{formattedCount}} açık görev",
+    "openCount_other": "{{formattedCount}} açık görev",
+    "openCount_few": "{{formattedCount}} açık görev",
+    "openCount_many": "{{formattedCount}} açık görev",
+    "filter": "Görev filtresi",
+    "open": "Açık",
+    "withCompleted": "Tamamlananlarla",
+    "newTask": "Yeni görev",
+    "discardNewLabel": "Yeni görevden vazgeç",
+    "discard": "Vazgeç",
+    "fields": {
+      "title": "Başlık",
+      "titlePlaceholder": "Ne yapılması gerekiyor?",
+      "due": "Son tarih",
+      "notes": "Not",
+      "notesPlaceholder": "İsteğe bağlı"
+    },
+    "saveTask": "Görevi kaydet",
+    "saveChanges": "Değişiklikleri kaydet",
+    "loadingLabel": "Görevler yükleniyor",
+    "empty": {
+      "all": {
+        "title": "Bu listede görev yok",
+        "text": "Bu listede görev yok."
+      },
+      "open": {
+        "title": "Açık görev yok",
+        "text": "Hepsi tamam. Yeni görevleri “Yeni görev” ile oluşturun."
+      }
+    },
+    "addTask": "Görev oluştur",
+    "aria": {
+      "reopen": "“{{title}}” görevini yeniden aç",
+      "complete": "“{{title}}” görevini tamamla",
+      "edit": "“{{title}}” görevini düzenle",
+      "delete": "“{{title}}” görevini sil"
+    },
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "overdue": "Vadesi geçti: {{date}}",
+    "due": "Son tarih: {{date}}",
+    "noDue": "Son tarih yok",
+    "done": "Tamamlandı",
+    "deleteDialog": {
+      "title": "Görev silinsin mi?",
+      "text": "“{{title}}” görevi “{{list}}” listesinden kalıcı olarak kaldırılacak.",
+      "defaultList": "liste"
+    }
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "description": "Görünüm, Google profilleri, güvenli depolama ve uygulama hakkında bilgiler.",
+    "actionFailed": "İşlem başarısız.",
+    "scaleSaveFailed": "Ölçek kaydedilemedi.",
+    "setupOpenFailed": "Sihirbaz açılamadı.",
+    "browserBanner": "Google bağlantısı, profiller ve kayıtlı ölçek yalnızca masaüstü uygulamasında çalışır. Bu sayfa kayıtlı durumu göstermez.",
+    "reauth": {
+      "title": "Bağlantının süresi doldu",
+      "text": "Etkin profilin bağlantısının süresi doldu veya bağlantı iptal edildi. Google hizmetlerinizi kullanmaya devam etmek için hesabı yeniden bağlayın."
+    },
+    "scale": {
+      "label": "Ölçek",
+      "compact": "Kompakt",
+      "standard": "Standart",
+      "large": "Büyük",
+      "xlarge": "Çok büyük"
+    },
+    "appearance": {
+      "title": "Görünüm",
+      "hint": "Renkler ve vurgu",
+      "note": "Seçim hemen geçerli olur ve yeniden başlatmadan sonra da kayıtlı kalır.",
+      "label": "Tema",
+      "standard": "Standart",
+      "dark": "Koyu",
+      "light": "Açık",
+      "custom": "Özel renk",
+      "accentLabel": "Vurgu rengi",
+      "accentNote": "Düğmeler, seçim ve odak için renk. Metin rengi, kontrast okunabilir kalacak şekilde otomatik ayarlanır."
+    },
+    "language": {
+      "title": "Dil",
+      "hint": "Görüntüleme dili",
+      "label": "Görüntüleme dili",
+      "note": "Seçim tüm uygulamada hemen geçerli olur ve kayıtlı kalır.",
+      "ariaLabel": "Dil",
+      "saveFailed": "Dil kaydedilemedi."
+    },
+    "messages": {
+      "connectedPersistent": "Hesap bağlandı. Oturum açma bu bilgisayarın güvenli depolamasında saklanır.",
+      "connectedSession": "Hesap bu oturum için bağlandı. Bu bilgisayarda güvenli depolama yok.",
+      "profileAdded": "{{email}} profili eklendi ve etkinleştirildi.",
+      "profileAddedGeneric": "Başka profil eklendi ve etkinleştirildi.",
+      "profileSwitched": "Etkin profil: {{email}}.",
+      "profileSwitchedGeneric": "Profil değiştirildi.",
+      "verifyOk": "Tüm hizmetler yanıt veriyor: Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar.",
+      "disconnectedRevoked": "Hesabın bağlantısı kesildi. Erişim Google’da iptal edildi.",
+      "disconnectedWarning": "Hesabın bağlantısı kesildi. Not: {{warning}}",
+      "disconnectedNone": "Hesabın bağlantısı kesildi. Kayıtlı oturum açma yoktu."
+    },
+    "profiles": {
+      "title": "Profiller",
+      "hint": "Google hesapları",
+      "empty": "Henüz bağlı Google hesabı yok. İlk kurulum veya aşağıdaki düğme ilk profili oluşturur.",
+      "metaPersistent": " · güvenli depolamada kendi girdisi",
+      "metaSession": " · yalnızca bu oturum",
+      "switching": "Değiştiriliyor …",
+      "switch": "Değiştir",
+      "note": "Profil eklerken Google oturum açma tarayıcıda açılır. Orada başka bir Google hesabı seçebilirsiniz. Her profilin kendi belirteçleri ve kendi verileri vardır; Gmail, Google Takvim, Google Görevler ve Google Drive profiller arasında asla karışmaz."
+    },
+    "connection": {
+      "title": "Google bağlantısı",
+      "activeProfile": "Etkin profil",
+      "activeAccount": "Etkin hesap",
+      "accountFallback": "Uygulama yalnızca kendi Google hesabınızla çalışır.",
+      "connectedSince": "{{date}} tarihinden beri bağlı",
+      "addressForDisplay": " · yalnızca görüntüleme adresi",
+      "reconnect": "Yeniden bağlan",
+      "connect": "Hesap bağla",
+      "verifying": "Denetleniyor …",
+      "verify": "Bağlantıyı denetle",
+      "disconnecting": "Bağlantı kesiliyor …",
+      "disconnectProfile": "Bu profilin bağlantısını kes",
+      "note": "Bağlanırken oturum açma tarayıcıda açılır. Gotama parolanızı asla görmez. Gmail (okuma, yönetme, gönderme), Google Takvim (etkinlikler ve takvim listesi), Google Görevler, Google Drive (seçili dosyalar ve okuma) ve Google Dokümanlar (okuma ve düzenleme) için erişim ister.",
+      "persistent": "Kalıcı olarak saklanıyor",
+      "sessionOnly": "Yalnızca bu oturum"
+    },
+    "setup": {
+      "title": "İlk kurulum",
+      "hint": "Adım adım sihirbaz",
+      "restartTitle": "Sihirbazı yeniden başlat",
+      "restartText": "Sihirbaz sizi Google’da bir kez daha oturum açmaya yönlendirir. Mevcut profiller şimdilik korunur.",
+      "opening": "Açılıyor …",
+      "restart": "Kurulumu yeniden başlat"
+    },
+    "storage": {
+      "title": "Güvenli depolama",
+      "hint": "Sistem anahtar depolaması",
+      "management": "Anahtar yönetimi",
+      "text": "Oturum açmalar yalnızca sistemin güvenli depolamasında saklanır. Her profilin orada kendi girdisi vardır. Düz metin depolama ve tarayıcıda depolama yoktur.",
+      "unavailable": "Kullanılamıyor",
+      "status": "Durum",
+      "statusBrowser": "Yerel katman depolama durumunu yalnızca masaüstü uygulamasında bildirir.",
+      "unavailableNote": "Güvenli depolama olmadan bağlantı yalnızca uygulamayı kapatana kadar sürer. Daha fazla profil için güvenli depolama gerekir."
+    },
+    "about": {
+      "title": "Gotama hakkında",
+      "version": "Sürüm {{version}}",
+      "platform": "Platform",
+      "platformDesktop": "Masaüstü",
+      "scope": "Kapsam",
+      "scopeValue": "Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar",
+      "dataPath": "Veri yolu",
+      "dataPathValue": "Doğrudan Google’a",
+      "note": "Uygulama Gmail, Google Takvim, Google Görevler, Google Dokümanlar ve Google Drive’da seçili dosyalar için yazma izinlerini kullanır. Uygulama verileri kendi sunucularına göndermez. Tüm çağrılar doğrudan Google’a gider. Google hizmeti logoları yalnızca ilgili hizmeti tanımlar. Bağımsız ürün, resmi bir Google ürünü değildir."
+    },
+    "disconnectDialog": {
+      "title": "Profilin bağlantısı kesilsin mi?",
+      "textWithEmail": "{{email}} için erişim Google’da iptal edilecek ve bu bilgisayardan silinecek. Yeniden bağlanana kadar görevler bu profilde görünmez.",
+      "textGeneric": "Erişim Google’da iptal edilecek ve bu bilgisayardan silinecek. Yeniden bağlanana kadar görevler görünmez.",
+      "confirm": "Profilin bağlantısını kes",
+      "hint": "Google hesabınız değişmez. Yalnızca bu profilin Gotama’daki erişimi kaldırılır. Diğer profiller korunur."
+    }
+  },
+  "setup": {
+    "languageLabel": "Dil",
+    "progressLabel": "Kurulum adımları",
+    "stepOf": "{{total}} adımdan {{current}}. adım",
+    "checkingTitle": "Hizmetler denetleniyor",
+    "steps": {
+      "welcome": "Hoş geldiniz",
+      "login": "Oturum aç",
+      "done": "Tamam"
+    },
+    "browserOnly": "Oturum açma masaüstü uygulamasını gerektirir. Tarayıcı önizlemesinde hesap bağlanmaz.",
+    "errors": {
+      "checksFailed": "Hizmetler denetlenemedi. Lütfen tekrar deneyin.",
+      "loginFailed": "Oturum açma işlemi başarısız. Lütfen tekrar deneyin.",
+      "finishFailed": "Kurulum tamamlanamadı."
+    },
+    "step1": {
+      "title": "Gotama’ya hoş geldiniz",
+      "lead": "Gotama size Gmail, Google Takvim, Google Görevler ve dosyaları tek yerde gösterir. Her şey bu bilgisayarda kalır.",
+      "point1": "Bir düğmeye basın ve Google’da oturum açın.",
+      "point2": "Gotama parolanızı asla görmez. Oturum açma tarayıcıda çalışır.",
+      "point3": "Bağlantıyı istediğiniz zaman yeniden kesebilirsiniz.",
+      "note": "Bu yaklaşık bir dakika sürer. Yalnızca Google hesabınıza ihtiyacınız var.",
+      "start": "Başlayalım"
+    },
+    "step2": {
+      "title": "Google ile oturum açın",
+      "lead": "Tarayıcınız açılır. Orada Google hesabınızı seçin ve erişimi onaylayın. Ardından buraya dönersiniz.",
+      "waitingTitle": "Tarayıcıda onay bekleniyor …",
+      "waitingText": "Hesabınızı seçin ve “İzin ver” düğmesine tıklayın. İstediğiniz zaman iptal edebilirsiniz.",
+      "checkingWaitTitle": "Hizmetler denetleniyor …",
+      "checkingWaitText": "Gotama Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar hizmetlerini gerçek bir istekle sınar.",
+      "checkErrorTitle": "Denetim yapılamıyor",
+      "failedTitle": "Kurulum henüz tamamlanmadı",
+      "failedText": "En az bir hizmet yanıt vermiyor. Aşağıdaki öğeleri düzeltin ve yeniden denetleyin.",
+      "checkOk": ": yanıt veriyor.",
+      "loginErrorTitle": "Bu işlem olmadı",
+      "note": "Gotama Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar için erişim ister. Uygulama parolanızı asla görmez.",
+      "waitingHint": "Uygulama Google’ı bekliyor.",
+      "cancelling": "İptal ediliyor …",
+      "checkingHint": "Hizmetler denetleniyor …",
+      "retry": "Yeniden denetle",
+      "relogin": "Yeniden oturum aç",
+      "tryAgain": "Tekrar dene",
+      "loginButton": "Google ile oturum aç"
+    },
+    "step3": {
+      "title": "Bağlandı",
+      "lead": "Tüm hizmetler yanıt veriyor. Gotama kuruldu, başka bir şey yapmanız gerekmiyor.",
+      "account": "Hesap",
+      "yourAccount": "Google hesabınız",
+      "allowedText": "Gmail (okuma, yönetme, gönderme), Google Takvim (etkinlikler ve takvim listesi), Google Görevler (yönetme), Google Drive (seçili dosyalar ve okuma) ve Google Dokümanlar (okuma ve düzenleme).",
+      "storage": "Nerede kalır",
+      "storagePersistent": "Oturum açma bu bilgisayarın güvenli depolamasında saklanır. Hiçbir şey bizim sunucumuza gitmez.",
+      "storageSession": "Oturum açma yalnızca uygulama kapanana kadar sürer. Bu bilgisayarda güvenli depolama yok.",
+      "note": "Bağlantıyı istediğiniz zaman Ayarlar’dan kesebilirsiniz.",
+      "closing": "Tamamlanıyor …",
+      "finish": "Tamam"
+    }
+  }
+}

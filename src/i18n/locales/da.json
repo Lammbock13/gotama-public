@@ -1,0 +1,695 @@
+{
+  "app": {
+    "booting": "Gotama starter …",
+    "skipToContent": "Gå til indholdet",
+    "independentNote": "Uafhængigt produkt, ikke et Google-produkt.",
+    "independentOfficialNote": "Selvstændigt produkt, ikke et officielt Google-produkt."
+  },
+  "common": {
+    "connected": "Forbundet",
+    "disconnected": "Ikke forbundet",
+    "active": "Aktiv",
+    "needsReauth": "Login påkrævet",
+    "connectionChecking": "Forbindelsen kontrolleres",
+    "waitingForBrowser": "Venter på browseren …",
+    "addProfile": "Tilføj endnu en profil",
+    "toSettings": "Til indstillingerne",
+    "googleAccount": "Google-konto",
+    "untitled": "Uden titel",
+    "loading": "Indlæser …",
+    "refresh": "Opdater",
+    "retry": "Prøv igen",
+    "cancel": "Annuller",
+    "dismiss": "Skjul",
+    "unknown": "ukendt",
+    "desktopOnlyTitle": "Kun i skrivebordsapplikationen",
+    "browserPreview": "Browserforhåndsvisning",
+    "allowed": "Hvad Gotama må",
+    "modified": "Ændret {{date}}",
+    "back": "Tilbage"
+  },
+  "nav": {
+    "search": {
+      "label": "Søg",
+      "description": "Søg i Gmail, Google Kalender, Google Drev og Google Huskeliste"
+    },
+    "mail": {
+      "label": "Gmail",
+      "description": "Meddelelser fra Gmail"
+    },
+    "calendar": {
+      "label": "Google Kalender",
+      "description": "Begivenheder fra Google Kalender"
+    },
+    "tasks": {
+      "label": "Google Huskeliste",
+      "description": "Lister fra Google Huskeliste"
+    },
+    "drive": {
+      "label": "Google Drev",
+      "description": "Filer fra Google Drev"
+    },
+    "docs": {
+      "label": "Google Docs",
+      "description": "Dokumenter fra Google Docs"
+    },
+    "settings": {
+      "label": "Indstillinger",
+      "description": "Forbindelse, lager og appinfo"
+    }
+  },
+  "sidebar": {
+    "navigation": "Hovednavigation",
+    "groups": {
+      "start": "Start",
+      "google": "Google-tjenester",
+      "system": "System"
+    }
+  },
+  "services": {
+    "gmail": "Gmail",
+    "calendar": "Google Kalender",
+    "tasks": "Google Huskeliste",
+    "drive": "Google Drev",
+    "docs": "Google Docs"
+  },
+  "titlebar": {
+    "brandLabel": "Gotama – til søgningen",
+    "connectionManager": "Administrer Google-forbindelsen",
+    "profile": {
+      "menuLabel": "Google-profiler",
+      "title": "Google-profiler",
+      "switch": "Skift profil",
+      "switchAria": "Skift profil {{account}}",
+      "switchFailed": "Skiftet lykkedes ikke.",
+      "addFailed": "Profilen kunne ikke tilføjes.",
+      "manage": "Administrer profiler"
+    }
+  },
+  "window": {
+    "controls": "Vinduesstyring",
+    "minimize": "Minimer",
+    "minimizeLabel": "Minimer vinduet",
+    "maximize": "Maksimer",
+    "maximizeLabel": "Maksimer vinduet",
+    "restore": "Gendan",
+    "restoreLabel": "Gendan vinduet",
+    "close": "Luk",
+    "closeLabel": "Luk vinduet"
+  },
+  "dialog": {
+    "close": "Luk dialogen"
+  },
+  "greeting": {
+    "morning": "God morgen.",
+    "noon": "God dag.",
+    "evening": "God aften."
+  },
+  "scopes": {
+    "tasks": "Google Huskeliste",
+    "gmailModify": "Gmail (læse og administrere)",
+    "gmailSend": "Gmail (sende)",
+    "calendarEvents": "Google Kalender (begivenheder)",
+    "calendarList": "Google Kalender (liste)",
+    "driveFile": "Google Drev (valgte filer)",
+    "driveReadonly": "Google Drev (læse)",
+    "documents": "Google Docs (læse og redigere)",
+    "account": "Kontoadresse"
+  },
+  "storage": {
+    "backends": {
+      "system": "Systemets sikre lager",
+      "windows": "Windows' sikre lager",
+      "macos": "macOS-nøglering",
+      "unsupported": "Operativsystemet understøttes ikke"
+    },
+    "messages": {
+      "available": "Loginnet kan gemmes sikkert. Det ligger kun på denne computer.",
+      "unavailable": "Intet sikkert lager fundet. Gotama husker kun login, indtil appen lukkes."
+    }
+  },
+  "connection": {
+    "notes": {
+      "emailUnknown": "Gotama kender ikke din adresse. Loginnet gælder den konto, du valgte i browseren.",
+      "emailConfirmed": "Logget ind med den Google-konto, du bekræftede i browseren."
+    }
+  },
+  "errors": {
+    "internal": "Applikationen kunne ikke udføre forespørgslen. Prøv igen.",
+    "not_configured": "Login er ikke tilgængeligt i dette program. Installér Gotama igen.",
+    "not_connected": "Der er ikke forbundet nogen Google-konto. Forbind din konto først.",
+    "storage_unavailable": "Denne computer har intet sikkert lager. Gotama husker kun login, indtil appen lukkes.",
+    "needs_reauth": "Forbindelsen er udløbet eller blevet tilbagekaldt. Forbind kontoen igen.",
+    "forbidden": "Google har ikke givet fuld adgang. Log ind igen, og bekræft alle afkrydsningsfelter.",
+    "not_found": "Posten findes ikke længere. Indlæs listen igen.",
+    "rate_limited": "Google begrænser forespørgslerne lige nu. Prøv igen senere.",
+    "network": "Google kan ikke nås. Kontrollér internetforbindelsen.",
+    "api_error": "Google besvarede forespørgslen med en fejl.",
+    "invalid_response": "Svaret fra Google var uventet. Intet blev ændret.",
+    "invalid_config": "Login er ikke tilgængeligt i dette program. Installér Gotama igen.",
+    "timeout": "Login blev ikke gennemført. Browseren blev lukket, eller tiden løb ud.",
+    "consent_denied": "Samtykket blev afbrudt. Der blev ikke oprettet nogen forbindelse.",
+    "state_mismatch": "Svaret fra Google passer ikke til dette login. Prøv igen.",
+    "cancelled": "Login blev afbrudt. Du kan prøve igen.",
+    "invalid_code": "Bekræftelseskoden er ugyldig eller udløbet. Start loginnet igen.",
+    "browser_open_failed": "Systembrowseren kunne ikke åbnes.",
+    "no_refresh_token": "Google bekræftede ikke loginnet permanent. Log ind igen, og tillad adgang.",
+    "services_unverified": "Installationen er ikke færdig endnu: Først skal alle tjenester (Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs) svare med succes.",
+    "profile_not_found": "Profilen findes ikke længere. Indlæs listen igen.",
+    "services_unavailable": "Mindst én tjeneste svarer ikke.",
+    "profiles_not_saveable": "Profilerne kan ikke gemmes.",
+    "setup_status_not_saveable": "Installationsstatus kan ikke gemmes.",
+    "setup_status_reset_failed": "Installationsstatus kunne ikke nulstilles.",
+    "config_dir_not_writable": "Konfigurationsmappen kan ikke skrives til.",
+    "config_not_saveable": "Konfigurationen kan ikke gemmes.",
+    "file_not_writable": "Filen kunne ikke skrives.",
+    "invalid_auth_uri": "Autorisationsadressen er ugyldig.",
+    "login_aborted": "Loginprocessen blev afbrudt.",
+    "callback_port_open_failed": "Den lokale returport kunne ikke åbnes.",
+    "callback_port_unreadable": "Den lokale returport kan ikke læses.",
+    "callback_port_not_ready": "Den lokale returport kunne ikke forberedes.",
+    "callback_port_failed": "Den lokale returport rapporterede en fejl.",
+    "token_not_stored": "Der er ikke gemt nogen fornyelsesnøgle i nøgleringen.",
+    "secure_storage_rejected": "Den sikre nøglering afviste forespørgslen. Intet blev gemt.",
+    "invalid_scale": "Denne skalering findes ikke.",
+    "invalid_language": "Dette sprog findes ikke.",
+    "invalid_appearance": "Dette udseende findes ikke.",
+    "invalid_accent": "Denne accentfarve er ugyldig. Vælg en farve i formatet #RRGGBB.",
+    "preference_not_saveable": "Indstillingen kan ikke gemmes.",
+    "check_service_disabled": "Tjenesten er ikke tilgængelig lige nu. Prøv igen senere.",
+    "check_reauth": "Forbindelsen er udløbet eller blevet tilbagekaldt. Log ind igen, og kontrollér derefter tjenesterne.",
+    "check_scope_forbidden": "Google har ikke givet fuld adgang til {{service}}. Log ind igen, og bekræft alle afkrydsningsfelter.",
+    "check_forbidden": "Google nægtede adgang. Kontrollér kontoens rettigheder, og prøv igen.",
+    "check_rate_limited": "{{service}} begrænser forespørgslerne lige nu. Prøv igen senere.",
+    "check_server_error": "{{service}} svarer ikke lige nu (serverfejl {{status}}). Prøv igen senere.",
+    "check_api_error": "Forespørgslen blev afvist med fejl {{status}}. Prøv igen senere.",
+    "invalid_verifier": "PKCE-kodeverifieren er ugyldig.",
+    "task_title_required": "Opgaven skal have en titel.",
+    "task_title_too_long": "Titlen er for lang.",
+    "task_notes_too_long": "Noten er for lang.",
+    "task_due_invalid": "Forfaldsdatoen skal angives i formatet ÅÅÅÅ-MM-DD.",
+    "task_list_invalid": "Opgavelisten er ugyldig.",
+    "task_invalid": "Opgaven er ugyldig.",
+    "task_notes_invalid": "Noten er ugyldig.",
+    "nothing_changed": "Der blev ikke ændret noget.",
+    "query_invalid": "Søgningen er ugyldig. Skriv et kortere søgeord.",
+    "mail_action_invalid": "Handlingen er ikke tilladt for meddelelsen.",
+    "mail_subject_invalid": "Emnet er ugyldigt.",
+    "mail_body_too_long": "Meddelelsen er for lang.",
+    "mail_recipient_invalid": "Angiv mindst én gyldig modtager.",
+    "attachment_too_large": "Vedhæftningen er for stor til at hente.",
+    "calendar_range_invalid": "Den valgte periode er ugyldig.",
+    "drive_folder_invalid": "Mappen er ugyldig.",
+    "file_is_folder": "Dette er en mappe, ikke en fil.",
+    "file_too_large": "Filen er for stor til at hente.",
+    "doc_complex": "Dokumentet indeholder tabeller eller indlejrede objekter. Det kan ikke redigeres her.",
+    "doc_too_long": "Dokumentet er for langt til at redigere.",
+    "download_failed": "Filen kunne ikke gemmes.",
+    "doc_title_required": "Dokumentet skal have en titel.",
+    "doc_title_too_long": "Titlen er for lang."
+  },
+  "search": {
+    "eyebrow": "Søg i alt",
+    "title": "Søg",
+    "description": "Gmail, Google Kalender, Google Drev og Google Huskeliste ét sted. Ctrl+K åbner søgningen fra alle visninger, Esc går tilbage.",
+    "placeholder": "Søg i Gmail, Google Kalender, Google Drev og Google Huskeliste",
+    "loadingLabel": "Data indlæses",
+    "loadFailed": "Søgningen kunne ikke indlæses.",
+    "browserOnly": "Søgningen læser dine Google-data. I browserforhåndsvisningen søger den ikke.",
+    "disconnected": "For at søge skal Gotama være forbundet med din Google-konto.",
+    "empty": {
+      "title": "Hvad leder du efter?",
+      "text_one": "Skriv et ord ovenfor. {{formattedCount}} post fra Gmail, Google Kalender, Google Drev og Google Huskeliste gennemsøges.",
+      "text_other": "Skriv et ord ovenfor. {{formattedCount}} poster fra Gmail, Google Kalender, Google Drev og Google Huskeliste gennemsøges.",
+      "text_few": "Skriv et ord ovenfor. {{formattedCount}} poster fra Gmail, Google Kalender, Google Drev og Google Huskeliste gennemsøges.",
+      "text_many": "Skriv et ord ovenfor. {{formattedCount}} poster fra Gmail, Google Kalender, Google Drev og Google Huskeliste gennemsøges."
+    },
+    "noResults": {
+      "title": "Ingen resultater",
+      "text": "Ingen post passer til »{{query}}«. Prøv et kortere ord."
+    },
+    "summary_one": "{{formattedCount}} resultat for »{{query}}«",
+    "summary_other": "{{formattedCount}} resultater for »{{query}}«",
+    "summary_few": "{{formattedCount}} resultater for »{{query}}«",
+    "summary_many": "{{formattedCount}} resultater for »{{query}}«",
+    "groupHits_one": "{{formattedCount}} resultat",
+    "groupHits_other": "{{formattedCount}} resultater",
+    "groupHits_few": "{{formattedCount}} resultater",
+    "groupHits_many": "{{formattedCount}} resultater",
+    "noSubject": "(uden emne)",
+    "unknownSender": "Ukendt afsender",
+    "fileKind": {
+      "docs": "Google Docs",
+      "sheets": "Google Sheets",
+      "slides": "Google Slides",
+      "folder": "Mappe",
+      "file": "Fil"
+    }
+  },
+  "calendar": {
+    "eyebrow": "Google Kalender",
+    "title": "Google Kalender",
+    "description": "Måned, uge og dag i overblik. Begivenheder fra Google Kalender ét sted.",
+    "view": "Visning",
+    "month": "Måned",
+    "week": "Uge",
+    "day": "Dag",
+    "previousMonth": "Forrige måned",
+    "nextMonth": "Næste måned",
+    "today": "I dag",
+    "hint": "Begivenheder fra Google Kalender finder du i søgningen.",
+    "events": "Begivenheder",
+    "empty": {
+      "title": "Ingen begivenheder",
+      "text": "Der er ingen begivenheder i den valgte periode."
+    },
+    "weekdays": {
+      "monday": "Man",
+      "tuesday": "Tir",
+      "wednesday": "Ons",
+      "thursday": "Tor",
+      "friday": "Fre",
+      "saturday": "Lør",
+      "sunday": "Søn"
+    },
+    "disconnected": "Forbind en Google-konto for at se dine begivenheder.",
+    "loadFailed": "Kalenderen kunne ikke indlæses.",
+    "loadingLabel": "Begivenheder indlæses",
+    "previous": "Forrige periode",
+    "next": "Næste periode",
+    "calendars": "Kalendere",
+    "noCalendars": "Ingen kalendere synlige.",
+    "more": "{{count}} flere",
+    "allDay": "Hele dagen",
+    "closeDetails": "Luk",
+    "details": {
+      "time": "Tid",
+      "calendar": "Kalender",
+      "location": "Sted",
+      "description": "Beskrivelse"
+    }
+  },
+  "mail": {
+    "eyebrow": "Gmail",
+    "title": "Gmail",
+    "description": "Læs og søg meddelelser fra Gmail. Adskilte kolonner til mapper, liste og indhold.",
+    "foldersTitle": "Mapper",
+    "folders": {
+      "inbox": "Indbakke",
+      "sent": "Sendt",
+      "drafts": "Kladder",
+      "archive": "Arkiv",
+      "spam": "Spam",
+      "trash": "Papirkurv",
+      "all": "Alle meddelelser"
+    },
+    "unread": "Ulæst",
+    "back": "Tilbage",
+    "search": "Søg meddelelser",
+    "filter": "Filter",
+    "all": "Alle",
+    "empty": {
+      "title": "Ingen meddelelser",
+      "text": "Der er ingen meddelelser i denne mappe.",
+      "search": "Ingen meddelelser fundet. Kontrollér søgningen eller mappen."
+    },
+    "reader": {
+      "title": "Ingen meddelelse åbnet",
+      "text": "Indholdet af en meddelelse vises her i en rolig læsebredde."
+    },
+    "compose": "Skriv",
+    "composeTitle": "Ny meddelelse",
+    "actionsMenu": "Handlinger",
+    "replyTitle": "Svar",
+    "forwardTitle": "Videresend",
+    "fields": {
+      "from": "Fra",
+      "to": "Til",
+      "cc": "Cc",
+      "date": "Dato",
+      "subject": "Emne",
+      "body": "Meddelelse"
+    },
+    "send": "Send",
+    "sending": "Sender …",
+    "sent": "Meddelelsen er sendt.",
+    "sendFailed": "Meddelelsen kunne ikke sendes.",
+    "disconnected": "Forbind en Google-konto for at se din postkasse.",
+    "loadFailed": "Meddelelserne kunne ikke indlæses.",
+    "loadingLabel": "Meddelelser indlæses",
+    "detailLoadFailed": "Meddelelsen kunne ikke indlæses.",
+    "loadMore": "Indlæs flere",
+    "noSubject": "(intet emne)",
+    "attachments": "Vedhæftninger",
+    "download": "Hent",
+    "actions": {
+      "reply": "Svar",
+      "forward": "Videresend",
+      "markRead": "Markér som læst",
+      "markUnread": "Markér som ulæst",
+      "archive": "Arkivér",
+      "trash": "Slet",
+      "restore": "Gendan",
+      "replyAll": "Besvar alle",
+      "spam": "Marker som spam",
+      "notSpam": "Ikke spam",
+      "moveInbox": "Flyt til indbakke"
+    },
+    "searchScope": "Søgeområde",
+    "searchInFolder": "I mappen",
+    "searchEverywhere": "Overalt"
+  },
+  "drive": {
+    "eyebrow": "Google Drev",
+    "title": "Google Drev",
+    "description": "Mapper, dokumenter og senest ændrede filer i Google Drev. Google Docs genkendes og vises separat.",
+    "myStorage": "Min lagerplads",
+    "googleDocs": "Google Docs",
+    "search": "Søg filer",
+    "view": "Visning",
+    "list": "Liste",
+    "grid": "Gitter",
+    "columns": {
+      "name": "Navn",
+      "modified": "Ændret",
+      "size": "Størrelse"
+    },
+    "empty": {
+      "title": "Ingen filer",
+      "text": "Der er ingen filer i denne mappe."
+    },
+    "loadFailed": "Filerne kunne ikke indlæses.",
+    "loadingLabel": "Filer indlæses",
+    "loadMore": "Indlæs flere",
+    "disconnected": "Forbind en Google-konto for at se dine filer.",
+    "noResults": {
+      "title": "Ingen resultater",
+      "text": "Ingen filer fundet. Kontrollér søgningen."
+    },
+    "preview": {
+      "title": "Forhåndsvisning",
+      "loading": "Forhåndsvisning indlæses …",
+      "unavailable": "Der findes ingen tekstforhåndsvisning til denne filtype. Du kan hente filen.",
+      "failed": "Forhåndsvisningen kunne ikke indlæses.",
+      "zoomIn": "Zoom ind",
+      "zoomOut": "Zoom ud",
+      "zoomReset": "Oprindelig størrelse",
+      "fullscreen": "Fuld skærm",
+      "exitFullscreen": "Forlad fuld skærm",
+      "page": "Side {{current}} af {{total}}",
+      "previousPage": "Forrige side",
+      "nextPage": "Næste side",
+      "pdfUnavailable": "PDF-forhåndsvisning er ikke tilgængelig på denne enhed. Du kan hente filen."
+    },
+    "download": "Hent",
+    "downloading": "Henter …",
+    "downloadFailed": "Filen kunne ikke hentes.",
+    "openInDocs": "Åbn dokument",
+    "breadcrumb": "Sti",
+    "downloadSaved": "Gemt: {{path}}"
+  },
+  "docs": {
+    "eyebrow": "Google Docs",
+    "title": "Google Docs",
+    "description": "Google Docs-dokumenter fra dit Google Drev.",
+    "loadFailed": "Google Docs kunne ikke indlæses.",
+    "browserOnly": "Google Docs læser Google Docs-filer via Google Drev. I browserforhåndsvisningen indlæses ingen kontodata.",
+    "loadingLabel": "Google Docs indlæses",
+    "disconnected": "Forbind en Google-konto for at se dine Google Docs-dokumenter.",
+    "empty": {
+      "title": "Ingen Google Docs-dokumenter",
+      "text": "I de senest ændrede filer i dit Google Drev er der ikke noget Google Docs-dokument. Den fulde filliste vises i Google Drev."
+    },
+    "toDrive": "Til Google Drev",
+    "count_one": "{{formattedCount}} dokument",
+    "count_other": "{{formattedCount}} dokumenter",
+    "count_few": "{{formattedCount}} dokumenter",
+    "count_many": "{{formattedCount}} dokumenter",
+    "unnamed": "Uden navn",
+    "documents": "Dokumenter",
+    "edit": "Rediger",
+    "save": "Gem",
+    "saving": "Gemmer …",
+    "saveFailed": "Dokumentet kunne ikke gemmes.",
+    "editableHint": "Læs og rediger",
+    "readOnlyHint": "Kun læsning",
+    "editNote": "Rediger teksten som enkle afsnit. Formatering som fed tekst eller lister fjernes, når du gemmer.",
+    "complex": "Dokumentet indeholder tabeller eller indlejrede objekter. Det kan kun læses her.",
+    "emptyDocument": {
+      "title": "Tomt dokument",
+      "text": "Dokumentet har endnu ingen tekst."
+    },
+    "search": "Søg i dokumenter",
+    "newDocument": "Nyt dokument",
+    "newDocumentTitle": "Nyt dokument",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Dokumentets titel",
+    "create": "Opret",
+    "creating": "Opretter …",
+    "createFailed": "Dokumentet kunne ikke oprettes.",
+    "clearSearch": "Ryd søgning",
+    "noResults": {
+      "title": "Ingen resultater",
+      "text": "Ingen dokumenter fundet. Tjek din søgning."
+    }
+  },
+  "tasks": {
+    "eyebrow": "Google Huskeliste",
+    "title": "Google Huskeliste",
+    "description": "Dine egne lister i Google Huskeliste: opret, rediger, sæt flueben og slet.",
+    "working": "Arbejder …",
+    "titleRequired": "Opgaven skal have en titel.",
+    "disconnected": {
+      "title": "Ingen Google-konto forbundet",
+      "text": "Forbind din konto i indstillingerne. Derefter vises her kun opgavelisterne for din egen konto."
+    },
+    "lists": "Lister",
+    "reloadLists": "Indlæs igen",
+    "reloadListsLabel": "Indlæs listerne igen",
+    "listsLoadFailed": "Listerne kunne ikke indlæses.",
+    "noLists": "Ingen liste synlig i kontoen.",
+    "railFoot": "Direkte fra Google Huskeliste",
+    "openCount_one": "{{formattedCount}} åben opgave",
+    "openCount_other": "{{formattedCount}} åbne opgaver",
+    "openCount_few": "{{formattedCount}} åbne opgaver",
+    "openCount_many": "{{formattedCount}} åbne opgaver",
+    "filter": "Opgavefilter",
+    "open": "Åbne",
+    "withCompleted": "Med fuldførte",
+    "newTask": "Ny opgave",
+    "discardNewLabel": "Kassér ny opgave",
+    "discard": "Kassér",
+    "fields": {
+      "title": "Titel",
+      "titlePlaceholder": "Hvad skal der ske?",
+      "due": "Forfalder",
+      "notes": "Note",
+      "notesPlaceholder": "Valgfrit"
+    },
+    "saveTask": "Gem opgave",
+    "saveChanges": "Gem ændringer",
+    "loadingLabel": "Opgaver indlæses",
+    "empty": {
+      "all": {
+        "title": "Ingen opgaver i denne liste",
+        "text": "Der er ingen opgaver i denne liste."
+      },
+      "open": {
+        "title": "Ingen åbne opgaver",
+        "text": "Alt er klaret. Nye opgaver opretter du med »Ny opgave«."
+      }
+    },
+    "addTask": "Opret opgave",
+    "aria": {
+      "reopen": "Åbn opgaven »{{title}}« igen",
+      "complete": "Marker opgaven »{{title}}« som klaret",
+      "edit": "Rediger opgaven »{{title}}«",
+      "delete": "Slet opgaven »{{title}}«"
+    },
+    "edit": "Rediger",
+    "delete": "Slet",
+    "overdue": "Forfalden {{date}}",
+    "due": "Forfalder {{date}}",
+    "noDue": "Uden forfaldsdato",
+    "done": "Klaret",
+    "deleteDialog": {
+      "title": "Slet opgave?",
+      "text": "»{{title}}« fjernes permanent fra »{{list}}«.",
+      "defaultList": "listen"
+    }
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "description": "Udseende, Google-profiler, sikkert lager og information om applikationen.",
+    "actionFailed": "Handlingen mislykkedes.",
+    "scaleSaveFailed": "Skaleringen kunne ikke gemmes.",
+    "setupOpenFailed": "Guiden kunne ikke åbnes.",
+    "browserBanner": "Google-forbindelse, profiler og gemt skalering virker kun i skrivebordsapplikationen. Denne side viser ingen gemt tilstand.",
+    "reauth": {
+      "title": "Forbindelsen er udløbet",
+      "text": "Forbindelsen for den aktive profil er udløbet eller blevet tilbagekaldt. Forbind kontoen igen for at bruge dine Google-tjenester videre."
+    },
+    "scale": {
+      "label": "Skalering",
+      "compact": "Kompakt",
+      "standard": "Standard",
+      "large": "Stor",
+      "xlarge": "Meget stor"
+    },
+    "appearance": {
+      "title": "Udseende",
+      "hint": "Farver og accent",
+      "note": "Valget gælder straks og bevares efter en genstart.",
+      "label": "Tema",
+      "standard": "Standard",
+      "dark": "Mørkt",
+      "light": "Lyst",
+      "custom": "Egen farve",
+      "accentLabel": "Accentfarve",
+      "accentNote": "Farve til knapper, valg og fokus. Tekstfarven tilpasses automatisk, så kontrasten forbliver læsbar."
+    },
+    "language": {
+      "title": "Sprog",
+      "hint": "Visningssprog",
+      "label": "Visningssprog",
+      "note": "Valget gælder straks for hele appen og gemmes.",
+      "ariaLabel": "Sprog",
+      "saveFailed": "Sproget kunne ikke gemmes."
+    },
+    "messages": {
+      "connectedPersistent": "Kontoen er forbundet. Loginnet ligger i den sikre lagring på denne computer.",
+      "connectedSession": "Kontoen er forbundet for denne session. Denne computer har intet sikkert lager.",
+      "profileAdded": "Profilen {{email}} blev tilføjet og aktiveret.",
+      "profileAddedGeneric": "Endnu en profil blev tilføjet og aktiveret.",
+      "profileSwitched": "Aktiv profil: {{email}}.",
+      "profileSwitchedGeneric": "Profilen blev skiftet.",
+      "verifyOk": "Alle tjenester svarer: Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs.",
+      "disconnectedRevoked": "Kontoen er afbrudt. Adgangen blev tilbagekaldt hos Google.",
+      "disconnectedWarning": "Kontoen er afbrudt. Bemærk: {{warning}}",
+      "disconnectedNone": "Kontoen er afbrudt. Der var ikke gemt noget login."
+    },
+    "profiles": {
+      "title": "Profiler",
+      "hint": "Google-konti",
+      "empty": "Der er endnu ikke forbundet nogen Google-konto. Første installation eller knappen nedenfor opretter den første profil.",
+      "metaPersistent": " · egen post i det sikre lager",
+      "metaSession": " · kun denne session",
+      "switching": "Skifter …",
+      "switch": "Skift",
+      "note": "Når du tilføjer, åbnes Google-loginnet i browseren. Der kan du vælge en anden Google-konto. Hver profil har egne loginoplysninger og egne data; Gmail, Google Kalender, Google Huskeliste og Google Drev blandes aldrig mellem profiler."
+    },
+    "connection": {
+      "title": "Google-forbindelse",
+      "activeProfile": "Aktiv profil",
+      "activeAccount": "Aktiv konto",
+      "accountFallback": "Appen arbejder udelukkende med din egen Google-konto.",
+      "connectedSince": "Forbundet siden {{date}}",
+      "addressForDisplay": " · Adresse kun til visning",
+      "reconnect": "Forbind igen",
+      "connect": "Forbind konto",
+      "verifying": "Kontrollerer …",
+      "verify": "Kontrollér forbindelsen",
+      "disconnecting": "Afbryder …",
+      "disconnectProfile": "Afbryd denne profil",
+      "note": "Når du forbinder, åbnes loginnet i browseren. Gotama ser aldrig din adgangskode. Der spørges om adgang til Gmail (læse, administrere, sende), Google Kalender (begivenheder og kalenderliste), Google Huskeliste, Google Drev (valgte filer og læse) og Google Docs (læse og redigere).",
+      "persistent": "Gemmes permanent",
+      "sessionOnly": "Kun denne session"
+    },
+    "setup": {
+      "title": "Første installation",
+      "hint": "Guidet guide",
+      "restartTitle": "Start guiden igen",
+      "restartText": "Guiden fører dig endnu en gang gennem Google-loginnet. De nuværende profiler består imens.",
+      "opening": "Åbner …",
+      "restart": "Start installationen igen"
+    },
+    "storage": {
+      "title": "Sikkert lager",
+      "hint": "Systemets nøglering",
+      "management": "Nøglestyring",
+      "text": "Loginnene ligger udelukkende i systemets sikre lager. Hver profil har egen post der. Der er intet lager i klartekst og intet lager i browseren.",
+      "unavailable": "Ikke tilgængelig",
+      "status": "Status",
+      "statusBrowser": "Det indbyggede lag rapporterer lagerstatus kun i skrivebordsapplikationen.",
+      "unavailableNote": "Uden sikkert lager gælder forbindelsen kun, indtil du lukker appen. Flere profiler kræver det sikre lager."
+    },
+    "about": {
+      "title": "Om Gotama",
+      "version": "Version {{version}}",
+      "platform": "Platform",
+      "platformDesktop": "Skrivebord",
+      "scope": "Omfang",
+      "scopeValue": "Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs",
+      "dataPath": "Datarute",
+      "dataPathValue": "Direkte til Google",
+      "note": "Appen bruger skriverettigheder til Gmail, Google Kalender, Google Huskeliste, Google Docs og valgte filer i Google Drev. Appen sender ingen data til egne servere. Alle kald går direkte til Google. Google-tjenesternes mærker angiver kun den pågældende tjeneste. Selvstændigt produkt, ikke et officielt Google-produkt."
+    },
+    "disconnectDialog": {
+      "title": "Afbryd profil?",
+      "textWithEmail": "Adgangen for {{email}} tilbagekaldes hos Google og slettes på denne computer. Opgaver er derefter ikke længere synlige i denne profil, indtil du forbinder igen.",
+      "textGeneric": "Adgangen tilbagekaldes hos Google og slettes på denne computer. Opgaver er derefter ikke længere synlige, indtil du forbinder igen.",
+      "confirm": "Afbryd profil",
+      "hint": "Din Google-konto forbliver uændret. Det er kun adgangen for denne profil i Gotama, der fjernes. Andre profiler består."
+    }
+  },
+  "setup": {
+    "languageLabel": "Sprog",
+    "progressLabel": "Trin i installationen",
+    "stepOf": "Trin {{current}} af {{total}}",
+    "checkingTitle": "Kontrollér tjenester",
+    "steps": {
+      "welcome": "Velkommen",
+      "login": "Log ind",
+      "done": "Færdig"
+    },
+    "browserOnly": "Login kræver skrivebordsapplikationen. I browserforhåndsvisningen forbindes ingen konto.",
+    "errors": {
+      "checksFailed": "Tjenesterne kunne ikke kontrolleres. Prøv igen.",
+      "loginFailed": "Login lykkedes ikke. Prøv igen.",
+      "finishFailed": "Installationen kunne ikke afsluttes."
+    },
+    "step1": {
+      "title": "Velkommen til Gotama",
+      "lead": "Gotama viser dig Gmail, Google Kalender, Google Huskeliste og filer ét sted. Alt bliver på denne computer.",
+      "point1": "Du trykker på en knap og logger ind hos Google.",
+      "point2": "Gotama ser aldrig din adgangskode. Loginnet foregår i browseren.",
+      "point3": "Du kan når som helst afbryde forbindelsen igen.",
+      "note": "Det tager cirka et minut. Du skal kun bruge din Google-konto.",
+      "start": "Kom i gang"
+    },
+    "step2": {
+      "title": "Log ind med Google",
+      "lead": "Din browser åbnes. Vælg din Google-konto der, og bekræft adgangen. Derefter er du tilbage her.",
+      "waitingTitle": "Venter på bekræftelse i browseren …",
+      "waitingText": "Vælg din konto, og klik på »Tillad«. Du kan når som helst annullere.",
+      "checkingWaitTitle": "Tjenester kontrolleres …",
+      "checkingWaitText": "Gotama tester Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs med en rigtig forespørgsel.",
+      "checkErrorTitle": "Kontrol ikke mulig",
+      "failedTitle": "Installationen er ikke færdig endnu",
+      "failedText": "Mindst én tjeneste svarer ikke. Ret punkterne nedenfor, og kontrollér derefter igen.",
+      "checkOk": ": svarer.",
+      "loginErrorTitle": "Det lykkedes ikke",
+      "note": "Gotama spørger om adgang til Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs. Appen ser aldrig din adgangskode.",
+      "waitingHint": "Appen venter på Google.",
+      "cancelling": "Afbryder …",
+      "checkingHint": "Tjenesterne kontrolleres …",
+      "retry": "Kontrollér igen",
+      "relogin": "Log ind igen",
+      "tryAgain": "Prøv igen",
+      "loginButton": "Log ind med Google"
+    },
+    "step3": {
+      "title": "Forbundet",
+      "lead": "Alle tjenester svarer. Gotama er sat op, du behøver ikke gøre mere.",
+      "account": "Konto",
+      "yourAccount": "Din Google-konto",
+      "allowedText": "Gmail (læse, administrere, sende), Google Kalender (begivenheder og kalenderliste), Google Huskeliste (administrere), Google Drev (valgte filer og læse) og Google Docs (læse og redigere).",
+      "storage": "Hvor det gemmes",
+      "storagePersistent": "Loginnet ligger i den sikre lagring på denne computer. Intet sendes til en server hos os.",
+      "storageSession": "Loginnet gælder kun, indtil appen lukkes. Denne computer har intet sikkert lager.",
+      "note": "Du kan når som helst afbryde forbindelsen i indstillingerne.",
+      "closing": "Afslutter …",
+      "finish": "Færdig"
+    }
+  }
+}
