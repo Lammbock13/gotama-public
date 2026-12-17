@@ -630,6 +630,23 @@
       "textGeneric": "Erişim Google’da iptal edilecek ve bu bilgisayardan silinecek. Yeniden bağlanana kadar görevler görünmez.",
       "confirm": "Profilin bağlantısını kes",
       "hint": "Google hesabınız değişmez. Yalnızca bu profilin Gotama’daki erişimi kaldırılır. Diğer profiller korunur."
+    },
+    "impressum": {
+      "title": "Yasal bildirim",
+      "hint": "Sağlayıcı ve markalar",
+      "providerLabel": "Sağlayıcı",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nAlmanya",
+      "contactLabel": "İletişim",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "responsibleLabel": "İçerikten sorumlu",
+      "responsibleText": "§ 18 fıkra 2 MStV uyarınca içerikten sorumlu: Maximilian Claus Wolfgang Wecker, adres yukarıdaki gibidir.",
+      "trademarksLabel": "Marka bildirimi",
+      "trademarksText": "Gotama bağımsız bir üründür ve resmi bir Google ürünü değildir. Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar, Google LLC'nin ticari markalarıdır. Ubuntu, Linux, Windows ve macOS, ilgili hak sahiplerinin ticari markalarıdır. Adlar ve işaretler burada yalnızca açıklayıcı olarak kullanılır.",
+      "linksLabel": "Diğer sitelere bağlantılar",
+      "linksText": "Uygulama, sağlayıcının web sitesine bağlantı verir. Bu harici sitenin içeriğinden ve tasarımından sağlayıcı sorumludur. Böyle bir bağlantıya tıkladığınızda uygulamadan ayrılırsınız.",
+      "date": "Durum: 15 Aralık 2026",
+      "websiteAria": "MCWW – sağlayıcının web sitesini tarayıcıda aç"
     }
   },
   "setup": {

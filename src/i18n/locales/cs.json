@@ -630,6 +630,23 @@
       "textGeneric": "Přístup bude v Google zrušen a na tomto počítači smazán. Úkoly pak nebudou vidět, dokud účet znovu nepřipojíte.",
       "confirm": "Odpojit profil",
       "hint": "Váš účet Google zůstane nezměněn. Odebere se pouze přístup tohoto profilu v Gotama. Ostatní profily zůstanou zachovány."
+    },
+    "impressum": {
+      "title": "Právní údaje",
+      "hint": "Poskytovatel a značky",
+      "providerLabel": "Poskytovatel",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nNěmecko",
+      "contactLabel": "Kontakt",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "responsibleLabel": "Odpovědný za obsah",
+      "responsibleText": "Odpovědný za obsah podle § 18 odst. 2 MStV: Maximilian Claus Wolfgang Wecker, adresa jako výše.",
+      "trademarksLabel": "Poznámka ke značkám",
+      "trademarksText": "Gotama je samostatný produkt a není oficiálním produktem Google. Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google jsou značky společnosti Google LLC. Ubuntu, Linux, Windows a macOS jsou značky jejich příslušných vlastníků. Názvy a označení se zde používají pouze popisně.",
+      "linksLabel": "Odkazy na jiné stránky",
+      "linksText": "Aplikace odkazuje na webové stránky poskytovatele. Za obsah a vzhled těchto cizích stránek odpovídá poskytovatel. Kliknutím na takový odkaz opustíte aplikaci.",
+      "date": "Stav: 15. 12. 2026",
+      "websiteAria": "MCWW – otevřít webové stránky poskytovatele v prohlížeči"
     }
   },
   "setup": {

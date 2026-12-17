@@ -27,6 +27,7 @@ import {
   getSecureStorageStatus,
   getUiPreferences,
   isDesktop,
+  openExternalLink,
   resetSetup,
   setAccentPreference,
   setAppearancePreference,
@@ -36,6 +37,7 @@ import {
   verifyConnection,
   type AppInfo,
   type ConnectionStatus,
+  type ExternalLinkTarget,
   type SecureStorageStatus,
 } from "../lib/desktop";
 import { errorText, translateError } from "../lib/errors";
@@ -195,6 +197,16 @@ export function SettingsPage() {
     if (!isDesktop()) return;
     try {
       await setLanguagePreference(next);
+    } catch (caught) {
+      setError(caught);
+    }
+  };
+
+  const onOpenLink = async (target: ExternalLinkTarget) => {
+    setError(null);
+    setMessage(null);
+    try {
+      await openExternalLink(target);
     } catch (caught) {
       setError(caught);
     }
@@ -662,6 +674,91 @@ export function SettingsPage() {
             </div>
           </div>
           <p className="setting__note">{t("settings.about.note")}</p>
+        </Panel>
+
+        <Panel
+          title={t("settings.impressum.title")}
+          hint={t("settings.impressum.hint")}
+        >
+          <div className="legal">
+            <dl className="legal__facts">
+              <div className="legal__fact">
+                <dt>{t("settings.impressum.providerLabel")}</dt>
+                <dd>
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() => void onOpenLink("mcww")}
+                    title={t("settings.impressum.websiteAria")}
+                  >
+                    MCWW
+                  </button>
+                  <span className="legal__address">
+                    {t("settings.impressum.address")}
+                  </span>
+                </dd>
+              </div>
+              <div className="legal__fact">
+                <dt>{t("settings.impressum.contactLabel")}</dt>
+                <dd>
+                  <span>
+                    {t("settings.impressum.email")}:{" "}
+                    <button
+                      type="button"
+                      className="link-button"
+                      onClick={() => void onOpenLink("email")}
+                    >
+                      mcww13@gmail.com
+                    </button>
+                  </span>
+                  <span>
+                    {t("settings.impressum.phone")}:{" "}
+                    <button
+                      type="button"
+                      className="link-button"
+                      onClick={() => void onOpenLink("phone")}
+                    >
+                      +49 163 7298401
+                    </button>
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <div className="legal__texts">
+              <div>
+                <p className="legal__label">
+                  {t("settings.impressum.responsibleLabel")}
+                </p>
+                <p className="legal__text">
+                  {t("settings.impressum.responsibleText")}
+                </p>
+              </div>
+              <div>
+                <p className="legal__label">
+                  {t("settings.impressum.trademarksLabel")}
+                </p>
+                <p className="legal__text">
+                  {t("settings.impressum.trademarksText")}
+                </p>
+              </div>
+              <div>
+                <p className="legal__label">{t("settings.impressum.linksLabel")}</p>
+                <p className="legal__text">{t("settings.impressum.linksText")}</p>
+              </div>
+            </div>
+            <div className="legal__foot">
+              <p className="legal__date">{t("settings.impressum.date")}</p>
+              <button
+                type="button"
+                className="legal__logo"
+                onClick={() => void onOpenLink("mcww")}
+                aria-label={t("settings.impressum.websiteAria")}
+                title={t("settings.impressum.websiteAria")}
+              >
+                <span className="legal__logo-mark" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </Panel>
       </div>
 

@@ -630,6 +630,23 @@
       "textGeneric": "Dostęp zostanie odwołany w Google i usunięty na tym komputerze. Zadania nie będą już widoczne, dopóki ponownie nie połączysz konta.",
       "confirm": "Rozłącz profil",
       "hint": "Twoje konto Google pozostanie bez zmian. Odebrany zostanie tylko dostęp tego profilu w Gotama. Inne profile zostaną zachowane."
+    },
+    "impressum": {
+      "title": "Nota prawna",
+      "hint": "Dostawca i znaki towarowe",
+      "providerLabel": "Dostawca",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nNiemcy",
+      "contactLabel": "Kontakt",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "responsibleLabel": "Odpowiedzialny za treść",
+      "responsibleText": "Odpowiedzialny za treść zgodnie z § 18 ust. 2 MStV: Maximilian Claus Wolfgang Wecker, adres jak powyżej.",
+      "trademarksLabel": "Informacja o znakach towarowych",
+      "trademarksText": "Gotama to samodzielny produkt i nie jest oficjalnym produktem Google. Gmail, Kalendarz Google, Listy zadań Google, Dysk Google i Dokumenty Google są znakami towarowymi Google LLC. Ubuntu, Linux, Windows i macOS są znakami towarowymi ich właścicieli. Nazwy i znaki są tu używane wyłącznie opisowo.",
+      "linksLabel": "Linki do innych stron",
+      "linksText": "Aplikacja odsyła do strony internetowej dostawcy. Dostawca odpowiada za treść i wygląd tej zewnętrznej strony. Kliknięcie takiego odnośnika opuszcza aplikację.",
+      "date": "Stan: 15 grudnia 2026",
+      "websiteAria": "MCWW – otwórz stronę dostawcy w przeglądarce"
     }
   },
   "setup": {

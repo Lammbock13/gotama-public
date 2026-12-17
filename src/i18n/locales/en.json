@@ -630,6 +630,23 @@
       "textGeneric": "Access will be revoked at Google and deleted on this computer. Tasks will then no longer be visible until you connect again.",
       "confirm": "Disconnect profile",
       "hint": "Your Google account stays unchanged. Only this profile's access in Gotama is withdrawn. Other profiles remain."
+    },
+    "impressum": {
+      "title": "Legal notice",
+      "hint": "Provider and trademarks",
+      "providerLabel": "Provider",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nGermany",
+      "contactLabel": "Contact",
+      "email": "Email",
+      "phone": "Phone",
+      "responsibleLabel": "Responsible for the content",
+      "responsibleText": "Responsible for the content pursuant to § 18 (2) MStV: Maximilian Claus Wolfgang Wecker, address as above.",
+      "trademarksLabel": "Trademark notice",
+      "trademarksText": "Gotama is an independent product and not an official Google product. Gmail, Google Calendar, Google Tasks, Google Drive and Google Docs are trademarks of Google LLC. Ubuntu, Linux, Windows and macOS are trademarks of their respective owners. The names and marks are used here only descriptively.",
+      "linksLabel": "Links to other sites",
+      "linksText": "The app links to the provider's website. The provider is responsible for the content and design of that external site. When you click such a link, you leave the app.",
+      "date": "As of: 15 December 2026",
+      "websiteAria": "MCWW – open the provider's website in the browser"
     }
   },
   "setup": {

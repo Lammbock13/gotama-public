@@ -630,6 +630,23 @@
       "textGeneric": "Käyttöoikeus perutaan Googlessa ja poistetaan tästä tietokoneesta. Tehtävät eivät ole sen jälkeen näkyvissä ennen kuin yhdistät uudelleen.",
       "confirm": "Irrota profiili",
       "hint": "Google-tilisi pysyy muuttumattomana. Vain tämän profiilin käyttöoikeus poistetaan Gotamasta. Muut profiilit säilyvät."
+    },
+    "impressum": {
+      "title": "Oikeudelliset tiedot",
+      "hint": "Tarjoaja ja tavaramerkit",
+      "providerLabel": "Tarjoaja",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nSaksa",
+      "contactLabel": "Yhteystiedot",
+      "email": "Sähköposti",
+      "phone": "Puhelin",
+      "responsibleLabel": "Sisällöstä vastaava",
+      "responsibleText": "Sisällöstä vastaava § 18 momentin 2 MStV mukaisesti: Maximilian Claus Wolfgang Wecker, osoite kuten yllä.",
+      "trademarksLabel": "Tavaramerkkitiedotus",
+      "trademarksText": "Gotama on itsenäinen tuote eikä virallinen Google-tuote. Gmail, Google Kalenteri, Google Tasks, Google Drive ja Google Docs ovat Google LLC:n tavaramerkkejä. Ubuntu, Linux, Windows ja macOS ovat omistajiensa tavaramerkkejä. Nimiä ja merkkejä käytetään tässä vain kuvailevasti.",
+      "linksLabel": "Linkit muille sivustoille",
+      "linksText": "Sovellus linkittää tarjoajan verkkosivustolle. Tarjoaja vastaa kyseisen ulkoisen sivuston sisällöstä ja ulkoasusta. Kun napsautat tällaista linkkiä, poistut sovelluksesta.",
+      "date": "Tilanne: 15.12.2026",
+      "websiteAria": "MCWW – avaa tarjoajan verkkosivusto selaimessa"
     }
   },
   "setup": {

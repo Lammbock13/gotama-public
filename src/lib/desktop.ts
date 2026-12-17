@@ -329,6 +329,14 @@ export async function getConnectionStatus(): Promise<ConnectionStatus | null> {
   }
 }
 
+export type ExternalLinkTarget = "mcww" | "email" | "phone";
+
+/** Öffnet einen bekannten Link im Systembrowser (Desktop und Android). */
+export async function openExternalLink(target: ExternalLinkTarget): Promise<void> {
+  if (!isDesktop()) return;
+  await invokeCommand<void>("open_external_link", { target });
+}
+
 export async function connectAccount(): Promise<ConnectionStatus> {
   return invokeCommand<ConnectionStatus>("oauth_connect");
 }

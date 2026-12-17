@@ -31,6 +31,8 @@ const BASE_ALLOWED_HOSTS = [
 // Google-Endpunkte sind ausschließlich in der nativen Schicht erlaubt.
 // Die Oberfläche spricht nie direkt mit Google.
 const NATIVE_ALLOWED_HOSTS = [
+  // Website des Anbieters im Impressum (wird über den Opener geöffnet).
+  "mcww\\.devs\\.surf",
   "accounts\\.google\\.com",
   "oauth2\\.googleapis\\.com",
   "tasks\\.googleapis\\.com",

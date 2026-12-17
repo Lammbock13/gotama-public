@@ -100,6 +100,19 @@ impl BrowserOpener for SystemBrowser {
     }
 }
 
+/// Öffnet einen fest erlaubten externen Link im Systembrowser. Die Adresse
+/// kommt nicht aus der Oberfläche; so lassen sich nur bekannte Ziele öffnen.
+#[tauri::command]
+pub fn open_external_link(app: tauri::AppHandle, target: String) -> Result<(), ErrorDto> {
+    let url = match target.as_str() {
+        "mcww" => "https://mcww.devs.surf/",
+        "email" => "mailto:mcww13@gmail.com",
+        "phone" => "tel:+491637298401",
+        _ => return Err(ErrorDto::new("internal")),
+    };
+    SystemBrowser::new(app).open(url)
+}
+
 #[tauri::command]
 pub async fn oauth_connect(
     app: tauri::AppHandle,

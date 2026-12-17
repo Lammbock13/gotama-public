@@ -111,6 +111,8 @@ export function demoInvoke(
   args?: Record<string, unknown>,
 ): unknown {
   switch (command) {
+    case "open_external_link":
+      return null;
     case "app_info":
       return demoAppInfo;
     case "secure_storage_status":

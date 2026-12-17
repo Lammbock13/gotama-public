@@ -630,6 +630,23 @@
       "textGeneric": "De toegang wordt bij Google ingetrokken en op deze computer verwijderd. Taken zijn daarna niet meer zichtbaar totdat je opnieuw verbindt.",
       "confirm": "Profiel loskoppelen",
       "hint": "Je Google-account blijft ongewijzigd. Alleen de toegang van dit profiel in Gotama wordt ingetrokken. Andere profielen blijven bestaan."
+    },
+    "impressum": {
+      "title": "Colofon",
+      "hint": "Aanbieder en merken",
+      "providerLabel": "Aanbieder",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nDuitsland",
+      "contactLabel": "Contact",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "responsibleLabel": "Verantwoordelijk voor de inhoud",
+      "responsibleText": "Verantwoordelijk voor de inhoud volgens § 18 lid 2 MStV: Maximilian Claus Wolfgang Wecker, adres zoals hierboven.",
+      "trademarksLabel": "Opmerking over merken",
+      "trademarksText": "Gotama is een zelfstandig product en geen officieel Google-product. Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten zijn handelsmerken van Google LLC. Ubuntu, Linux, Windows en macOS zijn handelsmerken van hun respectieve rechthebbenden. De namen en tekens worden hier alleen beschrijvend gebruikt.",
+      "linksLabel": "Links naar andere sites",
+      "linksText": "De app verwijst naar de website van de aanbieder. De aanbieder is verantwoordelijk voor de inhoud en vormgeving van die externe site. Als je op zo'n link klikt, verlaat je de app.",
+      "date": "Bijgewerkt: 15 december 2026",
+      "websiteAria": "MCWW – website van de aanbieder in de browser openen"
     }
   },
   "setup": {

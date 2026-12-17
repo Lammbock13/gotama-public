@@ -630,6 +630,23 @@
       "textGeneric": "Der Zugriff wird bei Google widerrufen und auf diesem Rechner gelöscht. Aufgaben sind danach nicht mehr sichtbar, bis du erneut verbindest.",
       "confirm": "Profil trennen",
       "hint": "Dein Google-Konto bleibt unverändert. Es wird nur der Zugriff dieses Profils in Gotama entzogen. Andere Profile bleiben erhalten."
+    },
+    "impressum": {
+      "title": "Impressum",
+      "hint": "Anbieter und Marken",
+      "providerLabel": "Anbieter",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nDeutschland",
+      "contactLabel": "Kontakt",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "responsibleLabel": "Verantwortlich für den Inhalt",
+      "responsibleText": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Maximilian Claus Wolfgang Wecker, Anschrift wie oben.",
+      "trademarksLabel": "Hinweis zu Marken",
+      "trademarksText": "Gotama ist ein eigenständiges Produkt und kein offizielles Google-Produkt. Gmail, Google Kalender, Google Tasks, Google Drive und Google Docs sind Marken von Google LLC. Ubuntu, Linux, Windows und macOS sind Marken der jeweiligen Rechteinhaber. Die Namen und Zeichen werden hier nur beschreibend verwendet.",
+      "linksLabel": "Links zu anderen Seiten",
+      "linksText": "Die App verweist auf die Website des Anbieters. Für Inhalt und Gestaltung dieser fremden Seite ist der Anbieter verantwortlich. Beim Anklicken eines solchen Links verlässt du die App.",
+      "date": "Stand: 15.12.2026",
+      "websiteAria": "MCWW – Website des Anbieters im Browser öffnen"
     }
   },
   "setup": {

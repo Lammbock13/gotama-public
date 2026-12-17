@@ -42,6 +42,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::app_info,
             commands::secure_storage_status,
+            commands::open_external_link,
             commands::oauth_connect,
             commands::oauth_add_profile,
             commands::oauth_cancel,

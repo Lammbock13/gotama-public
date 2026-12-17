@@ -630,6 +630,23 @@
       "textGeneric": "Adgangen tilbagekaldes hos Google og slettes på denne computer. Opgaver er derefter ikke længere synlige, indtil du forbinder igen.",
       "confirm": "Afbryd profil",
       "hint": "Din Google-konto forbliver uændret. Det er kun adgangen for denne profil i Gotama, der fjernes. Andre profiler består."
+    },
+    "impressum": {
+      "title": "Juridisk information",
+      "hint": "Udbyder og varemærker",
+      "providerLabel": "Udbyder",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nTyskland",
+      "contactLabel": "Kontakt",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "responsibleLabel": "Ansvarlig for indholdet",
+      "responsibleText": "Ansvarlig for indholdet efter § 18 stk. 2 MStV: Maximilian Claus Wolfgang Wecker, adresse som ovenfor.",
+      "trademarksLabel": "Bemærkning om varemærker",
+      "trademarksText": "Gotama er et selvstændigt produkt og ikke et officielt Google-produkt. Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs er varemærker tilhørende Google LLC. Ubuntu, Linux, Windows og macOS er varemærker tilhørende deres respektive rettighedshavere. Navnene og mærkerne bruges her kun beskrivende.",
+      "linksLabel": "Links til andre sider",
+      "linksText": "Appen linker til udbyderens websted. Udbyderen er ansvarlig for indholdet og udformningen af det eksterne websted. Når du klikker på et sådant link, forlader du appen.",
+      "date": "Status: 15. december 2026",
+      "websiteAria": "MCWW – åbn udbyderens websted i browseren"
     }
   },
   "setup": {

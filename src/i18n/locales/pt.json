@@ -630,6 +630,23 @@
       "textGeneric": "O acesso será revogado na Google e eliminado neste computador. As tarefas deixam de estar visíveis até voltar a ligar.",
       "confirm": "Desligar perfil",
       "hint": "A sua conta Google permanece inalterada. Só é retirado o acesso deste perfil no Gotama. Os outros perfis mantêm-se."
+    },
+    "impressum": {
+      "title": "Informação legal",
+      "hint": "Fornecedor e marcas",
+      "providerLabel": "Fornecedor",
+      "address": "Maximilian Claus Wolfgang Wecker\nInsterburger Straße 16a\n76139 Karlsruhe\nAlemanha",
+      "contactLabel": "Contacto",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "responsibleLabel": "Responsável pelo conteúdo",
+      "responsibleText": "Responsável pelo conteúdo nos termos do § 18 n.º 2 MStV: Maximilian Claus Wolfgang Wecker, endereço como acima.",
+      "trademarksLabel": "Aviso sobre marcas",
+      "trademarksText": "O Gotama é um produto autónomo e não um produto oficial da Google. Gmail, Calendário Google, Google Tasks, Google Drive e Google Docs são marcas da Google LLC. Ubuntu, Linux, Windows e macOS são marcas dos respetivos titulares. Os nomes e sinais são usados aqui apenas de forma descritiva.",
+      "linksLabel": "Ligações para outros sites",
+      "linksText": "A aplicação liga ao site do fornecedor. O fornecedor é responsável pelo conteúdo e pela apresentação desse site externo. Ao clicar numa ligação deste tipo, sai da aplicação.",
+      "date": "Atualizado em: 15 de dezembro de 2026",
+      "websiteAria": "MCWW – abrir o site do fornecedor no navegador"
     }
   },
   "setup": {

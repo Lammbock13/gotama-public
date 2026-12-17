@@ -1922,6 +1922,130 @@ input[type="date"] {
   font-weight: 550;
 }
 
+/* Impressum: Anbieter, Kontakt und Markenhinweise im Einstellungs-Stil. */
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.legal__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.legal__fact {
+  min-width: 0;
+}
+
+.legal__fact dt {
+  margin-bottom: 3px;
+  color: var(--dim);
+  font-size: var(--fs-12);
+}
+
+.legal__fact dd {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-13);
+  line-height: 1.5;
+}
+
+.legal__address {
+  white-space: pre-line;
+}
+
+.legal__texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-soft);
+}
+
+.legal__label {
+  margin-bottom: 2px;
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.legal__text {
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: var(--fs-13);
+  line-height: 1.55;
+}
+
+.legal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-soft);
+}
+
+.legal__date {
+  color: var(--dim);
+  font-size: var(--fs-12);
+}
+
+.legal__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.legal__logo:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.legal__logo-mark {
+  display: block;
+  width: 109px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("../assets/mcww.png") no-repeat center / contain;
+  mask: url("../assets/mcww.png") no-repeat center / contain;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--accent-strong);
+}
+
 /* ------------------------------------------------------------------ */
 /* Dialog                                                              */
 /* ------------------------------------------------------------------ */
@@ -2605,6 +2729,10 @@ input[type="date"] {
   }
 
   .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal__facts {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -5072,6 +5200,10 @@ input[type="date"] {
   }
 
   .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal__facts {
     grid-template-columns: minmax(0, 1fr);
   }
 
