@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { AppShell } from "./components/AppShell";
 import { Titlebar } from "./components/Titlebar";
+import { UpdateBanner } from "./components/UpdateBanner";
 import {
   getSetupStatus,
   getUiPreferences,
@@ -124,6 +125,7 @@ export default function App() {
 
   return (
     <AppShell active={view}>
+      <UpdateBanner />
       <Page key={view === "settings" ? view : `${view}-${profileEpoch}`} />
     </AppShell>
   );

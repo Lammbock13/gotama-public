@@ -62,7 +62,6 @@ export function DrivePage() {
   const [phase, setPhase] = useState<Phase>("loading");
   const [error, setError] = useState<unknown | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [reloadKey, setReloadKey] = useState(0);
 
   const [previewFile, setPreviewFile] = useState<DriveFile | null>(null);
   const [preview, setPreview] = useState<DrivePreview | null>(null);
@@ -92,28 +91,43 @@ export function DrivePage() {
   }, [ready, desktop, connected]);
 
   const loadFiles = useCallback(
-    async (reset: boolean, pageToken?: string | null) => {
+    async (reset: boolean, pageToken?: string | null, refresh = false) => {
       if (!desktop || !connected) return;
       const requestSeq = ++seq.current;
       if (reset) {
         setPhase("loading");
         setError(null);
-        setFiles([]);
         setNextToken(null);
+        if (refresh) setFiles([]);
       } else {
         setLoadingMore(true);
       }
 
+      const request = {
+        folderId: debouncedQuery ? null : currentFolderId,
+        query: debouncedQuery || null,
+        pageToken: pageToken ?? null,
+      };
+
       try {
-        const result = await listDrive({
-          folderId: debouncedQuery ? null : currentFolderId,
-          query: debouncedQuery || null,
-          pageToken: pageToken ?? null,
-        });
+        const result = await listDrive({ ...request, refresh });
         if (requestSeq !== seq.current) return;
-        setFiles((current) => (reset ? result.files : [...current, ...result.files]));
-        setNextToken(result.nextPageToken);
+        setFiles((current) =>
+          reset ? result.data.files : [...current, ...result.data.files],
+        );
+        setNextToken(result.data.nextPageToken);
         setPhase("ready");
+        if (reset && pageToken == null && !refresh && result.fromCache && result.stale) {
+          void listDrive({ ...request, refresh: true })
+            .then((fresh) => {
+              if (requestSeq !== seq.current) return;
+              setFiles(fresh.data.files);
+              setNextToken(fresh.data.nextPageToken);
+            })
+            .catch(() => {
+              // Lokale Dateiliste bleibt stehen.
+            });
+        }
       } catch (caught) {
         if (requestSeq !== seq.current) return;
         const failure = caught as DesktopError;
@@ -133,7 +147,7 @@ export function DrivePage() {
   useEffect(() => {
     if (!ready || !connected || !desktop) return;
     void loadFiles(true);
-  }, [ready, connected, desktop, loadFiles, reloadKey]);
+  }, [ready, connected, desktop, loadFiles]);
 
   const openFolder = (folder: DriveFile) => {
     setQuery("");
@@ -414,7 +428,7 @@ export function DrivePage() {
             <button
               className="btn btn--ghost btn--icon"
               type="button"
-              onClick={() => setReloadKey((value) => value + 1)}
+              onClick={() => void loadFiles(true, null, true)}
               disabled={!connected || phase === "loading"}
               aria-label={t("common.refresh")}
               title={t("common.refresh")}
@@ -470,7 +484,7 @@ export function DrivePage() {
                 <button
                   className="btn btn--secondary btn--sm"
                   type="button"
-                  onClick={() => void loadFiles(true)}
+                  onClick={() => void loadFiles(true, null, true)}
                 >
                   {t("common.retry")}
                 </button>

@@ -11,6 +11,7 @@ import {
 } from "../components/Icons";
 import { Panel } from "../components/Panel";
 import {
+  type Cached,
   DesktopError,
   isDesktop,
   listCalendarEvents,
@@ -116,9 +117,9 @@ function matches(hit: Hit, needle: string): boolean {
   return `${hit.title} ${hit.meta} ${hit.detail}`.toLowerCase().includes(needle);
 }
 
-function ignoreServiceError(caught: DesktopError): never[] {
+function ignoreServiceError<T>(caught: DesktopError, empty: T): Cached<T> {
   if (caught.code === "not_connected" || caught.code === "needs_reauth") throw caught;
-  return [];
+  return { data: empty, fromCache: false, stale: false, updatedAt: null };
 }
 
 export function SearchPage() {
@@ -133,33 +134,55 @@ export function SearchPage() {
   const connected = status?.connected ?? false;
   const desktop = isDesktop();
 
-  const load = useCallback(async () => {
+  const loadSeq = useRef(0);
+
+  const load = useCallback(async (refresh = false) => {
     if (!isDesktop()) {
       setPhase("disconnected");
       return;
     }
 
-    setPhase("loading");
+    const seq = ++loadSeq.current;
     setError(null);
+    if (!refresh) setPhase("loading");
 
     try {
-      const [mail, calendar, drive, lists] = await Promise.all([
-        listGmailMessages().catch(ignoreServiceError),
-        listCalendarEvents().catch(ignoreServiceError),
-        listDriveFiles().catch(ignoreServiceError),
-        listTaskLists(),
+      const [mailResult, calendarResult, driveResult, listsResult] = await Promise.all([
+        listGmailMessages(refresh).catch((caught) => ignoreServiceError(caught, [])),
+        listCalendarEvents(refresh).catch((caught) => ignoreServiceError(caught, [])),
+        listDriveFiles(refresh).catch((caught) => ignoreServiceError(caught, [])),
+        listTaskLists(refresh),
       ]);
 
+      const mail = mailResult.data;
+      const calendar = calendarResult.data;
+      const drive = driveResult.data;
+      const lists = listsResult.data;
       const collected: Hit[] = dataHits(mail, calendar, drive, t);
 
       const perList = await Promise.all(
-        lists.map((list) => listTasks(list.id, true).catch(() => [] as TaskItem[])),
+        lists.map((list) =>
+          listTasks(list.id, true, refresh)
+            .then((result) => result.data)
+            .catch(() => [] as TaskItem[]),
+        ),
       );
       collected.push(...taskHits(lists, perList.flat(), t));
 
+      if (seq !== loadSeq.current) return;
       setHits(collected);
       setPhase("ready");
+
+      const stale =
+        (mailResult.fromCache && mailResult.stale) ||
+        (calendarResult.fromCache && calendarResult.stale) ||
+        (driveResult.fromCache && driveResult.stale) ||
+        (listsResult.fromCache && listsResult.stale);
+      if (!refresh && stale) {
+        void load(true);
+      }
     } catch (caught) {
+      if (seq !== loadSeq.current) return;
       const failure = caught as DesktopError;
       if (failure.code === "not_connected" || failure.code === "needs_reauth") {
         setPhase("disconnected");
@@ -217,7 +240,7 @@ export function SearchPage() {
           <button
             className="btn btn--secondary btn--sm"
             type="button"
-            onClick={() => void load()}
+            onClick={() => void load(true)}
             disabled={phase === "loading"}
           >
             <RefreshIcon size={15} />

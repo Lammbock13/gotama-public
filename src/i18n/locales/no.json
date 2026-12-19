@@ -28,6 +28,23 @@
     "modified": "Endret {{date}}",
     "back": "Tilbake"
   },
+  "updates": {
+    "available": "Ny versjon {{version}} tilgjengelig",
+    "now": "Oppdater nå",
+    "later": "Senere",
+    "check": "Se etter oppdateringer",
+    "checking": "Ser etter oppdateringer …",
+    "upToDate": "Gotama er oppdatert",
+    "failed": "Oppdateringssjekk er ikke mulig akkurat nå",
+    "installing": "Oppdateringen installeres, Gotama starter på nytt …",
+    "hintWindows": "Gotama laster ned oppdateringen i bakgrunnen og starter på nytt etterpå.",
+    "hintMac": "Last ned den nye versjonen og installer den manuelt.",
+    "hintLinux": "Oppdater via app-senteret eller med «sudo apt upgrade».",
+    "hintAndroid": "Last ned den nye versjonen og installer den.",
+    "autoNote": "Oppdateringen installeres automatisk når du ikke skriver. Kontoer og innstillinger beholdes.",
+    "installFailed": "Oppdateringen mislyktes. Gotama fortsetter med den gamle versjonen.",
+    "settingsText": "Gotama sjekker jevnlig om en ny versjon er tilgjengelig."
+  },
   "nav": {
     "search": {
       "label": "Søk",
@@ -206,7 +223,9 @@
     "doc_too_long": "Dokumentet er for langt til å redigeres.",
     "download_failed": "Filen kunne ikke lagres.",
     "doc_title_required": "Dokumentet trenger en tittel.",
-    "doc_title_too_long": "Tittelen er for lang."
+    "doc_title_too_long": "Tittelen er for lang.",
+    "doc_invalid": "Dokumentendringen er ugyldig.",
+    "calendar_event_invalid": "Hendelsesdata er ugyldige."
   },
   "search": {
     "eyebrow": "Søk i alt",
@@ -287,6 +306,29 @@
       "calendar": "Kalender",
       "location": "Sted",
       "description": "Beskrivelse"
+    },
+    "emptyDay": {
+      "title": "Ingen hendelser denne dagen",
+      "text": "Det er ingen hendelser for den valgte dagen."
+    },
+    "create": {
+      "button": "Opprett hendelse",
+      "title": "Ny hendelse",
+      "eventTitle": "Tittel",
+      "titlePlaceholder": "Hendelsens tittel",
+      "allDay": "Hele dagen",
+      "startDate": "Startdato",
+      "startTime": "Starttid",
+      "endDate": "Sluttdato",
+      "endTime": "Sluttid",
+      "calendar": "Kalender",
+      "location": "Sted",
+      "description": "Beskrivelse",
+      "save": "Lagre",
+      "saving": "Lagrer …",
+      "titleRequired": "Skriv inn en tittel.",
+      "rangeInvalid": "Slutten må være etter starten.",
+      "failed": "Hendelsen kunne ikke opprettes."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Søkeområde",
     "searchInFolder": "I mappen",
-    "searchEverywhere": "Overalt"
+    "searchEverywhere": "Overalt",
+    "foldersToggle": "Bytt mappe (gjeldende: {{folder}})",
+    "bulk": {
+      "selectAll": "Velg alle",
+      "selectOne": "Velg melding «{{subject}}»",
+      "selected": "{{count}} valgt",
+      "actions": "Massehandlinger",
+      "done": "Utvalget er oppdatert.",
+      "failed": "Handlingen mislyktes.",
+      "clear": "Tøm utvalg"
+    }
   },
   "drive": {
     "eyebrow": "Google Disk",
@@ -431,9 +483,36 @@
     "save": "Lagre",
     "saving": "Lagrer …",
     "saveFailed": "Dokumentet kunne ikke lagres.",
+    "editor": {
+      "hint": "Merk tekst for å formatere den. Formatering, lenker, lister, overskrifter og bilder bevares ved lagring.",
+      "toolbar": "Formatering",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "underline": "Understreket",
+      "strike": "Gjennomstreket",
+      "paragraph": "Avsnitt",
+      "heading": "Overskrift {{level}}",
+      "bulletList": "Punktliste",
+      "orderedList": "Nummerert liste",
+      "alignLeft": "Venstrejuster",
+      "alignCenter": "Sentrer",
+      "alignRight": "Høyrejuster",
+      "alignLeftShort": "Venstre",
+      "alignCenterShort": "Midt",
+      "alignRightShort": "Høyre",
+      "link": "Lenke",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Bruk lenke",
+      "linkRemove": "Fjern lenke",
+      "linkInvalid": "Oppgi en adresse som begynner med https://, http:// eller mailto:.",
+      "image": "Bilde",
+      "imagePlaceholder": "https://… (offentlig bildeadresse)",
+      "imageApply": "Sett inn bilde",
+      "imageInvalid": "Oppgi en offentlig bildeadresse som begynner med https:// eller http://.",
+      "imageHint": "Bildet lastes fra internett. Adressen må være offentlig tilgjengelig."
+    },
     "editableHint": "Les og rediger",
     "readOnlyHint": "Kun lesing",
-    "editNote": "Rediger teksten som enkle avsnitt. Formatering som fet skrift eller lister fjernes når du lagrer.",
     "complex": "Dokumentet inneholder tabeller eller innebygde objekter. Det kan bare leses her.",
     "emptyDocument": {
       "title": "Tomt dokument",
@@ -512,6 +591,8 @@
     "due": "Forfaller {{date}}",
     "noDue": "Uten forfallsdato",
     "done": "Fullført",
+    "showMore": "Vis mer",
+    "showLess": "Vis mindre",
     "deleteDialog": {
       "title": "Slette oppgave?",
       "text": "«{{title}}» fjernes permanent fra «{{list}}».",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Kalender, Google Huskeliste, Google Disk og Google Dokumenter",
       "dataPath": "Datarute",
       "dataPathValue": "Direkte til Google",
-      "note": "Appen bruker skrivetilganger for Gmail, Google Kalender, Google Huskeliste, Google Dokumenter og valgte filer i Google Disk. Appen sender ingen data til egne servere. Alle kall går direkte til Google. Google-tjenestenes merker angir bare den aktuelle tjenesten. Selvstendig produkt, ikke et offisielt Google-produkt."
+      "note": "Appen bruker skrivetilganger for Gmail, Google Kalender, Google Huskeliste, Google Dokumenter og valgte filer i Google Disk. Appen sender ingen data til egne servere. Alle kall går direkte til Google. Google-tjenestenes merker angir bare den aktuelle tjenesten. Selvstendig produkt, ikke et offisielt Google-produkt.",
+      "cacheNote": "Ved første start oppretter Gotama automatisk en lokal, kryptert database på denne enheten for cachen. Den ligger bare på denne enheten, kobles ikke til noen server fra oss og tømmes når du kobler fra en profil."
     },
     "disconnectDialog": {
       "title": "Koble fra profilen?",

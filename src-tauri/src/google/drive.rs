@@ -23,7 +23,7 @@ const OFFICE_MIMES: [&str; 3] = [
     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 ];
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DriveFile {
     pub id: String,
@@ -35,7 +35,7 @@ pub struct DriveFile {
     pub parents: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DriveListResult {
     pub files: Vec<DriveFile>,

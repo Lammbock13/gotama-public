@@ -10,7 +10,9 @@ use std::pin::Pin;
 pub const TASKS_BASE: &str = "https://tasks.googleapis.com/tasks/v1";
 
 const PAGE_SIZE: usize = 100;
-const MAX_PAGES: usize = 20;
+/// Höchstens 500 Aufgaben je Liste und Abruf (5 Seiten), damit eine Ansicht
+/// nicht unbegrenzt viele Abrufe auslöst.
+const MAX_PAGES: usize = 5;
 const MAX_TITLE_CHARS: usize = 1024;
 const MAX_NOTES_CHARS: usize = 8192;
 
@@ -23,7 +25,7 @@ pub trait TokenSource: Send + Sync {
     ) -> Pin<Box<dyn Future<Output = AppResult<String>> + Send + 'a>>;
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TaskList {
     pub id: String,
@@ -31,7 +33,7 @@ pub struct TaskList {
     pub updated: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Task {
     pub id: String,

@@ -1,6 +1,6 @@
 [package]
 name = "personal-google-dashboard"
-version = "0.1.10"
+version = "0.2.0"
 description = "Persönliches Desktop-Dashboard für Google-Dienste"
 edition = "2021"
 rust-version = "1.77"
@@ -24,6 +24,10 @@ base64 = "0.22"
 getrandom = "0.3"
 tokio = { version = "1", features = ["sync", "time"] }
 flate2 = "1"
+futures = "0.3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+aes-gcm = "0.10"
+minisign-verify = "0.2"
 
 # keyring 3 hat keine Standard-Features. Auf Linux ist der D-Bus-Secret-Service
 # (GNOME Keyring, KWallet) der einzige dauerhafte Systemspeicher; der
@@ -50,9 +54,9 @@ keyring = { version = "3", default-features = false, features = ["windows-native
 [target.'cfg(target_os = "macos")'.dependencies]
 keyring = { version = "3", default-features = false, features = ["apple-native"] }
 
-[dev-dependencies]
-# Nur für Tests der verschlüsselten Token-Ablage auf dem Rechner.
-aes-gcm = "0.10"
+[target.'cfg(not(target_os = "android"))'.dependencies]
+tauri-plugin-updater = "2"
+
 
 [profile.release]
 codegen-units = 1

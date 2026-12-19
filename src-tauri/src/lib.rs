@@ -1,3 +1,4 @@
+mod cache;
 mod commands;
 mod downloads;
 #[cfg(target_os = "android")]
@@ -12,6 +13,7 @@ mod secrets;
 mod session;
 mod setup;
 mod state;
+mod update;
 
 #[cfg(test)]
 mod test_support;
@@ -24,8 +26,11 @@ use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
+    let builder = tauri::Builder::default().plugin(tauri_plugin_opener::init());
+    #[cfg(not(target_os = "android"))]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+
+    builder
         .setup(|app| {
             let config_dir = app.path().app_config_dir()?;
             std::fs::create_dir_all(&config_dir)?;
@@ -62,16 +67,21 @@ pub fn run() {
             commands::preferences_set_appearance,
             commands::preferences_set_accent,
             commands::gmail_messages,
+            commands::gmail_prefetch,
             commands::gmail_list,
             commands::gmail_get,
             commands::gmail_modify,
             commands::gmail_trash,
             commands::gmail_untrash,
+            commands::gmail_batch_modify,
+            commands::gmail_batch_trash,
+            commands::gmail_batch_untrash,
             commands::gmail_send,
             commands::gmail_attachment,
             commands::calendar_events,
             commands::calendar_list,
             commands::calendar_range,
+            commands::calendar_create,
             commands::drive_files,
             commands::drive_list,
             commands::drive_preview,
@@ -86,7 +96,10 @@ pub fn run() {
             commands::task_create,
             commands::task_update,
             commands::task_set_completed,
-            commands::task_delete
+            commands::task_delete,
+            commands::update_check,
+            commands::update_install,
+            commands::update_open_download
         ])
         .run(tauri::generate_context!())
         .expect("Fehler beim Start der Anwendung");

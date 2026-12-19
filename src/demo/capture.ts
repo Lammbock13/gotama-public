@@ -115,6 +115,20 @@ export function demoInvoke(
       return null;
     case "app_info":
       return demoAppInfo;
+    case "update_check":
+      return {
+        available: false,
+        currentVersion: demoAppInfo.version,
+        platform: "linux",
+        version: null,
+        notes: null,
+        pubDate: null,
+        action: "none",
+        manualUrl: null,
+      };
+    case "update_install":
+    case "update_open_download":
+      return null;
     case "secure_storage_status":
       return demoStorage;
     case "connection_status":
@@ -173,6 +187,9 @@ export function demoInvoke(
     case "gmail_modify":
     case "gmail_trash":
     case "gmail_untrash":
+    case "gmail_batch_modify":
+    case "gmail_batch_trash":
+    case "gmail_batch_untrash":
       return null;
     case "gmail_send":
       return { id: "demo-sent", threadId: "demo-sent-thread" };
@@ -180,6 +197,24 @@ export function demoInvoke(
       return { dataBase64: "JVBERi0xLjQK" };
     case "calendar_list":
       return demoCalendars;
+    case "calendar_create": {
+      const created = {
+        id: `demo-created-${Date.now()}`,
+        title: String(args?.title ?? ""),
+        start: String(args?.start ?? ""),
+        end: String(args?.end ?? ""),
+        allDay: Boolean(args?.allDay),
+        location: typeof args?.location === "string" ? args.location : null,
+        description: typeof args?.description === "string" ? args.description : null,
+        calendarId: String(args?.calendarId ?? "primary"),
+        calendarTitle:
+          demoCalendars.find((calendar) => calendar.id === args?.calendarId)?.summary ?? "",
+        color:
+          demoCalendars.find((calendar) => calendar.id === args?.calendarId)?.backgroundColor ?? null,
+      };
+      demoEvents.push(created);
+      return created;
+    }
     case "calendar_range": {
       const state = demoCalendarState();
       if (state === "loading") return new Promise(() => {});
@@ -340,12 +375,24 @@ export function demoInvoke(
       const existing = ensureDemoDoc(id);
       if (!existing) throw { code: "not_found" };
       if (!existing.editable) throw { code: "doc_complex" };
-      const text = String(args?.text ?? "");
+      const blocks = Array.isArray(args?.blocks)
+        ? (args.blocks as DocsBlock[]).map((block) => ({
+            ...block,
+            text:
+              block.kind === "image" || block.kind === "table"
+                ? ""
+                : (block.runs ?? []).map((run) => run.text).join(""),
+          }))
+        : plainBlocks(String(args?.text ?? ""));
+      const text = blocks
+        .filter((block) => block.kind !== "image" && block.kind !== "table")
+        .map((block) => block.text ?? "")
+        .join("\n");
       const updated: DocsDocument = {
         ...existing,
         revisionId: `demo-${Date.now()}`,
         text,
-        blocks: plainBlocks(text),
+        blocks,
       };
       const apply = () => {
         demoDocs.set(id, updated);

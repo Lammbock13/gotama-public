@@ -28,6 +28,23 @@
     "modified": "Muokattu {{date}}",
     "back": "Takaisin"
   },
+  "updates": {
+    "available": "Uusi versio {{version}} saatavilla",
+    "now": "Päivitä nyt",
+    "later": "Myöhemmin",
+    "check": "Tarkista päivitykset",
+    "checking": "Tarkistetaan päivityksiä …",
+    "upToDate": "Gotama on ajan tasalla",
+    "failed": "Päivitysten tarkistus ei ole nyt mahdollista",
+    "installing": "Päivitystä asennetaan, Gotama käynnistyy uudelleen …",
+    "hintWindows": "Gotama lataa päivityksen taustalla ja käynnistyy sen jälkeen uudelleen.",
+    "hintMac": "Lataa uusi versio ja asenna se käsin.",
+    "hintLinux": "Päivitä sovelluskeskuksen kautta tai komennolla ”sudo apt upgrade”.",
+    "hintAndroid": "Lataa uusi versio ja asenna se.",
+    "autoNote": "Päivitys asennetaan automaattisesti, kun et kirjoita. Tilit ja asetukset säilyvät.",
+    "installFailed": "Päivitys epäonnistui. Gotama jatkaa vanhalla versiolla.",
+    "settingsText": "Gotama tarkistaa säännöllisesti, onko uusi versio saatavilla."
+  },
   "nav": {
     "search": {
       "label": "Haku",
@@ -206,7 +223,9 @@
     "doc_too_long": "Asiakirja on liian pitkä muokattavaksi.",
     "download_failed": "Tiedostoa ei voitu tallentaa.",
     "doc_title_required": "Asiakirja tarvitsee otsikon.",
-    "doc_title_too_long": "Otsikko on liian pitkä."
+    "doc_title_too_long": "Otsikko on liian pitkä.",
+    "doc_invalid": "Asiakirjan muutos on virheellinen.",
+    "calendar_event_invalid": "Tapahtuman tiedot ovat virheellisiä."
   },
   "search": {
     "eyebrow": "Hae kaikesta",
@@ -287,6 +306,29 @@
       "calendar": "Kalenteri",
       "location": "Paikka",
       "description": "Kuvaus"
+    },
+    "emptyDay": {
+      "title": "Ei tapahtumia tänä päivänä",
+      "text": "Valitulle päivälle ei ole tapahtumia."
+    },
+    "create": {
+      "button": "Luo tapahtuma",
+      "title": "Uusi tapahtuma",
+      "eventTitle": "Otsikko",
+      "titlePlaceholder": "Tapahtuman otsikko",
+      "allDay": "Koko päivä",
+      "startDate": "Alkupäivä",
+      "startTime": "Alkuaika",
+      "endDate": "Loppupäivä",
+      "endTime": "Loppuaika",
+      "calendar": "Kalenteri",
+      "location": "Paikka",
+      "description": "Kuvaus",
+      "save": "Tallenna",
+      "saving": "Tallennetaan …",
+      "titleRequired": "Anna otsikko.",
+      "rangeInvalid": "Lopun on oltava alun jälkeen.",
+      "failed": "Tapahtumaa ei voitu luoda."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Hakualue",
     "searchInFolder": "Kansiossa",
-    "searchEverywhere": "Kaikkialta"
+    "searchEverywhere": "Kaikkialta",
+    "foldersToggle": "Vaihda kansio (nykyinen: {{folder}})",
+    "bulk": {
+      "selectAll": "Valitse kaikki",
+      "selectOne": "Valitse viesti ”{{subject}}”",
+      "selected": "{{count}} valittu",
+      "actions": "Massatoiminnot",
+      "done": "Valinta päivitetty.",
+      "failed": "Toiminto epäonnistui.",
+      "clear": "Tyhjennä valinta"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Tallenna",
     "saving": "Tallennetaan …",
     "saveFailed": "Asiakirjaa ei voitu tallentaa.",
+    "editor": {
+      "hint": "Valitse teksti muotoillaksesi sen. Muotoilu, linkit, luettelot, otsikot ja kuvat säilyvät tallennettaessa.",
+      "toolbar": "Muotoilu",
+      "bold": "Lihavointi",
+      "italic": "Kursivointi",
+      "underline": "Alleviivaus",
+      "strike": "Yliviivaus",
+      "paragraph": "Kappale",
+      "heading": "Otsikko {{level}}",
+      "bulletList": "Luettelo",
+      "orderedList": "Numeroitu luettelo",
+      "alignLeft": "Tasaa vasemmalle",
+      "alignCenter": "Keskitä",
+      "alignRight": "Tasaa oikealle",
+      "alignLeftShort": "Vasen",
+      "alignCenterShort": "Keski",
+      "alignRightShort": "Oikea",
+      "link": "Linkki",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Aseta linkki",
+      "linkRemove": "Poista linkki",
+      "linkInvalid": "Anna osoite, joka alkaa https://, http:// tai mailto:.",
+      "image": "Kuva",
+      "imagePlaceholder": "https://… (julkinen kuvaosoite)",
+      "imageApply": "Lisää kuva",
+      "imageInvalid": "Anna julkinen kuvaosoite, joka alkaa https:// tai http://.",
+      "imageHint": "Kuva ladataan internetistä. Osoitteen on oltava julkisesti saatavilla."
+    },
     "editableHint": "Lue ja muokkaa",
     "readOnlyHint": "Vain luku",
-    "editNote": "Muokkaa tekstiä yksinkertaisina kappaleina. Muotoilu, kuten lihavointi tai luettelot, poistetaan tallennettaessa.",
     "complex": "Asiakirja sisältää taulukoita tai upotettuja objekteja. Sitä voi vain lukea täällä.",
     "emptyDocument": {
       "title": "Tyhjä asiakirja",
@@ -512,6 +591,8 @@
     "due": "Eräpäivä {{date}}",
     "noDue": "Ei eräpäivää",
     "done": "Valmis",
+    "showMore": "Näytä lisää",
+    "showLess": "Näytä vähemmän",
     "deleteDialog": {
       "title": "Poistetaanko tehtävä?",
       "text": "”{{title}}” poistetaan pysyvästi listasta ”{{list}}”.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Kalenteri, Google Tasks, Google Drive ja Google Docs",
       "dataPath": "Tietoreitti",
       "dataPathValue": "Suoraan Googleen",
-      "note": "Sovellus käyttää kirjoitusoikeuksia Gmailiin, Google Kalenteriin, Google Tasks -palveluun, Google Docsiin ja valittuihin tiedostoihin Google Drivessa. Sovellus ei siirrä tietoja omille palvelimilleen. Kaikki pyynnöt menevät suoraan Googlelle. Google-palveluiden tavaramerkit osoittavat vain kyseisen palvelun. Itsenäinen tuote, ei virallinen Google-tuote."
+      "note": "Sovellus käyttää kirjoitusoikeuksia Gmailiin, Google Kalenteriin, Google Tasks -palveluun, Google Docsiin ja valittuihin tiedostoihin Google Drivessa. Sovellus ei siirrä tietoja omille palvelimilleen. Kaikki pyynnöt menevät suoraan Googlelle. Google-palveluiden tavaramerkit osoittavat vain kyseisen palvelun. Itsenäinen tuote, ei virallinen Google-tuote.",
+      "cacheNote": "Ensimmäisellä käynnistyskerralla Gotama luo tälle laitteelle automaattisesti paikallisen, salatun tietokannan välimuistia varten. Se pysyy vain tällä laitteella, ei yhdisty mihinkään palvelimeemme ja tyhjennetään, kun irrotat profiilin."
     },
     "disconnectDialog": {
       "title": "Irrotetaanko profiili?",

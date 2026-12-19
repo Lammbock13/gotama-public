@@ -1,5 +1,13 @@
 import { demoInvoke, isDemoCapture } from "../demo/capture";
 
+/** Antwort aus dem lokalen Cache oder frisch von Google. */
+export interface Cached<T> {
+  data: T;
+  fromCache: boolean;
+  stale: boolean;
+  updatedAt: number | null;
+}
+
 export interface AppInfo {
   name: string;
   version: string;
@@ -144,6 +152,17 @@ export interface CalendarEventItem {
   calendarId?: string;
   calendarTitle?: string;
   color?: string | null;
+  eventType?: string | null;
+}
+
+export interface NewCalendarEventInput {
+  calendarId: string;
+  title: string;
+  start: string;
+  end: string;
+  allDay: boolean;
+  location?: string | null;
+  description?: string | null;
 }
 
 export interface DriveFile {
@@ -188,15 +207,18 @@ export interface DocsRun {
   italic?: boolean;
   underline?: boolean;
   strike?: boolean;
+  link?: string;
 }
 
 export interface DocsBlock {
-  kind: "title" | "subtitle" | "heading" | "paragraph" | "listItem" | "table";
+  kind: "title" | "subtitle" | "heading" | "paragraph" | "listItem" | "table" | "image";
   level?: number;
   runs?: DocsRun[];
   text?: string;
   ordered?: boolean;
   rows?: string[][];
+  uri?: string;
+  alignment?: "LEFT" | "CENTER" | "RIGHT" | "JUSTIFIED";
 }
 
 export interface DocsDocument {
@@ -299,6 +321,18 @@ async function invokeCommand<T>(
   }
 }
 
+/** Wie invokeCommand, liefert aber die Cache-Hülle der Listen- und Detailbefehle. */
+async function invokeCached<T>(
+  command: string,
+  args?: Record<string, unknown>,
+): Promise<Cached<T>> {
+  if (isDemoCapture()) {
+    const data = await invokeCommand<T>(command, args);
+    return { data, fromCache: false, stale: false, updatedAt: null };
+  }
+  return invokeCommand<Cached<T>>(command, args);
+}
+
 export async function getAppInfo(): Promise<AppInfo | null> {
   if (!isDesktop()) return null;
 
@@ -307,6 +341,37 @@ export async function getAppInfo(): Promise<AppInfo | null> {
   } catch {
     return null;
   }
+}
+
+export interface UpdateStatus {
+  available: boolean;
+  currentVersion: string;
+  platform: string;
+  version: string | null;
+  notes: string | null;
+  pubDate: string | null;
+  action: "auto" | "browser" | "apt" | "none";
+  manualUrl: string | null;
+}
+
+/** Prüft den festen Update-Kanal. Gibt null zurück, wenn die Prüfung scheitert. */
+export async function checkForUpdates(): Promise<UpdateStatus | null> {
+  if (!isDesktop()) return null;
+  try {
+    return await invokeCommand<UpdateStatus>("update_check");
+  } catch {
+    return null;
+  }
+}
+
+/** Lädt und installiert das Update (nur Windows; sonst Fehler). */
+export async function installUpdate(): Promise<void> {
+  await invokeCommand<void>("update_install");
+}
+
+/** Öffnet die Download-Adresse aus dem geprüften Manifest im Browser. */
+export async function openUpdateDownload(): Promise<void> {
+  await invokeCommand<void>("update_open_download");
 }
 
 export async function getSecureStorageStatus(): Promise<SecureStorageStatus | null> {
@@ -427,27 +492,28 @@ export async function disconnectAccount(): Promise<DisconnectOutcome> {
   return invokeCommand<DisconnectOutcome>("connection_disconnect");
 }
 
-export async function listGmailMessages(): Promise<MailMessage[]> {
-  return invokeCommand<MailMessage[]>("gmail_messages");
+export async function listGmailMessages(refresh = false): Promise<Cached<MailMessage[]>> {
+  return invokeCached<MailMessage[]>("gmail_messages", { refresh });
 }
 
-export async function listCalendarEvents(): Promise<CalendarEventItem[]> {
-  return invokeCommand<CalendarEventItem[]>("calendar_events");
+export async function listCalendarEvents(refresh = false): Promise<Cached<CalendarEventItem[]>> {
+  return invokeCached<CalendarEventItem[]>("calendar_events", { refresh });
 }
 
-export async function listDriveFiles(): Promise<DriveFile[]> {
-  return invokeCommand<DriveFile[]>("drive_files");
+export async function listDriveFiles(refresh = false): Promise<Cached<DriveFile[]>> {
+  return invokeCached<DriveFile[]>("drive_files", { refresh });
 }
 
-export async function listTaskLists(): Promise<TaskList[]> {
-  return invokeCommand<TaskList[]>("tasks_lists");
+export async function listTaskLists(refresh = false): Promise<Cached<TaskList[]>> {
+  return invokeCached<TaskList[]>("tasks_lists", { refresh });
 }
 
 export async function listTasks(
   listId: string,
   showCompleted: boolean,
-): Promise<TaskItem[]> {
-  return invokeCommand<TaskItem[]>("tasks_list", { listId, showCompleted });
+  refresh = false,
+): Promise<Cached<TaskItem[]>> {
+  return invokeCached<TaskItem[]>("tasks_list", { listId, showCompleted, refresh });
 }
 
 export async function createTask(input: {
@@ -501,17 +567,25 @@ export async function listMail(input: {
   unreadOnly: boolean;
   query: string;
   pageToken?: string | null;
-}): Promise<GmailListResult> {
-  return invokeCommand<GmailListResult>("gmail_list", {
+  refresh?: boolean;
+}): Promise<Cached<GmailListResult>> {
+  return invokeCached<GmailListResult>("gmail_list", {
     folder: input.folder,
     unreadOnly: input.unreadOnly,
     query: input.query,
     pageToken: input.pageToken ?? null,
+    refresh: input.refresh ?? false,
   });
 }
 
-export async function getMail(messageId: string): Promise<GmailDetail> {
-  return invokeCommand<GmailDetail>("gmail_get", { messageId });
+export async function getMail(messageId: string, refresh = false): Promise<Cached<GmailDetail>> {
+  return invokeCached<GmailDetail>("gmail_get", { messageId, refresh });
+}
+
+/** Lädt Mail-Inhalte im Hintergrund in den lokalen Cache (ohne Warten). */
+export function prefetchMailDetails(messageIds: string[]): void {
+  if (!isDesktop() || isDemoCapture() || messageIds.length === 0) return;
+  void invokeCommand<void>("gmail_prefetch", { messageIds }).catch(() => {});
 }
 
 export async function modifyMail(
@@ -528,6 +602,22 @@ export async function trashMail(messageId: string): Promise<void> {
 
 export async function untrashMail(messageId: string): Promise<void> {
   await invokeCommand<void>("gmail_untrash", { messageId });
+}
+
+export async function batchModifyMail(
+  messageIds: string[],
+  addLabels: string[],
+  removeLabels: string[],
+): Promise<void> {
+  await invokeCommand<void>("gmail_batch_modify", { messageIds, addLabels, removeLabels });
+}
+
+export async function batchTrashMail(messageIds: string[]): Promise<void> {
+  await invokeCommand<void>("gmail_batch_trash", { messageIds });
+}
+
+export async function batchUntrashMail(messageIds: string[]): Promise<void> {
+  await invokeCommand<void>("gmail_batch_untrash", { messageIds });
 }
 
 export async function sendMail(input: {
@@ -561,19 +651,35 @@ export async function getMailAttachment(
   return result.dataBase64;
 }
 
-export async function listCalendars(): Promise<CalendarInfo[]> {
-  return invokeCommand<CalendarInfo[]>("calendar_list");
+export async function listCalendars(refresh = false): Promise<Cached<CalendarInfo[]>> {
+  return invokeCached<CalendarInfo[]>("calendar_list", { refresh });
 }
 
 export async function listCalendarRange(input: {
   timeMin: string;
   timeMax: string;
   calendarIds: string[];
-}): Promise<CalendarEventItem[]> {
-  return invokeCommand<CalendarEventItem[]>("calendar_range", {
+  refresh?: boolean;
+}): Promise<Cached<CalendarEventItem[]>> {
+  return invokeCached<CalendarEventItem[]>("calendar_range", {
     timeMin: input.timeMin,
     timeMax: input.timeMax,
     calendarIds: input.calendarIds,
+    refresh: input.refresh ?? false,
+  });
+}
+
+export async function createCalendarEvent(
+  input: NewCalendarEventInput,
+): Promise<CalendarEventItem> {
+  return invokeCommand<CalendarEventItem>("calendar_create", {
+    calendarId: input.calendarId,
+    title: input.title,
+    start: input.start,
+    end: input.end,
+    allDay: input.allDay,
+    location: input.location ?? null,
+    description: input.description ?? null,
   });
 }
 
@@ -581,11 +687,13 @@ export async function listDrive(input: {
   folderId?: string | null;
   query?: string | null;
   pageToken?: string | null;
-}): Promise<DriveListResult> {
-  return invokeCommand<DriveListResult>("drive_list", {
+  refresh?: boolean;
+}): Promise<Cached<DriveListResult>> {
+  return invokeCached<DriveListResult>("drive_list", {
     folderId: input.folderId ?? null,
     query: input.query ?? null,
     pageToken: input.pageToken ?? null,
+    refresh: input.refresh ?? false,
   });
 }
 
@@ -610,16 +718,16 @@ export async function saveDownloadToDevice(input: {
   });
 }
 
-export async function listDocs(): Promise<DriveFile[]> {
-  return invokeCommand<DriveFile[]>("docs_list");
+export async function listDocs(refresh = false): Promise<Cached<DriveFile[]>> {
+  return invokeCached<DriveFile[]>("docs_list", { refresh });
 }
 
-export async function getDoc(documentId: string): Promise<DocsDocument> {
-  return invokeCommand<DocsDocument>("docs_get", { documentId });
+export async function getDoc(documentId: string, refresh = false): Promise<Cached<DocsDocument>> {
+  return invokeCached<DocsDocument>("docs_get", { documentId, refresh });
 }
 
-export async function updateDoc(documentId: string, text: string): Promise<DocsDocument> {
-  return invokeCommand<DocsDocument>("docs_update", { documentId, text });
+export async function updateDoc(documentId: string, blocks: DocsBlock[]): Promise<DocsDocument> {
+  return invokeCommand<DocsDocument>("docs_update", { documentId, blocks });
 }
 
 export async function createDoc(title: string): Promise<DocsDocument> {

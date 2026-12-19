@@ -39,12 +39,22 @@ const NATIVE_ALLOWED_HOSTS = [
   "gmail\\.googleapis\\.com",
   "docs\\.googleapis\\.com",
   "www\\.googleapis\\.com",
+  // Update-Kanal: Manifest, Signatur und Installer. Nur in der nativen
+  // Schicht, nur GET ohne Kennungen.
+  "gotama-updates\\.pages\\.dev",
+  // Beispieladresse in den Rust-Tests (RFC 2606), kein Produktcode.
+  "example\\.com",
 ];
 
 function externalAddressRule(hosts) {
   return {
     id: "external-http",
-    pattern: new RegExp(`https?:\\/\\/(?!(?:${hosts.join("|")}))[a-z0-9.-]+`, "gi"),
+    // Ein Hostname beginnt und endet mit einem Buchstaben oder einer Zahl.
+    // So ist z. B. das Satzzeichen in „http://.“ kein Treffer.
+    pattern: new RegExp(
+      `https?:\\/\\/(?!(?:${hosts.join("|")}))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?`,
+      "gi",
+    ),
     message: "Externe Adresse im Quelltext.",
   };
 }

@@ -7,12 +7,14 @@ import {
   CalendarIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  PlusIcon,
   RefreshIcon,
 } from "../components/Icons";
 import { Panel } from "../components/Panel";
 import { currentLocale } from "../i18n";
 import {
   DesktopError,
+  createCalendarEvent,
   isDesktop,
   listCalendarRange,
   listCalendars,
@@ -78,11 +80,51 @@ function localDayKey(value: Date | string): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-function eventDayKey(event: CalendarEventItem): string {
-  if (event.allDay && event.start.length >= 10 && !event.start.includes("T")) {
-    return event.start.slice(0, 10);
+function parseDayKey(key: string): Date {
+  return new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)));
+}
+
+function isDateOnly(value: string | null | undefined): value is string {
+  return Boolean(value && value.length >= 10 && !value.includes("T"));
+}
+
+/** Alle Tage, an denen ein Termin sichtbar ist (mehrtägige Termine an jedem Tag). */
+function eventDays(event: CalendarEventItem): string[] {
+  if (event.allDay && isDateOnly(event.start)) {
+    const startDate = parseDayKey(event.start.slice(0, 10));
+    let endDate = isDateOnly(event.end) ? parseDayKey(event.end.slice(0, 10)) : addDays(startDate, 1);
+    if (endDate <= startDate) endDate = addDays(startDate, 1);
+    const days: string[] = [];
+    for (let day = startDate; day < endDate; day = addDays(day, 1)) {
+      days.push(localDayKey(day));
+    }
+    return days;
   }
-  return localDayKey(event.start);
+  const startDate = new Date(event.start);
+  if (Number.isNaN(startDate.getTime())) return [];
+  const startDay = startOfDay(startDate);
+  let lastDay = startDay;
+  const endDate = event.end ? new Date(event.end) : null;
+  if (endDate && !Number.isNaN(endDate.getTime()) && endDate > startDate) {
+    const endDay = startOfDay(endDate);
+    // Google speichert das Ende exklusiv: 00:00 am Folgetag gehört nicht mehr dazu.
+    lastDay = sameDay(endDate, endDay) ? addDays(endDay, -1) : endDay;
+  }
+  if (lastDay < startDay) lastDay = startDay;
+  const days: string[] = [];
+  for (let day = startDay; day <= lastDay; day = addDays(day, 1)) {
+    days.push(localDayKey(day));
+  }
+  return days;
+}
+
+/** Feiertage aus dem Google-Feiertagskalender bleiben aus der Terminliste heraus. */
+function isHoliday(event: CalendarEventItem): boolean {
+  if (event.eventType === "holiday") return true;
+  if (/#holiday@/i.test(event.calendarId ?? "")) return true;
+  return /feiertag|holiday|jours fériés|festivos|festività|feriados|feestdagen|święta|helgdagar|helligdage|helligdager|juhlapäiv|svátky|αργίες|tatil/i.test(
+    event.calendarTitle ?? "",
+  );
 }
 
 function validColor(value: string | null | undefined): string | undefined {
@@ -102,6 +144,18 @@ function rangeFor(mode: CalendarMode, anchor: Date): { start: Date; end: Date } 
   return { start, end: addDays(start, 42) };
 }
 
+interface CreateForm {
+  title: string;
+  allDay: boolean;
+  startDate: string;
+  endDate: string;
+  startTime: string;
+  endTime: string;
+  location: string;
+  description: string;
+  calendarId: string;
+}
+
 export function CalendarPage() {
   const { t } = useTranslation();
   const locale = currentLocale();
@@ -112,6 +166,7 @@ export function CalendarPage() {
 
   const [mode, setMode] = useState<CalendarMode>("month");
   const [anchor, setAnchor] = useState<Date>(() => new Date());
+  const [selectedDay, setSelectedDay] = useState<Date>(() => new Date());
   const [calendars, setCalendars] = useState<CalendarInfo[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const selectionInitialized = useRef(false);
@@ -120,7 +175,20 @@ export function CalendarPage() {
   const [phase, setPhase] = useState<Phase>("loading");
   const [error, setError] = useState<unknown | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<CalendarEventItem | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createForm, setCreateForm] = useState<CreateForm>({
+    title: "",
+    allDay: false,
+    startDate: "",
+    endDate: "",
+    startTime: "09:00",
+    endTime: "10:00",
+    location: "",
+    description: "",
+    calendarId: "primary",
+  });
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
   const eventsSeq = useRef(0);
 
   const today = useMemo(() => new Date(), []);
@@ -134,22 +202,31 @@ export function CalendarPage() {
     }
   }, [ready, desktop, connected]);
 
-  const loadCalendars = useCallback(async () => {
+  const loadCalendars = useCallback(async (refresh = false) => {
     if (!desktop || !connected) return;
-    setPhase("loading");
     setError(null);
     try {
-      const result = await listCalendars();
-      setCalendars(result);
-      if (!selectionInitialized.current) {
-        selectionInitialized.current = true;
-        setSelectedIds(result.map((calendar) => calendar.id));
-      } else {
-        setSelectedIds((current) =>
-          current.filter((id) => result.some((calendar) => calendar.id === id)),
-        );
+      const result = await listCalendars(refresh);
+      const apply = (list: CalendarInfo[]) => {
+        setCalendars(list);
+        if (!selectionInitialized.current) {
+          selectionInitialized.current = true;
+          setSelectedIds(list.map((calendar) => calendar.id));
+        } else {
+          setSelectedIds((current) =>
+            current.filter((id) => list.some((calendar) => calendar.id === id)),
+          );
+        }
+        setSelectionReady(true);
+      };
+      apply(result.data);
+      if (!refresh && result.fromCache && result.stale) {
+        void listCalendars(true)
+          .then((fresh) => {
+            setCalendars(fresh.data);
+          })
+          .catch(() => {});
       }
-      setSelectionReady(true);
     } catch (caught) {
       const failure = caught as DesktopError;
       if (failure.code === "not_connected" || failure.code === "needs_reauth") {
@@ -164,27 +241,38 @@ export function CalendarPage() {
   useEffect(() => {
     if (!ready || !connected || !desktop) return;
     void loadCalendars();
-  }, [ready, connected, desktop, reloadKey, loadCalendars]);
+  }, [ready, connected, desktop, loadCalendars]);
 
-  const loadEvents = useCallback(async () => {
-    if (!desktop || !connected || !selectionReady) return;
-    if (selectedIds.length === 0) {
+  const loadEvents = useCallback(async (ids: string[], refresh = false) => {
+    if (!desktop || !connected) return;
+    if (ids.length === 0) {
       setEvents([]);
       setPhase("ready");
       return;
     }
     const seq = ++eventsSeq.current;
-    setPhase("loading");
+    if (!refresh) setPhase("loading");
     setError(null);
+    const window = rangeFor(mode, anchor);
+    const request = {
+      timeMin: window.start.toISOString(),
+      timeMax: window.end.toISOString(),
+      calendarIds: ids,
+    };
     try {
-      const result = await listCalendarRange({
-        timeMin: rangeFor(mode, anchor).start.toISOString(),
-        timeMax: rangeFor(mode, anchor).end.toISOString(),
-        calendarIds: selectedIds,
-      });
+      const result = await listCalendarRange({ ...request, refresh });
       if (seq !== eventsSeq.current) return;
-      setEvents(result);
+      setEvents(result.data);
       setPhase("ready");
+      if (!refresh && result.fromCache && result.stale) {
+        void listCalendarRange({ ...request, refresh: true })
+          .then((fresh) => {
+            if (seq === eventsSeq.current) setEvents(fresh.data);
+          })
+          .catch(() => {
+            // Lokale Termine bleiben stehen.
+          });
+      }
     } catch (caught) {
       if (seq !== eventsSeq.current) return;
       const failure = caught as DesktopError;
@@ -195,12 +283,18 @@ export function CalendarPage() {
         setPhase("error");
       }
     }
-  }, [desktop, connected, selectionReady, selectedIds, mode, anchor]);
+  }, [desktop, connected, mode, anchor]);
 
   useEffect(() => {
-    if (!ready || !connected || !desktop) return;
-    void loadEvents();
-  }, [ready, connected, desktop, loadEvents, reloadKey]);
+    if (!ready || !connected || !desktop || !selectionReady) return;
+    void loadEvents(selectedIds, false);
+  }, [ready, connected, desktop, selectionReady, selectedIds, loadEvents]);
+
+  const refreshAll = () => {
+    if (!connected || !desktop) return;
+    void loadCalendars(true);
+    if (selectedIds.length > 0) void loadEvents(selectedIds, true);
+  };
 
   const toggleCalendar = (id: string) => {
     setSelectedIds((current) =>
@@ -209,14 +303,28 @@ export function CalendarPage() {
   };
 
   const navigate = (direction: -1 | 1) => {
-    setAnchor((current) => {
-      if (mode === "day") return addDays(current, direction);
-      if (mode === "week") return addDays(current, direction * 7);
-      return new Date(current.getFullYear(), current.getMonth() + direction, 1);
-    });
+    const next =
+      mode === "day"
+        ? addDays(anchor, direction)
+        : mode === "week"
+          ? addDays(anchor, direction * 7)
+          : new Date(anchor.getFullYear(), anchor.getMonth() + direction, 1);
+    setAnchor(next);
+    setSelectedDay(next);
   };
 
-  const goToday = () => setAnchor(new Date());
+  const goToday = () => {
+    const now = new Date();
+    setAnchor(now);
+    setSelectedDay(now);
+  };
+
+  const selectDay = (day: Date) => {
+    setSelectedDay(day);
+    if (mode === "month" && day.getMonth() !== startOfMonth(anchor).getMonth()) {
+      setAnchor(day);
+    }
+  };
 
   const heading = useMemo(() => {
     if (mode === "month") return formatMonthYear(anchor);
@@ -263,13 +371,35 @@ export function CalendarPage() {
   const eventsByDay = useMemo(() => {
     const map = new Map<string, CalendarEventItem[]>();
     for (const event of events) {
-      const key = eventDayKey(event);
-      const list = map.get(key) ?? [];
-      list.push(event);
-      map.set(key, list);
+      for (const key of eventDays(event)) {
+        const list = map.get(key) ?? [];
+        list.push(event);
+        map.set(key, list);
+      }
+    }
+    for (const list of map.values()) {
+      list.sort((left, right) => {
+        if (left.allDay !== right.allDay) return left.allDay ? -1 : 1;
+        return left.start.localeCompare(right.start);
+      });
     }
     return map;
   }, [events]);
+
+  const timelineEvents = useMemo(
+    () => (eventsByDay.get(localDayKey(selectedDay)) ?? []).filter((event) => !isHoliday(event)),
+    [eventsByDay, selectedDay],
+  );
+
+  const writableCalendars = useMemo(() => {
+    const writable = calendars.filter(
+      (calendar) =>
+        calendar.primary ||
+        calendar.accessRole === "owner" ||
+        calendar.accessRole === "writer",
+    );
+    return writable.length > 0 ? writable : calendars;
+  }, [calendars]);
 
   const gridDays = useMemo(() => {
     if (mode === "month") return buildMonth(anchor);
@@ -290,6 +420,113 @@ export function CalendarPage() {
   }, [mode, gridDays]);
 
   const openEvent = (event: CalendarEventItem) => setSelectedEvent(event);
+
+  const openCreate = (day: Date) => {
+    const key = localDayKey(day);
+    const defaultCalendar =
+      writableCalendars.find((calendar) => calendar.primary)?.id ??
+      writableCalendars[0]?.id ??
+      "primary";
+    setCreateForm({
+      title: "",
+      allDay: false,
+      startDate: key,
+      endDate: key,
+      startTime: "09:00",
+      endTime: "10:00",
+      location: "",
+      description: "",
+      calendarId: defaultCalendar,
+    });
+    setCreateError(null);
+    setCreateOpen(true);
+  };
+
+  const submitCreate = async () => {
+    if (!desktop || !connected || creating) return;
+    const title = createForm.title.trim();
+    if (!title) {
+      setCreateError(t("calendar.create.titleRequired"));
+      return;
+    }
+    if (!createForm.startDate || !createForm.endDate) {
+      setCreateError(t("calendar.create.rangeInvalid"));
+      return;
+    }
+    let start: string;
+    let end: string;
+    if (createForm.allDay) {
+      if (createForm.endDate < createForm.startDate) {
+        setCreateError(t("calendar.create.rangeInvalid"));
+        return;
+      }
+      start = createForm.startDate;
+      // Die Anzeige fragt das letzte Datum ab, die API erwartet das Ende exklusiv.
+      end = localDayKey(addDays(parseDayKey(createForm.endDate), 1));
+    } else {
+      if (!createForm.startTime || !createForm.endTime) {
+        setCreateError(t("calendar.create.rangeInvalid"));
+        return;
+      }
+      const startDate = new Date(`${createForm.startDate}T${createForm.startTime}:00`);
+      const endDate = new Date(`${createForm.endDate}T${createForm.endTime}:00`);
+      if (
+        Number.isNaN(startDate.getTime()) ||
+        Number.isNaN(endDate.getTime()) ||
+        endDate <= startDate
+      ) {
+        setCreateError(t("calendar.create.rangeInvalid"));
+        return;
+      }
+      start = startDate.toISOString();
+      end = endDate.toISOString();
+    }
+    setCreating(true);
+    setCreateError(null);
+    try {
+      const created = await createCalendarEvent({
+        calendarId: createForm.calendarId,
+        title,
+        start,
+        end,
+        allDay: createForm.allDay,
+        location: createForm.location.trim() || null,
+        description: createForm.description.trim() || null,
+      });
+      setEvents((current) => [
+        ...current.filter(
+          (entry) => !(entry.id === created.id && entry.calendarId === created.calendarId),
+        ),
+        created,
+      ]);
+      const createdCalendar = created.calendarId;
+      const nextIds =
+        createdCalendar && !selectedIds.includes(createdCalendar)
+          ? [...selectedIds, createdCalendar]
+          : selectedIds;
+      if (nextIds !== selectedIds) setSelectedIds(nextIds);
+      const createdDay =
+        created.allDay && isDateOnly(created.start)
+          ? parseDayKey(created.start.slice(0, 10))
+          : new Date(created.start);
+      if (!Number.isNaN(createdDay.getTime())) {
+        setSelectedDay(createdDay);
+        if (
+          mode === "month" &&
+          (createdDay.getMonth() !== anchor.getMonth() ||
+            createdDay.getFullYear() !== anchor.getFullYear())
+        ) {
+          setAnchor(createdDay);
+        }
+      }
+      setCreateOpen(false);
+      void loadEvents(nextIds, true);
+    } catch (caught) {
+      setCreateError(errorText(caught, t, "calendar.create.failed"));
+    } finally {
+      setCreating(false);
+    }
+  };
 
   const eventTime = (event: CalendarEventItem) => {
     if (event.allDay) return t("calendar.allDay");
@@ -359,8 +596,8 @@ export function CalendarPage() {
           <button
             className="btn btn--ghost btn--icon"
             type="button"
-            onClick={() => setReloadKey((value) => value + 1)}
-            disabled={!connected || phase === "loading"}
+            onClick={refreshAll}
+            disabled={!connected}
             aria-label={t("common.refresh")}
             title={t("common.refresh")}
           >
@@ -422,7 +659,7 @@ export function CalendarPage() {
                   <button
                     className="btn btn--secondary btn--sm"
                     type="button"
-                    onClick={() => setReloadKey((value) => value + 1)}
+                    onClick={refreshAll}
                   >
                     {t("common.retry")}
                   </button>
@@ -462,9 +699,11 @@ export function CalendarPage() {
                       const outside =
                         mode === "month" && day.getMonth() !== startOfMonth(anchor).getMonth();
                       const current = sameDay(day, today);
+                      const selected = sameDay(day, selectedDay);
                       const classes = ["cal-cell"];
                       if (outside) classes.push("cal-cell--out");
                       if (current) classes.push("cal-cell--today");
+                      if (selected) classes.push("cal-cell--selected");
                       if (mode === "day") classes.push("cal-cell--day");
                       const dayEvents = eventsByDay.get(localDayKey(day)) ?? [];
 
@@ -473,8 +712,18 @@ export function CalendarPage() {
                           key={day.toISOString()}
                           className={classes.join(" ")}
                           role="gridcell"
+                          tabIndex={0}
                           aria-label={dayLabel.format(day)}
                           aria-current={current ? "date" : undefined}
+                          aria-selected={selected}
+                          onClick={() => selectDay(day)}
+                          onKeyDown={(keyEvent) => {
+                            if (keyEvent.target !== keyEvent.currentTarget) return;
+                            if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+                              keyEvent.preventDefault();
+                              selectDay(day);
+                            }
+                          }}
                         >
                           <span className="cal-cell__head">
                             <span className="cal-day">{day.getDate()}</span>
@@ -502,7 +751,7 @@ export function CalendarPage() {
             )}
           </Panel>
 
-          <Panel title={t("calendar.events")} hint={heading} flush>
+          <Panel title={longDate.format(selectedDay)} flush>
             <div className="cal-side">
               <div className="cal-calendars">
                 <p className="cal-section-label">{t("calendar.calendars")}</p>
@@ -538,69 +787,78 @@ export function CalendarPage() {
               </div>
 
               <div className="cal-events">
+                <div className="cal-timeline-head">
+                  <button
+                    className="btn btn--primary btn--sm"
+                    type="button"
+                    onClick={() => openCreate(selectedDay)}
+                    disabled={!connected || !desktop}
+                  >
+                    <PlusIcon size={15} />
+                    {t("calendar.create.button")}
+                  </button>
+                </div>
                 {phase === "loading" && events.length === 0 ? (
                   <div className="skeleton-list" aria-busy="true">
                     <div className="skeleton skeleton--title" />
                     <div className="skeleton" />
                   </div>
-                ) : events.length === 0 ? (
+                ) : timelineEvents.length === 0 ? (
                   <EmptyState
                     icon={<CalendarIcon size={22} />}
-                    title={t("calendar.empty.title")}
-                    text={t("calendar.empty.text")}
+                    title={t("calendar.emptyDay.title")}
+                    text={t("calendar.emptyDay.text")}
                   />
                 ) : (
-                  <ul className="cal-event-list">
-                    {events.map((event) => {
+                  <ol className="cal-timeline">
+                    {timelineEvents.map((event) => {
+                      const color = validColor(event.color);
                       const startDate = new Date(event.start);
-                      const validDate = !Number.isNaN(startDate.getTime());
+                      const endDate = event.end ? new Date(event.end) : null;
+                      const validStart = !Number.isNaN(startDate.getTime());
+                      const validEnd = Boolean(endDate && !Number.isNaN(endDate.getTime()));
+                      const timeLabel = event.allDay
+                        ? t("calendar.allDay")
+                        : validStart
+                          ? timeFormat.format(startDate)
+                          : event.start;
+                      const endLabel =
+                        !event.allDay && validEnd && endDate
+                          ? sameDay(startDate, endDate)
+                            ? timeFormat.format(endDate)
+                            : `${monthFormat.format(endDate)} ${endDate.getDate()}, ${timeFormat.format(endDate)}`
+                          : "";
                       return (
                         <li key={`${event.calendarId ?? ""}-${event.id}-${event.start}`}>
                           <button
                             type="button"
-                            className="cal-event-row"
+                            className="cal-timeline-row"
                             onClick={() => openEvent(event)}
                           >
-                            <span className="cal-event-row__date">
-                              <span className="cal-event-row__day">
-                                {event.allDay && event.start.length >= 10
-                                  ? Number(event.start.slice(8, 10))
-                                  : validDate
-                                    ? startDate.getDate()
-                                    : ""}
-                              </span>
-                              <span className="cal-event-row__month">
-                                {event.allDay && event.start.length >= 10
-                                  ? monthFormat.format(
-                                      new Date(
-                                        Number(event.start.slice(0, 4)),
-                                        Number(event.start.slice(5, 7)) - 1,
-                                        Number(event.start.slice(8, 10)),
-                                      ),
-                                    )
-                                  : validDate
-                                    ? monthFormat.format(startDate)
-                                    : ""}
-                              </span>
+                            <span className="cal-timeline-row__time">
+                              <span className="cal-timeline-row__start">{timeLabel}</span>
+                              {endLabel ? (
+                                <span className="cal-timeline-row__end">{endLabel}</span>
+                              ) : null}
                             </span>
-                            <span className="cal-event-row__main">
-                              <span className="cal-event-row__title">
+                            <span className="cal-timeline-row__rail" aria-hidden="true">
+                              <span
+                                className="cal-timeline-row__dot"
+                                style={color ? { backgroundColor: color } : undefined}
+                              />
+                            </span>
+                            <span className="cal-timeline-row__main">
+                              <span className="cal-timeline-row__title">
                                 {event.title || t("common.untitled")}
                               </span>
-                              <span className="cal-event-row__meta">
-                                {[eventTime(event), event.location ?? ""]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                              </span>
+                              {event.location ? (
+                                <span className="cal-timeline-row__meta">{event.location}</span>
+                              ) : null}
                               {event.calendarTitle ? (
-                                <span className="cal-event-row__calendar">
+                                <span className="cal-timeline-row__calendar">
                                   <span
                                     className="cal-calendar__dot"
-                                    style={
-                                      validColor(event.color)
-                                        ? { backgroundColor: validColor(event.color) }
-                                        : undefined
-                                    }
+                                    style={color ? { backgroundColor: color } : undefined}
                                     aria-hidden="true"
                                   />
                                   {event.calendarTitle}
@@ -611,13 +869,170 @@ export function CalendarPage() {
                         </li>
                       );
                     })}
-                  </ul>
+                  </ol>
                 )}
               </div>
             </div>
           </Panel>
         </div>
       )}
+
+      <Dialog
+        open={createOpen}
+        title={t("calendar.create.title")}
+        onClose={() => {
+          if (!creating) setCreateOpen(false);
+        }}
+        actions={
+          <>
+            <button
+              className="btn btn--secondary"
+              type="button"
+              onClick={() => setCreateOpen(false)}
+              disabled={creating}
+            >
+              {t("common.cancel")}
+            </button>
+            <button
+              className="btn btn--primary"
+              type="button"
+              onClick={() => void submitCreate()}
+              disabled={creating}
+            >
+              {creating ? t("calendar.create.saving") : t("calendar.create.save")}
+            </button>
+          </>
+        }
+      >
+        <div className="cal-create">
+          {createError ? (
+            <div className="banner banner--danger banner--inline" role="alert">
+              <p className="banner__text">{createError}</p>
+            </div>
+          ) : null}
+          <label className="field">
+            <span className="field__label">{t("calendar.create.eventTitle")}</span>
+            <input
+              className="input"
+              type="text"
+              value={createForm.title}
+              onChange={(changeEvent) =>
+                setCreateForm((current) => ({ ...current, title: changeEvent.target.value }))
+              }
+              placeholder={t("calendar.create.titlePlaceholder")}
+              data-autofocus
+            />
+          </label>
+          <label className="cal-check">
+            <input
+              type="checkbox"
+              checked={createForm.allDay}
+              onChange={(changeEvent) =>
+                setCreateForm((current) => ({ ...current, allDay: changeEvent.target.checked }))
+              }
+            />
+            <span>{t("calendar.create.allDay")}</span>
+          </label>
+          <div className="cal-create__row">
+            <label className="field">
+              <span className="field__label">{t("calendar.create.startDate")}</span>
+              <input
+                className="input"
+                type="date"
+                value={createForm.startDate}
+                onChange={(changeEvent) =>
+                  setCreateForm((current) => ({
+                    ...current,
+                    startDate: changeEvent.target.value,
+                    endDate:
+                      current.endDate < changeEvent.target.value
+                        ? changeEvent.target.value
+                        : current.endDate,
+                  }))
+                }
+              />
+            </label>
+            {!createForm.allDay ? (
+              <label className="field">
+                <span className="field__label">{t("calendar.create.startTime")}</span>
+                <input
+                  className="input"
+                  type="time"
+                  value={createForm.startTime}
+                  onChange={(changeEvent) =>
+                    setCreateForm((current) => ({ ...current, startTime: changeEvent.target.value }))
+                  }
+                />
+              </label>
+            ) : null}
+          </div>
+          <div className="cal-create__row">
+            <label className="field">
+              <span className="field__label">{t("calendar.create.endDate")}</span>
+              <input
+                className="input"
+                type="date"
+                value={createForm.endDate}
+                min={createForm.startDate}
+                onChange={(changeEvent) =>
+                  setCreateForm((current) => ({ ...current, endDate: changeEvent.target.value }))
+                }
+              />
+            </label>
+            {!createForm.allDay ? (
+              <label className="field">
+                <span className="field__label">{t("calendar.create.endTime")}</span>
+                <input
+                  className="input"
+                  type="time"
+                  value={createForm.endTime}
+                  onChange={(changeEvent) =>
+                    setCreateForm((current) => ({ ...current, endTime: changeEvent.target.value }))
+                  }
+                />
+              </label>
+            ) : null}
+          </div>
+          <label className="field">
+            <span className="field__label">{t("calendar.create.calendar")}</span>
+            <select
+              className="input"
+              value={createForm.calendarId}
+              onChange={(changeEvent) =>
+                setCreateForm((current) => ({ ...current, calendarId: changeEvent.target.value }))
+              }
+            >
+              {writableCalendars.map((calendar) => (
+                <option key={calendar.id} value={calendar.id}>
+                  {calendar.summary || calendar.id}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="field__label">{t("calendar.create.location")}</span>
+            <input
+              className="input"
+              type="text"
+              value={createForm.location}
+              onChange={(changeEvent) =>
+                setCreateForm((current) => ({ ...current, location: changeEvent.target.value }))
+              }
+            />
+          </label>
+          <label className="field">
+            <span className="field__label">{t("calendar.create.description")}</span>
+            <textarea
+              className="input input--area"
+              rows={3}
+              value={createForm.description}
+              onChange={(changeEvent) =>
+                setCreateForm((current) => ({ ...current, description: changeEvent.target.value }))
+              }
+            />
+          </label>
+        </div>
+      </Dialog>
 
       <Dialog
         open={selectedEvent !== null}

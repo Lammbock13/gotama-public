@@ -21,7 +21,7 @@ use std::future::Future;
 use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const LEGACY_META_FILE: &str = "connection.json";
@@ -130,6 +130,11 @@ pub struct AppState {
     /// Gesetzt, sobald alle Dienste einmal erfolgreich geantwortet haben.
     /// Nur dann darf die Einrichtung abgeschlossen werden.
     services_verified: AtomicBool,
+    /// Lokaler, verschlüsselter Cache für Google-Daten (ADR 0011).
+    cache: Option<crate::cache::Cache>,
+    /// Kurzlebiger Zwischenspeicher des Verbindungsstatus, damit nicht jede
+    /// Ansicht erneut im Systemschlüsselspeicher liest.
+    status_cache: Mutex<Option<ConnectionStatus>>,
 }
 
 impl AppState {
@@ -149,11 +154,15 @@ impl AppState {
             .build()
             .unwrap_or_default();
 
+        let cache = crate::cache::Cache::open(&config_dir, Arc::clone(&store));
+
         Self {
             config_path: default_config_path(&config_dir),
             meta_path: config_dir.join(LEGACY_META_FILE),
             profiles_path: config_dir.join(PROFILES_FILE),
             store,
+            cache,
+            status_cache: Mutex::new(None),
             session: Session::new(),
             http,
             tasks_base,
@@ -193,6 +202,71 @@ impl AppState {
 
     pub fn tasks_base_url(&self) -> &str {
         &self.tasks_base
+    }
+
+    fn active_profile_id(&self) -> Option<String> {
+        let file = self.load_profiles();
+        active_id(&file).map(str::to_string)
+    }
+
+    /// Liest einen Eintrag aus dem lokalen Cache des aktiven Kontos.
+    pub fn cache_get(&self, kind: &str, key: &str) -> Option<(String, u64)> {
+        let profile = self.active_profile_id()?;
+        self.cache.as_ref()?.get(&profile, kind, key)
+    }
+
+    /// Schreibt einen Eintrag in den lokalen Cache des aktiven Kontos.
+    pub fn cache_put(&self, kind: &str, key: &str, json: &str) {
+        if let Some(profile) = self.active_profile_id() {
+            if let Some(cache) = &self.cache {
+                cache.put(&profile, kind, key, json);
+            }
+        }
+    }
+
+    /// Verwirft Einträge bestimmter Arten für das aktive Konto.
+    pub fn cache_invalidate(&self, kinds: &[&str]) {
+        if let Some(profile) = self.active_profile_id() {
+            if let Some(cache) = &self.cache {
+                cache.invalidate_kinds(&profile, kinds);
+            }
+        }
+    }
+
+    fn cache_clear_profile(&self, profile: &str) {
+        if let Some(cache) = &self.cache {
+            cache.clear_profile(profile);
+        }
+    }
+
+    #[cfg(test)]
+    pub fn cache_backdate(&self, kind: &str, key: &str, secs: u64) {
+        if let Some(profile) = self.active_profile_id() {
+            if let Some(cache) = &self.cache {
+                cache.backdate(&profile, kind, key, secs);
+            }
+        }
+    }
+
+    /// Verbindungsstatus aus dem Arbeitsspeicher. Wird bei Anmeldung,
+    /// Trennen und Kontowechsel verworfen.
+    pub fn cached_status(&self) -> ConnectionStatus {
+        if let Ok(guard) = self.status_cache.lock() {
+            if let Some(status) = guard.as_ref() {
+                return status.clone();
+            }
+        }
+        let status = self.status();
+        if let Ok(mut guard) = self.status_cache.lock() {
+            *guard = Some(status.clone());
+        }
+        status
+    }
+
+    fn invalidate_status_cache(&self) {
+        if let Ok(mut guard) = self.status_cache.lock() {
+            *guard = None;
+        }
     }
 
     pub fn gmail_base(&self) -> &str {
@@ -338,6 +412,7 @@ impl AppState {
         file.active_id = Some(target_id);
         self.save_profiles(&file)?;
         self.services_verified.store(false, Ordering::Relaxed);
+        self.invalidate_status_cache();
 
         let mut status = self.status();
         status.persistent = persistent;
@@ -348,19 +423,9 @@ impl AppState {
     /// wenn weder Merker noch vollständige Verbindung vorhanden sind.
     pub fn setup_status(&self) -> SetupStatus {
         let marker = setup::read(&self.setup_marker_path());
-        let configured = self.client_config().is_ok();
-        // Ohne Client-Konfiguration ist eine Verbindung ausgeschlossen. Dann
-        // muss beim Start nicht in den Schlüsselspeicher gelesen werden.
-        let connected = configured && {
-            let file = self.load_profiles();
-            match active_profile(&file) {
-                Some(profile) => {
-                    self.store.load(&profile.id).ok().flatten().is_some()
-                        || self.session.fallback_refresh().is_some()
-                }
-                None => false,
-            }
-        };
+        let connection = self.cached_status();
+        let configured = connection.configured;
+        let connected = connection.connected;
         let completed = marker.completed_at.is_some();
         let dismissed = !completed && marker.dismissed_at.is_some();
 
@@ -452,6 +517,7 @@ impl AppState {
         self.session.clear();
         self.services_verified.store(false, Ordering::Relaxed);
         self.save_profiles(&file)?;
+        self.invalidate_status_cache();
         Ok(self.status())
     }
 
@@ -492,8 +558,10 @@ impl AppState {
         }
 
         let delete_result = self.store.delete(&active);
+        self.cache_clear_profile(&active);
         self.session.clear();
         self.services_verified.store(false, Ordering::Relaxed);
+        self.invalidate_status_cache();
 
         let mut file = self.load_profiles();
         file.profiles.retain(|profile| profile.id != active);
@@ -655,6 +723,7 @@ impl AppState {
     }
 
     fn remember_refresh(&self, key: &str, token: &str) -> bool {
+        self.invalidate_status_cache();
         if !self.store.is_available() {
             self.session.set_fallback_refresh(Some(token));
             return false;
@@ -673,6 +742,7 @@ impl AppState {
     }
 
     fn mark_reauth(&self, profile_id: &str, required: bool) {
+        self.invalidate_status_cache();
         let mut file = self.load_profiles();
         if let Some(profile) = file.profiles.iter_mut().find(|entry| entry.id == profile_id) {
             if profile.needs_reauth != required {

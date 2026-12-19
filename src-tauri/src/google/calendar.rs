@@ -1,8 +1,9 @@
 //! Kalender: alle Kalender und Termine im gewählten Zeitraum.
 
 use crate::error::{AppResult, ErrorDto};
-use crate::google::{encode_segment, get_json, valid_timestamp};
+use crate::google::{encode_segment, get_json, send_json, valid_timestamp};
 use crate::state::AppState;
+use futures::stream::{self, StreamExt};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -10,8 +11,10 @@ pub const CALENDAR_BASE: &str = "https://www.googleapis.com/calendar/v3";
 const EVENT_LIMIT: usize = 10;
 const RANGE_LIMIT: usize = 250;
 const MAX_CALENDAR_PAGES: usize = 4;
+/// Höchstens so viele Kalender werden gleichzeitig geladen.
+const CALENDAR_CONCURRENCY: usize = 4;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CalendarInfo {
     pub id: String,
@@ -23,7 +26,7 @@ pub struct CalendarInfo {
     pub selected: Option<bool>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CalendarEventItem {
     pub id: String,
@@ -36,6 +39,23 @@ pub struct CalendarEventItem {
     pub calendar_id: String,
     pub calendar_title: String,
     pub color: Option<String>,
+    #[serde(default)]
+    pub event_type: Option<String>,
+}
+
+/// Eingabe für einen neuen Termin. `start`/`end` sind bei ganztägigen Terminen
+/// Datumswerte (YYYY-MM-DD, Ende exklusiv) und sonst RFC-3339-Zeitstempel.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NewCalendarEvent {
+    pub title: String,
+    pub start: String,
+    pub end: String,
+    pub all_day: bool,
+    #[serde(default)]
+    pub location: Option<String>,
+    #[serde(default)]
+    pub description: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -84,6 +104,8 @@ struct CalendarEvent {
     end: EventTime,
     #[serde(default)]
     location: Option<String>,
+    #[serde(default, rename = "eventType")]
+    event_type: Option<String>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -156,54 +178,80 @@ pub async fn range(
         return Err(ErrorDto::new("calendar_range_invalid"));
     }
 
-    let calendars = calendars(state).await.unwrap_or_default();
-    let mut events_out = Vec::new();
-
+    let mut ids: Vec<String> = Vec::with_capacity(calendar_ids.len());
     for calendar_id in calendar_ids {
         let trimmed = calendar_id.trim();
         if trimmed.is_empty() || trimmed.len() > 300 || trimmed.chars().any(char::is_control) {
             return Err(ErrorDto::new("calendar_range_invalid"));
         }
-        let info = calendars.iter().find(|entry| entry.id == trimmed);
-        let title = info.map(|entry| entry.summary.clone()).unwrap_or_default();
-        let color = info.and_then(|entry| entry.background_color.clone());
-
-        let mut page_token: Option<String> = None;
-        for _ in 0..MAX_CALENDAR_PAGES {
-            let query = {
-                let mut serializer = url::form_urlencoded::Serializer::new(String::new());
-                serializer.append_pair("maxResults", &RANGE_LIMIT.to_string());
-                serializer.append_pair("singleEvents", "true");
-                serializer.append_pair("orderBy", "startTime");
-                serializer.append_pair("timeMin", time_min);
-                serializer.append_pair("timeMax", time_max);
-                serializer.append_pair(
-                    "fields",
-                    "nextPageToken,items(id,summary,description,start,end,location,status)",
-                );
-                if let Some(token) = &page_token {
-                    serializer.append_pair("pageToken", token);
-                }
-                serializer.finish()
-            };
-            let url = format!(
-                "{}/calendars/{}/events?{query}",
-                state.calendar_base(),
-                encode_segment(trimmed)
-            );
-            let page: CalendarList = get_json(state, &url).await?;
-            events_out.extend(
-                page.items
-                    .into_iter()
-                    .map(|event| map_event(event, trimmed, &title, color.clone())),
-            );
-            match page.next_page_token {
-                Some(token) if !token.is_empty() => page_token = Some(token),
-                _ => break,
-            }
-        }
+        ids.push(trimmed.to_string());
     }
 
+    // Die Kalenderliste kommt aus dem lokalen Cache oder wird einmal geladen.
+    let cached_calendars: Vec<CalendarInfo> = state
+        .cache_get("calendars", "default")
+        .and_then(|(json, _)| serde_json::from_str(&json).ok())
+        .unwrap_or_default();
+    let calendars_info = if cached_calendars.is_empty() {
+        calendars(state).await.unwrap_or_default()
+    } else {
+        cached_calendars
+    };
+
+    let results: Vec<AppResult<Vec<CalendarEventItem>>> = stream::iter(ids.into_iter())
+        .map(|trimmed| {
+            let calendars_info = &calendars_info;
+            async move {
+                let info = calendars_info.iter().find(|entry| entry.id == trimmed);
+                let title = info.map(|entry| entry.summary.clone()).unwrap_or_default();
+                let color = info.and_then(|entry| entry.background_color.clone());
+                let mut events_out = Vec::new();
+
+                let mut page_token: Option<String> = None;
+                for _ in 0..MAX_CALENDAR_PAGES {
+                    let query = {
+                        let mut serializer = url::form_urlencoded::Serializer::new(String::new());
+                        serializer.append_pair("maxResults", &RANGE_LIMIT.to_string());
+                        serializer.append_pair("singleEvents", "true");
+                        serializer.append_pair("orderBy", "startTime");
+                        serializer.append_pair("timeMin", time_min);
+                        serializer.append_pair("timeMax", time_max);
+                        serializer.append_pair(
+                            "fields",
+                            "nextPageToken,items(id,summary,description,start,end,location,status,eventType)",
+                        );
+                        if let Some(token) = &page_token {
+                            serializer.append_pair("pageToken", token);
+                        }
+                        serializer.finish()
+                    };
+                    let url = format!(
+                        "{}/calendars/{}/events?{query}",
+                        state.calendar_base(),
+                        encode_segment(&trimmed)
+                    );
+                    let page: CalendarList = get_json(state, &url).await?;
+                    events_out.extend(
+                        page.items
+                            .into_iter()
+                            .map(|event| map_event(event, &trimmed, &title, color.clone())),
+                    );
+                    match page.next_page_token {
+                        Some(token) if !token.is_empty() => page_token = Some(token),
+                        _ => break,
+                    }
+                }
+                Ok(events_out)
+            }
+        })
+        .buffer_unordered(CALENDAR_CONCURRENCY)
+        .collect()
+        .await;
+
+    let mut events_out = Vec::new();
+    for result in results {
+        events_out.extend(result?);
+    }
     events_out.sort_by(|left, right| left.start.cmp(&right.start));
     Ok(events_out)
 }
@@ -230,7 +278,99 @@ fn map_event(
         calendar_id: calendar_id.to_string(),
         calendar_title: calendar_title.to_string(),
         color,
+        event_type: event.event_type,
     }
+}
+
+fn valid_date(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    bytes.len() == 10
+        && bytes[4] == b'-'
+        && bytes[7] == b'-'
+        && bytes
+            .iter()
+            .enumerate()
+            .all(|(index, byte)| index == 4 || index == 7 || byte.is_ascii_digit())
+}
+
+/// Legt einen Termin im gewählten Kalender an und gibt ihn zurück.
+pub async fn create(
+    state: &AppState,
+    calendar_id: &str,
+    input: NewCalendarEvent,
+) -> AppResult<CalendarEventItem> {
+    let calendar_id = calendar_id.trim();
+    if calendar_id.is_empty()
+        || calendar_id.len() > 300
+        || calendar_id.chars().any(char::is_control)
+    {
+        return Err(ErrorDto::new("calendar_event_invalid"));
+    }
+    let title = input.title.trim().to_string();
+    if title.is_empty() || title.len() > 500 || title.chars().any(char::is_control) {
+        return Err(ErrorDto::new("calendar_event_invalid"));
+    }
+    let description = input.description.unwrap_or_default().trim().to_string();
+    if description.len() > 8192 {
+        return Err(ErrorDto::new("calendar_event_invalid"));
+    }
+    let location = input.location.unwrap_or_default().trim().to_string();
+    if location.len() > 500 {
+        return Err(ErrorDto::new("calendar_event_invalid"));
+    }
+    let start = input.start.trim().to_string();
+    let end = input.end.trim().to_string();
+    let (start_value, end_value) = if input.all_day {
+        if !valid_date(&start) || !valid_date(&end) || end <= start {
+            return Err(ErrorDto::new("calendar_event_invalid"));
+        }
+        (
+            serde_json::json!({ "date": start }),
+            serde_json::json!({ "date": end }),
+        )
+    } else {
+        if !valid_timestamp(&start) || !valid_timestamp(&end) || start == end {
+            return Err(ErrorDto::new("calendar_event_invalid"));
+        }
+        if start.ends_with('Z') && end.ends_with('Z') && end <= start {
+            return Err(ErrorDto::new("calendar_event_invalid"));
+        }
+        (
+            serde_json::json!({ "dateTime": start }),
+            serde_json::json!({ "dateTime": end }),
+        )
+    };
+
+    let mut body = serde_json::json!({
+        "summary": title,
+        "start": start_value,
+        "end": end_value,
+    });
+    if let Some(object) = body.as_object_mut() {
+        if !description.is_empty() {
+            object.insert("description".to_string(), serde_json::json!(description));
+        }
+        if !location.is_empty() {
+            object.insert("location".to_string(), serde_json::json!(location));
+        }
+    }
+
+    let url = format!(
+        "{}/calendars/{}/events",
+        state.calendar_base(),
+        encode_segment(calendar_id)
+    );
+    let created: CalendarEvent = send_json(state, reqwest::Method::POST, &url, body).await?;
+
+    let cached_calendars: Vec<CalendarInfo> = state
+        .cache_get("calendars", "default")
+        .and_then(|(json, _)| serde_json::from_str(&json).ok())
+        .unwrap_or_default();
+    let info = cached_calendars.iter().find(|entry| entry.id == calendar_id);
+    let calendar_title = info.map(|entry| entry.summary.clone()).unwrap_or_default();
+    let color = info.and_then(|entry| entry.background_color.clone());
+
+    Ok(map_event(created, calendar_id, &calendar_title, color))
 }
 
 /// RFC-3339 in UTC ohne zusätzliche Datumsbibliothek.
@@ -438,6 +578,136 @@ mod tests {
         assert!(request.path.starts_with(
             "/calendar/calendars/team%40group.calendar.google.com/events?"
         ));
+
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn create_rejects_invalid_input_before_network() {
+        use crate::secrets::MemoryStore;
+        use std::sync::Arc;
+        use std::time::Duration;
+        use tauri::async_runtime::block_on;
+
+        let dir = std::env::temp_dir().join(format!(
+            "gotama-calendar-invalid-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let state = AppState::with_options(
+            dir.clone(),
+            Arc::new(MemoryStore::available()),
+            "http://127.0.0.1:1/tasks".to_string(),
+            Duration::from_secs(1),
+        );
+        let base = NewCalendarEvent {
+            title: "Termin".to_string(),
+            start: "2026-12-18".to_string(),
+            end: "2026-12-19".to_string(),
+            all_day: true,
+            location: None,
+            description: None,
+        };
+        let empty_title = NewCalendarEvent {
+            title: "   ".to_string(),
+            ..base.clone()
+        };
+        assert!(block_on(create(&state, "primary", empty_title)).is_err());
+        let bad_range = NewCalendarEvent {
+            end: "2026-12-18".to_string(),
+            ..base.clone()
+        };
+        assert!(block_on(create(&state, "primary", bad_range)).is_err());
+        let bad_time = NewCalendarEvent {
+            all_day: false,
+            start: "2026-12-18T10:00:00Z".to_string(),
+            end: "2026-12-18T09:00:00Z".to_string(),
+            ..base.clone()
+        };
+        assert!(block_on(create(&state, "primary", bad_time)).is_err());
+        assert!(block_on(create(&state, " ", base)).is_err());
+
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn create_posts_event_and_returns_it() {
+        use crate::oauth::client_config::ClientConfig;
+        use crate::secrets::{MemoryStore, TokenStore, ACCOUNT_KEY};
+        use crate::test_support::{MockResponse, MockServer};
+        use std::sync::Arc;
+        use std::time::Duration;
+        use tauri::async_runtime::block_on;
+
+        let server = MockServer::start(vec![
+            MockResponse::json(200, r#"{"access_token":"a","expires_in":3599,"token_type":"Bearer"}"#),
+            MockResponse::json(
+                200,
+                r#"{"id":"new-1","summary":"Urlaub","start":{"date":"2026-12-21"},"end":{"date":"2026-12-24"},"location":"Alpen"}"#,
+            ),
+        ]);
+        let dir = std::env::temp_dir().join(format!(
+            "gotama-calendar-create-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let store = Arc::new(MemoryStore::available());
+        store.store(ACCOUNT_KEY, "refresh-1").unwrap();
+        let state = AppState::with_options(
+            dir.clone(),
+            store,
+            format!("{}/tasks", server.base_url()),
+            Duration::from_secs(5),
+        )
+        .with_google_bases(&server.base_url());
+        ClientConfig {
+            client_id: "1-test.apps.googleusercontent.com".to_string(),
+            client_secret: None,
+            project_id: None,
+            auth_uri: "https://accounts.google.com/o/oauth2/v2/auth".to_string(),
+            token_uri: format!("{}/token", server.base_url()),
+        }
+        .store(state.config_path())
+        .unwrap();
+
+        let created = block_on(create(
+            &state,
+            "team@group.calendar.google.com",
+            NewCalendarEvent {
+                title: " Urlaub ".to_string(),
+                start: "2026-12-21".to_string(),
+                end: "2026-12-24".to_string(),
+                all_day: true,
+                location: Some("Alpen".to_string()),
+                description: None,
+            },
+        ))
+        .unwrap();
+
+        assert_eq!(created.id, "new-1");
+        assert_eq!(created.title, "Urlaub");
+        assert!(created.all_day);
+        assert_eq!(created.end.as_deref(), Some("2026-12-24"));
+        let request = server.requests().last().cloned().unwrap();
+        assert_eq!(request.method, "POST");
+        assert_eq!(
+            request.path,
+            "/calendar/calendars/team%40group.calendar.google.com/events"
+        );
+        let body: serde_json::Value = serde_json::from_str(&request.body).unwrap();
+        assert_eq!(body["summary"], "Urlaub");
+        assert_eq!(body["start"]["date"], "2026-12-21");
+        assert_eq!(body["end"]["date"], "2026-12-24");
+        assert_eq!(body["location"], "Alpen");
+        assert!(body.get("description").is_none());
 
         std::fs::remove_dir_all(dir).ok();
     }

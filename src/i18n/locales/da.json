@@ -28,6 +28,23 @@
     "modified": "Ændret {{date}}",
     "back": "Tilbage"
   },
+  "updates": {
+    "available": "Ny version {{version}} tilgængelig",
+    "now": "Opdater nu",
+    "later": "Senere",
+    "check": "Søg efter opdateringer",
+    "checking": "Søger efter opdateringer …",
+    "upToDate": "Gotama er opdateret",
+    "failed": "Opdateringskontrol er ikke mulig lige nu",
+    "installing": "Opdateringen installeres, Gotama genstarter …",
+    "hintWindows": "Gotama henter opdateringen i baggrunden og genstarter derefter.",
+    "hintMac": "Hent den nye version og installer den manuelt.",
+    "hintLinux": "Opdater via dit appcenter eller med »sudo apt upgrade«.",
+    "hintAndroid": "Hent den nye version og installer den.",
+    "autoNote": "Opdateringen installeres automatisk, når du ikke skriver. Konti og indstillinger bevares.",
+    "installFailed": "Opdateringen mislykkedes. Gotama kører videre på den gamle version.",
+    "settingsText": "Gotama kontrollerer jævnligt, om en ny version er tilgængelig."
+  },
   "nav": {
     "search": {
       "label": "Søg",
@@ -206,7 +223,9 @@
     "doc_too_long": "Dokumentet er for langt til at redigere.",
     "download_failed": "Filen kunne ikke gemmes.",
     "doc_title_required": "Dokumentet skal have en titel.",
-    "doc_title_too_long": "Titlen er for lang."
+    "doc_title_too_long": "Titlen er for lang.",
+    "doc_invalid": "Dokumentændringen er ugyldig.",
+    "calendar_event_invalid": "Begivenhedsdata er ugyldige."
   },
   "search": {
     "eyebrow": "Søg i alt",
@@ -287,6 +306,29 @@
       "calendar": "Kalender",
       "location": "Sted",
       "description": "Beskrivelse"
+    },
+    "emptyDay": {
+      "title": "Ingen begivenheder denne dag",
+      "text": "Der er ingen begivenheder for den valgte dag."
+    },
+    "create": {
+      "button": "Opret begivenhed",
+      "title": "Ny begivenhed",
+      "eventTitle": "Titel",
+      "titlePlaceholder": "Begivenhedens titel",
+      "allDay": "Hele dagen",
+      "startDate": "Startdato",
+      "startTime": "Starttid",
+      "endDate": "Slutdato",
+      "endTime": "Sluttid",
+      "calendar": "Kalender",
+      "location": "Sted",
+      "description": "Beskrivelse",
+      "save": "Gem",
+      "saving": "Gemmer …",
+      "titleRequired": "Indtast en titel.",
+      "rangeInvalid": "Slutningen skal være efter starten.",
+      "failed": "Begivenheden kunne ikke oprettes."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Søgeområde",
     "searchInFolder": "I mappen",
-    "searchEverywhere": "Overalt"
+    "searchEverywhere": "Overalt",
+    "foldersToggle": "Skift mappe (aktuelt: {{folder}})",
+    "bulk": {
+      "selectAll": "Vælg alle",
+      "selectOne": "Vælg meddelelse »{{subject}}«",
+      "selected": "{{count}} valgt",
+      "actions": "Massehandlinger",
+      "done": "Valget er opdateret.",
+      "failed": "Handlingen mislykkedes.",
+      "clear": "Ryd valg"
+    }
   },
   "drive": {
     "eyebrow": "Google Drev",
@@ -431,9 +483,36 @@
     "save": "Gem",
     "saving": "Gemmer …",
     "saveFailed": "Dokumentet kunne ikke gemmes.",
+    "editor": {
+      "hint": "Markér tekst for at formatere den. Formatering, links, lister, overskrifter og billeder bevares ved gemning.",
+      "toolbar": "Formatering",
+      "bold": "Fed",
+      "italic": "Kursiv",
+      "underline": "Understreget",
+      "strike": "Gennemstreget",
+      "paragraph": "Afsnit",
+      "heading": "Overskrift {{level}}",
+      "bulletList": "Punktliste",
+      "orderedList": "Nummereret liste",
+      "alignLeft": "Venstrestil",
+      "alignCenter": "Centrer",
+      "alignRight": "Højrestil",
+      "alignLeftShort": "Venstre",
+      "alignCenterShort": "Midt",
+      "alignRightShort": "Højre",
+      "link": "Link",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Anvend link",
+      "linkRemove": "Fjern link",
+      "linkInvalid": "Indtast en adresse, der begynder med https://, http:// eller mailto:.",
+      "image": "Billede",
+      "imagePlaceholder": "https://… (offentlig billedadresse)",
+      "imageApply": "Indsæt billede",
+      "imageInvalid": "Indtast en offentlig billedadresse, der begynder med https:// eller http://.",
+      "imageHint": "Billedet hentes fra internettet. Adressen skal være offentligt tilgængelig."
+    },
     "editableHint": "Læs og rediger",
     "readOnlyHint": "Kun læsning",
-    "editNote": "Rediger teksten som enkle afsnit. Formatering som fed tekst eller lister fjernes, når du gemmer.",
     "complex": "Dokumentet indeholder tabeller eller indlejrede objekter. Det kan kun læses her.",
     "emptyDocument": {
       "title": "Tomt dokument",
@@ -512,6 +591,8 @@
     "due": "Forfalder {{date}}",
     "noDue": "Uden forfaldsdato",
     "done": "Klaret",
+    "showMore": "Vis mere",
+    "showLess": "Vis mindre",
     "deleteDialog": {
       "title": "Slet opgave?",
       "text": "»{{title}}« fjernes permanent fra »{{list}}«.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Kalender, Google Huskeliste, Google Drev og Google Docs",
       "dataPath": "Datarute",
       "dataPathValue": "Direkte til Google",
-      "note": "Appen bruger skriverettigheder til Gmail, Google Kalender, Google Huskeliste, Google Docs og valgte filer i Google Drev. Appen sender ingen data til egne servere. Alle kald går direkte til Google. Google-tjenesternes mærker angiver kun den pågældende tjeneste. Selvstændigt produkt, ikke et officielt Google-produkt."
+      "note": "Appen bruger skriverettigheder til Gmail, Google Kalender, Google Huskeliste, Google Docs og valgte filer i Google Drev. Appen sender ingen data til egne servere. Alle kald går direkte til Google. Google-tjenesternes mærker angiver kun den pågældende tjeneste. Selvstændigt produkt, ikke et officielt Google-produkt.",
+      "cacheNote": "Ved første start opretter Gotama automatisk en lokal, krypteret database på denne enhed til cachen. Den ligger kun på denne enhed, forbindes ikke til nogen server fra os og ryddes, når du afbryder en profil."
     },
     "disconnectDialog": {
       "title": "Afbryd profil?",

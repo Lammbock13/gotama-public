@@ -28,6 +28,23 @@
     "modified": "Ändrad {{date}}",
     "back": "Tillbaka"
   },
+  "updates": {
+    "available": "Ny version {{version}} tillgänglig",
+    "now": "Uppdatera nu",
+    "later": "Senare",
+    "check": "Sök efter uppdateringar",
+    "checking": "Söker efter uppdateringar …",
+    "upToDate": "Gotama är uppdaterad",
+    "failed": "Det går inte att söka efter uppdateringar just nu",
+    "installing": "Uppdateringen installeras, Gotama startar om …",
+    "hintWindows": "Gotama hämtar uppdateringen i bakgrunden och startar om efteråt.",
+    "hintMac": "Hämta den nya versionen och installera den manuellt.",
+    "hintLinux": "Uppdatera via appcentret eller med ”sudo apt upgrade”.",
+    "hintAndroid": "Hämta den nya versionen och installera den.",
+    "autoNote": "Uppdateringen installeras automatiskt när du inte skriver. Konton och inställningar sparas.",
+    "installFailed": "Uppdateringen misslyckades. Gotama fortsätter med den gamla versionen.",
+    "settingsText": "Gotama kontrollerar regelbundet om en ny version finns tillgänglig."
+  },
   "nav": {
     "search": {
       "label": "Sök",
@@ -206,7 +223,9 @@
     "doc_too_long": "Dokumentet är för långt för att redigeras.",
     "download_failed": "Filen kunde inte sparas.",
     "doc_title_required": "Dokumentet behöver en titel.",
-    "doc_title_too_long": "Titeln är för lång."
+    "doc_title_too_long": "Titeln är för lång.",
+    "doc_invalid": "Dokumentändringen är ogiltig.",
+    "calendar_event_invalid": "Händelsedata är ogiltiga."
   },
   "search": {
     "eyebrow": "Sök i allt",
@@ -287,6 +306,29 @@
       "calendar": "Kalender",
       "location": "Plats",
       "description": "Beskrivning"
+    },
+    "emptyDay": {
+      "title": "Inga händelser denna dag",
+      "text": "Det finns inga händelser för den valda dagen."
+    },
+    "create": {
+      "button": "Skapa händelse",
+      "title": "Ny händelse",
+      "eventTitle": "Titel",
+      "titlePlaceholder": "Händelsens titel",
+      "allDay": "Hela dagen",
+      "startDate": "Startdatum",
+      "startTime": "Starttid",
+      "endDate": "Slutdatum",
+      "endTime": "Sluttid",
+      "calendar": "Kalender",
+      "location": "Plats",
+      "description": "Beskrivning",
+      "save": "Spara",
+      "saving": "Sparar …",
+      "titleRequired": "Ange en titel.",
+      "rangeInvalid": "Slutet måste vara efter starten.",
+      "failed": "Händelsen kunde inte skapas."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Sökintervall",
     "searchInFolder": "I mappen",
-    "searchEverywhere": "Överallt"
+    "searchEverywhere": "Överallt",
+    "foldersToggle": "Byt mapp (aktuell: {{folder}})",
+    "bulk": {
+      "selectAll": "Välj alla",
+      "selectOne": "Välj meddelande ”{{subject}}”",
+      "selected": "{{count}} valda",
+      "actions": "Massåtgärder",
+      "done": "Urvalet uppdaterades.",
+      "failed": "Åtgärden misslyckades.",
+      "clear": "Rensa urval"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Spara",
     "saving": "Sparar …",
     "saveFailed": "Dokumentet kunde inte sparas.",
+    "editor": {
+      "hint": "Markera text för att formatera den. Formatering, länkar, listor, rubriker och bilder sparas.",
+      "toolbar": "Formatering",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "underline": "Understruken",
+      "strike": "Genomstruken",
+      "paragraph": "Stycke",
+      "heading": "Rubrik {{level}}",
+      "bulletList": "Punktlista",
+      "orderedList": "Numrerad lista",
+      "alignLeft": "Vänsterjustera",
+      "alignCenter": "Centrera",
+      "alignRight": "Högerjustera",
+      "alignLeftShort": "Vänster",
+      "alignCenterShort": "Mitten",
+      "alignRightShort": "Höger",
+      "link": "Länk",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Använd länk",
+      "linkRemove": "Ta bort länk",
+      "linkInvalid": "Ange en adress som börjar med https://, http:// eller mailto:.",
+      "image": "Bild",
+      "imagePlaceholder": "https://… (offentlig bildadress)",
+      "imageApply": "Infoga bild",
+      "imageInvalid": "Ange en offentlig bildadress som börjar med https:// eller http://.",
+      "imageHint": "Bilden hämtas från internet. Adressen måste vara offentligt åtkomlig."
+    },
     "editableHint": "Läs och redigera",
     "readOnlyHint": "Endast läsning",
-    "editNote": "Redigera texten som enkla stycken. Formatering som fetstil eller listor tas bort när du sparar.",
     "complex": "Dokumentet innehåller tabeller eller inbäddade objekt. Det kan bara läsas här.",
     "emptyDocument": {
       "title": "Tomt dokument",
@@ -512,6 +591,8 @@
     "due": "Förfaller {{date}}",
     "noDue": "Inget förfallodatum",
     "done": "Klar",
+    "showMore": "Visa mer",
+    "showLess": "Visa mindre",
     "deleteDialog": {
       "title": "Ta bort uppgift?",
       "text": "”{{title}}” tas bort permanent från ”{{list}}”.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Kalender, Google Tasks, Google Drive och Google Dokument",
       "dataPath": "Dataväg",
       "dataPathValue": "Direkt till Google",
-      "note": "Appen använder skrivbehörigheter för Gmail, Google Kalender, Google Tasks, Google Dokument och valda filer i Google Drive. Appen skickar inga data till egna servrar. Alla anrop går direkt till Google. Google-tjänsternas märken anger endast respektive tjänst. Fristående produkt, ingen officiell Google-produkt."
+      "note": "Appen använder skrivbehörigheter för Gmail, Google Kalender, Google Tasks, Google Dokument och valda filer i Google Drive. Appen skickar inga data till egna servrar. Alla anrop går direkt till Google. Google-tjänsternas märken anger endast respektive tjänst. Fristående produkt, ingen officiell Google-produkt.",
+      "cacheNote": "Vid första starten skapar Gotama automatiskt en lokal, krypterad databas på den här enheten för cachen. Den finns bara på den här enheten, ansluts inte till någon server från oss och töms när du kopplar från en profil."
     },
     "disconnectDialog": {
       "title": "Koppla från profilen?",

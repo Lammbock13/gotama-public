@@ -7,6 +7,7 @@ import {
   AlertIcon,
   ArrowRightIcon,
   ChevronLeftIcon,
+  ChevronRightIcon,
   FolderIcon,
   InboxIcon,
   MailIcon,
@@ -19,12 +20,16 @@ import {
 import { Panel } from "../components/Panel";
 import { currentLocale } from "../i18n";
 import {
+  batchModifyMail,
+  batchTrashMail,
+  batchUntrashMail,
   DesktopError,
   getMail,
   getMailAttachment,
   isDesktop,
   listMail,
   modifyMail,
+  prefetchMailDetails,
   sendMail,
   trashMail,
   untrashMail,
@@ -150,6 +155,11 @@ export function MailPage() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [foldersOpen, setFoldersOpen] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkError, setBulkError] = useState<unknown | null>(null);
+  const selectAllRef = useRef<HTMLInputElement>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<GmailDetail | null>(null);
@@ -195,29 +205,52 @@ export function MailPage() {
   }, [ready, desktop, connected]);
 
   const loadMessages = useCallback(
-    async (reset: boolean, pageToken?: string | null) => {
+    async (reset: boolean, pageToken?: string | null, refresh = false) => {
       if (!desktop || !connected) return;
       const seq = ++loadSeq.current;
       if (reset) {
         setPhase("loading");
         setError(null);
-        setMessages([]);
         setNextToken(null);
+        setBulkError(null);
+        if (pageToken == null) setSelectedIds(new Set());
+        if (refresh) setMessages([]);
       } else {
         setLoadingMore(true);
       }
 
+      const request = {
+        folder: searchAll && debouncedQuery ? "all" : folder,
+        unreadOnly,
+        query: debouncedQuery,
+        pageToken: pageToken ?? null,
+      };
+
       try {
-        const result = await listMail({
-          folder: searchAll && debouncedQuery ? "all" : folder,
-          unreadOnly,
-          query: debouncedQuery,
-          pageToken: pageToken ?? null,
-        });
+        const result = await listMail({ ...request, refresh });
         if (seq !== loadSeq.current) return;
-        setMessages((current) => (reset ? result.messages : [...current, ...result.messages]));
-        setNextToken(result.nextPageToken);
+        setMessages((current) =>
+          reset ? result.data.messages : [...current, ...result.data.messages],
+        );
+        setNextToken(result.data.nextPageToken);
         setPhase("ready");
+
+        if (reset && pageToken == null) {
+          prefetchMailDetails(result.data.messages.slice(0, 12).map((entry) => entry.id));
+        }
+        // Alte lokale Daten sofort zeigen und im Hintergrund frisch holen.
+        if (reset && pageToken == null && !refresh && result.fromCache && result.stale) {
+          void listMail({ ...request, refresh: true })
+            .then((fresh) => {
+              if (seq !== loadSeq.current) return;
+              setMessages(fresh.data.messages);
+              setNextToken(fresh.data.nextPageToken);
+              prefetchMailDetails(fresh.data.messages.slice(0, 12).map((entry) => entry.id));
+            })
+            .catch(() => {
+              // Lokale Daten bleiben stehen, wenn die Aktualisierung scheitert.
+            });
+        }
       } catch (caught) {
         if (seq !== loadSeq.current) return;
         const failure = caught as DesktopError;
@@ -248,6 +281,7 @@ export function MailPage() {
   };
 
   const selectFolder = (next: FolderKey) => {
+    setFoldersOpen(false);
     if (next === folder) return;
     closeDetail();
     setSearchAll(false);
@@ -261,29 +295,51 @@ export function MailPage() {
       setDetailError(null);
       setActionsOpen(false);
       setDetailLoading(true);
-      try {
-        const loaded = await getMail(id);
+
+      const applyDetail = (loaded: GmailDetail) => {
         setDetail(loaded);
         if (loaded.unread) {
-          try {
-            await modifyMail(loaded.id, [], ["UNREAD"]);
-            setDetail({ ...loaded, unread: false });
-            setMessages((current) =>
-              current.map((item) => (item.id === loaded.id ? { ...item, unread: false } : item)),
-            );
-          } catch {
-            // Das Lesen bleibt möglich, auch wenn das Markieren fehlschlägt.
-          }
+          void modifyMail(loaded.id, [], ["UNREAD"])
+            .then(() => {
+              setDetail((current) =>
+                current && current.id === loaded.id ? { ...current, unread: false } : current,
+              );
+              setMessages((current) =>
+                current.map((item) =>
+                  item.id === loaded.id ? { ...item, unread: false } : item,
+                ),
+              );
+            })
+            .catch(() => {
+              // Das Lesen bleibt möglich, auch wenn das Markieren fehlschlägt.
+            });
+        }
+      };
+
+      try {
+        const result = await getMail(id, false);
+        setDetailLoading(false);
+        applyDetail(result.data);
+        // Veralteter lokaler Inhalt: sofort anzeigen, dann still nachladen.
+        if (result.fromCache && result.stale) {
+          void getMail(id, true)
+            .then((fresh) => {
+              setDetail((current) =>
+                current && current.id === fresh.data.id ? fresh.data : current,
+              );
+            })
+            .catch(() => {
+              // Der lokale Inhalt bleibt stehen.
+            });
         }
       } catch (caught) {
+        setDetailLoading(false);
         const failure = caught as DesktopError;
         if (failure.code === "not_connected" || failure.code === "needs_reauth") {
           setPhase("disconnected");
         } else {
           setDetailError(caught);
         }
-      } finally {
-        setDetailLoading(false);
       }
     },
     [],
@@ -319,6 +375,50 @@ export function MailPage() {
         item.id === detail.id ? { ...item, unread: !detail.unread } : item,
       ),
     );
+  };
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleSelectAll = () => {
+    setSelectedIds((current) => {
+      const allSelected =
+        messages.length > 0 && messages.every((message) => current.has(message.id));
+      if (allSelected) return new Set();
+      return new Set(messages.map((message) => message.id));
+    });
+  };
+
+  const runBulk = async (action: (ids: string[]) => Promise<unknown>) => {
+    const ids = messages
+      .filter((message) => selectedIds.has(message.id))
+      .map((message) => message.id);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    setBulkError(null);
+    setNotice(null);
+    try {
+      await action(ids);
+      setSelectedIds(new Set());
+      setNotice(t("mail.bulk.done"));
+      window.setTimeout(() => setNotice(null), 4000);
+      await loadMessages(true, null, true);
+    } catch (caught) {
+      const failure = caught as DesktopError;
+      if (failure.code === "not_connected" || failure.code === "needs_reauth") {
+        setPhase("disconnected");
+      } else {
+        setBulkError(caught);
+      }
+    } finally {
+      setBulkBusy(false);
+    }
   };
 
   const openComposer = (mode: ComposerMode) => {
@@ -511,6 +611,70 @@ export function MailPage() {
     ? detailActions.filter((action) => action.mobilePrimary)
     : detailActions;
 
+  const selectedCount = selectedIds.size;
+  const allSelected =
+    messages.length > 0 && messages.every((message) => selectedIds.has(message.id));
+  const someSelected = selectedCount > 0 && !allSelected;
+
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = someSelected;
+  }, [someSelected]);
+
+  const bulkActions: { key: string; label: string; onClick: (ids: string[]) => Promise<unknown> }[] = [];
+  if (folder === "trash") {
+    bulkActions.push({
+      key: "restore",
+      label: t("mail.actions.restore"),
+      onClick: (ids) => batchUntrashMail(ids),
+    });
+  } else {
+    bulkActions.push({
+      key: "read",
+      label: t("mail.actions.markRead"),
+      onClick: (ids) => batchModifyMail(ids, [], ["UNREAD"]),
+    });
+    bulkActions.push({
+      key: "unread",
+      label: t("mail.actions.markUnread"),
+      onClick: (ids) => batchModifyMail(ids, ["UNREAD"], []),
+    });
+  }
+  if (folder === "spam") {
+    bulkActions.push({
+      key: "notSpam",
+      label: t("mail.actions.notSpam"),
+      onClick: (ids) => batchModifyMail(ids, ["INBOX"], ["SPAM"]),
+    });
+  }
+  if (folder === "inbox" || folder === "all") {
+    bulkActions.push({
+      key: "archive",
+      label: t("mail.actions.archive"),
+      onClick: (ids) => batchModifyMail(ids, [], ["INBOX"]),
+    });
+  }
+  if (folder === "archive") {
+    bulkActions.push({
+      key: "moveInbox",
+      label: t("mail.actions.moveInbox"),
+      onClick: (ids) => batchModifyMail(ids, ["INBOX"], []),
+    });
+  }
+  if (folder !== "spam" && folder !== "trash") {
+    bulkActions.push({
+      key: "spam",
+      label: t("mail.actions.spam"),
+      onClick: (ids) => batchModifyMail(ids, ["SPAM"], ["INBOX"]),
+    });
+  }
+  if (folder !== "trash") {
+    bulkActions.push({
+      key: "trash",
+      label: t("mail.actions.trash"),
+      onClick: (ids) => batchTrashMail(ids),
+    });
+  }
+
   return (
     <>
       <div className={mobile && detailOpen ? "mail-layout mail-layout--detail" : "mail-layout"}>
@@ -518,7 +682,22 @@ export function MailPage() {
           <div className="mail-folders__head">
             <span className="panel__title">{t("mail.foldersTitle")}</span>
           </div>
-          <ul className="folder-list">
+          <button
+            type="button"
+            className="folder-toggle"
+            aria-expanded={foldersOpen}
+            aria-controls="mail-folder-list"
+            aria-label={t("mail.foldersToggle", { folder: folderLabel(folder) })}
+            onClick={() => setFoldersOpen((open) => !open)}
+          >
+            <FolderIcon size={16} />
+            <span className="folder-toggle__label">{folderLabel(folder)}</span>
+            <ChevronRightIcon size={16} className="folder-toggle__chevron" />
+          </button>
+          <ul
+            id="mail-folder-list"
+            className={foldersOpen ? "folder-list folder-list--open" : "folder-list"}
+          >
             {FOLDERS.map((entry) => {
               const Icon = entry.icon;
               const active = entry.key === folder;
@@ -608,7 +787,7 @@ export function MailPage() {
             <button
               className="btn btn--ghost btn--icon"
               type="button"
-              onClick={() => void loadMessages(true)}
+              onClick={() => void loadMessages(true, null, true)}
               disabled={phase === "loading" || !connected}
               aria-label={t("common.refresh")}
               title={t("common.refresh")}
@@ -621,6 +800,59 @@ export function MailPage() {
             <p className="mail-notice" role="status">
               {notice}
             </p>
+          ) : null}
+
+          {phase === "ready" && messages.length > 0 ? (
+            <div className="mail-bulk" role="group" aria-label={t("mail.bulk.actions")}>
+              <div className="mail-bulk__row">
+                <label className="mail-bulk__all">
+                  <input
+                    ref={selectAllRef}
+                    type="checkbox"
+                    className="mail-check"
+                    checked={allSelected}
+                    onChange={toggleSelectAll}
+                    disabled={bulkBusy}
+                  />
+                  <span>{t("mail.bulk.selectAll")}</span>
+                </label>
+                {selectedCount > 0 ? (
+                  <span className="mail-bulk__count">
+                    {t("mail.bulk.selected", { count: selectedCount })}
+                  </span>
+                ) : null}
+                {selectedCount > 0 ? (
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => setSelectedIds(new Set())}
+                    disabled={bulkBusy}
+                  >
+                    {t("mail.bulk.clear")}
+                  </button>
+                ) : null}
+              </div>
+              {selectedCount > 0 ? (
+                <div className="mail-bulk__actions">
+                  {bulkActions.map((action) => (
+                    <button
+                      key={action.key}
+                      type="button"
+                      className="btn btn--secondary btn--sm"
+                      disabled={bulkBusy}
+                      onClick={() => void runBulk(action.onClick)}
+                    >
+                      {action.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              {bulkError ? (
+                <p className="mail-bulk__error" role="alert">
+                  {errorText(bulkError, t, "mail.bulk.failed")}
+                </p>
+              ) : null}
+            </div>
           ) : null}
 
           {phase === "disconnected" ? (
@@ -644,7 +876,7 @@ export function MailPage() {
                 <button
                   className="btn btn--secondary btn--sm"
                   type="button"
-                  onClick={() => void loadMessages(true)}
+                  onClick={() => void loadMessages(true, null, true)}
                 >
                   {t("common.retry")}
                 </button>
@@ -672,8 +904,22 @@ export function MailPage() {
               <ul className="mail-rows">
                 {messages.map((message) => {
                   const active = selectedId === message.id;
+                  const selected = selectedIds.has(message.id);
                   return (
-                    <li key={message.id}>
+                    <li
+                      className={selected ? "mail-item mail-item--selected" : "mail-item"}
+                      key={message.id}
+                    >
+                      <input
+                        type="checkbox"
+                        className="mail-check"
+                        checked={selected}
+                        onChange={() => toggleSelect(message.id)}
+                        disabled={bulkBusy}
+                        aria-label={t("mail.bulk.selectOne", {
+                          subject: message.subject || t("mail.noSubject"),
+                        })}
+                      />
                       <button
                         type="button"
                         className={active ? "mail-row mail-row--active" : "mail-row"}

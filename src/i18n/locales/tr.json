@@ -28,6 +28,23 @@
     "modified": "{{date}} tarihinde değiştirildi",
     "back": "Geri"
   },
+  "updates": {
+    "available": "Yeni sürüm {{version}} mevcut",
+    "now": "Şimdi güncelle",
+    "later": "Daha sonra",
+    "check": "Güncellemeleri denetle",
+    "checking": "Güncellemeler denetleniyor …",
+    "upToDate": "Gotama güncel",
+    "failed": "Güncelleme denetimi şu anda yapılamıyor",
+    "installing": "Güncelleme yükleniyor, Gotama yeniden başlayacak …",
+    "hintWindows": "Gotama güncellemeyi arka planda indirir ve ardından yeniden başlar.",
+    "hintMac": "Yeni sürümü indirin ve elle yükleyin.",
+    "hintLinux": "Uygulama merkezinden veya „sudo apt upgrade“ ile güncelleyin.",
+    "hintAndroid": "Yeni sürümü indirin ve yükleyin.",
+    "autoNote": "Siz yazmıyorken güncelleme otomatik olarak yapılır. Hesaplar ve ayarlar korunur.",
+    "installFailed": "Güncelleme başarısız oldu. Gotama eski sürümle çalışmaya devam eder.",
+    "settingsText": "Gotama düzenli olarak yeni bir sürüm olup olmadığını denetler."
+  },
   "nav": {
     "search": {
       "label": "Arama",
@@ -206,7 +223,9 @@
     "doc_too_long": "Belge düzenlenemeyecek kadar uzun.",
     "download_failed": "Dosya kaydedilemedi.",
     "doc_title_required": "Belgenin bir başlığı olmalı.",
-    "doc_title_too_long": "Başlık çok uzun."
+    "doc_title_too_long": "Başlık çok uzun.",
+    "doc_invalid": "Belge değişikliği geçersiz.",
+    "calendar_event_invalid": "Etkinlik verileri geçersiz."
   },
   "search": {
     "eyebrow": "Her şeyde ara",
@@ -287,6 +306,29 @@
       "calendar": "Takvim",
       "location": "Yer",
       "description": "Açıklama"
+    },
+    "emptyDay": {
+      "title": "Bu günde etkinlik yok",
+      "text": "Seçilen gün için etkinlik yok."
+    },
+    "create": {
+      "button": "Etkinlik oluştur",
+      "title": "Yeni etkinlik",
+      "eventTitle": "Başlık",
+      "titlePlaceholder": "Etkinlik başlığı",
+      "allDay": "Tüm gün",
+      "startDate": "Başlangıç tarihi",
+      "startTime": "Başlangıç saati",
+      "endDate": "Bitiş tarihi",
+      "endTime": "Bitiş saati",
+      "calendar": "Takvim",
+      "location": "Konum",
+      "description": "Açıklama",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor …",
+      "titleRequired": "Bir başlık girin.",
+      "rangeInvalid": "Bitiş, başlangıçtan sonra olmalıdır.",
+      "failed": "Etkinlik oluşturulamadı."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Arama kapsamı",
     "searchInFolder": "Klasörde",
-    "searchEverywhere": "Her yerde"
+    "searchEverywhere": "Her yerde",
+    "foldersToggle": "Klasör değiştir (geçerli: {{folder}})",
+    "bulk": {
+      "selectAll": "Tümünü seç",
+      "selectOne": "“{{subject}}” iletisini seç",
+      "selected": "{{count}} seçildi",
+      "actions": "Toplu işlemler",
+      "done": "Seçim güncellendi.",
+      "failed": "İşlem başarısız oldu.",
+      "clear": "Seçimi temizle"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Kaydet",
     "saving": "Kaydediliyor …",
     "saveFailed": "Belge kaydedilemedi.",
+    "editor": {
+      "hint": "Metni biçimlendirmek için seçin. Biçimlendirme, bağlantılar, listeler, başlıklar ve resimler kaydederken korunur.",
+      "toolbar": "Biçimlendirme",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "underline": "Altı çizili",
+      "strike": "Üstü çizili",
+      "paragraph": "Paragraf",
+      "heading": "Başlık {{level}}",
+      "bulletList": "Madde listesi",
+      "orderedList": "Numaralı liste",
+      "alignLeft": "Sola hizala",
+      "alignCenter": "Ortala",
+      "alignRight": "Sağa hizala",
+      "alignLeftShort": "Sol",
+      "alignCenterShort": "Orta",
+      "alignRightShort": "Sağ",
+      "link": "Bağlantı",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Bağlantıyı uygula",
+      "linkRemove": "Bağlantıyı kaldır",
+      "linkInvalid": "https://, http:// veya mailto: ile başlayan bir adres girin.",
+      "image": "Resim",
+      "imagePlaceholder": "https://… (herkese açık resim adresi)",
+      "imageApply": "Resim ekle",
+      "imageInvalid": "https:// veya http:// ile başlayan herkese açık bir resim adresi girin.",
+      "imageHint": "Resim internetten yüklenir. Adres herkese açık olmalıdır."
+    },
     "editableHint": "Oku ve düzenle",
     "readOnlyHint": "Salt okunur",
-    "editNote": "Metni basit paragraflar olarak düzenle. Kalın yazı veya listeler gibi biçimlendirme kaydederken kaldırılır.",
     "complex": "Bu belge tablolar veya gömülü nesneler içeriyor. Burada yalnızca okunabilir.",
     "emptyDocument": {
       "title": "Boş belge",
@@ -512,6 +591,8 @@
     "due": "Son tarih: {{date}}",
     "noDue": "Son tarih yok",
     "done": "Tamamlandı",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster",
     "deleteDialog": {
       "title": "Görev silinsin mi?",
       "text": "“{{title}}” görevi “{{list}}” listesinden kalıcı olarak kaldırılacak.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Takvim, Google Görevler, Google Drive ve Google Dokümanlar",
       "dataPath": "Veri yolu",
       "dataPathValue": "Doğrudan Google’a",
-      "note": "Uygulama Gmail, Google Takvim, Google Görevler, Google Dokümanlar ve Google Drive’da seçili dosyalar için yazma izinlerini kullanır. Uygulama verileri kendi sunucularına göndermez. Tüm çağrılar doğrudan Google’a gider. Google hizmeti logoları yalnızca ilgili hizmeti tanımlar. Bağımsız ürün, resmi bir Google ürünü değildir."
+      "note": "Uygulama Gmail, Google Takvim, Google Görevler, Google Dokümanlar ve Google Drive’da seçili dosyalar için yazma izinlerini kullanır. Uygulama verileri kendi sunucularına göndermez. Tüm çağrılar doğrudan Google’a gider. Google hizmeti logoları yalnızca ilgili hizmeti tanımlar. Bağımsız ürün, resmi bir Google ürünü değildir.",
+      "cacheNote": "Gotama ilk başlatmada bu cihazda önbellek için otomatik olarak yerel, şifreli bir veritabanı oluşturur. Yalnızca bu cihazda kalır, bizim hiçbir sunucumuza bağlanmaz ve bir profilin bağlantısını kestiğinde temizlenir."
     },
     "disconnectDialog": {
       "title": "Profilin bağlantısı kesilsin mi?",

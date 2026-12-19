@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog } from "../components/Dialog";
 import { EmptyState } from "../components/EmptyState";
@@ -44,6 +44,50 @@ function isOverdue(task: TaskItem): boolean {
   return task.due.slice(0, 10) < todayIso();
 }
 
+/** Notiz einer Aufgabe: gekürzt sichtbar, auf Klick vollständig lesbar. */
+function TaskNotes({ text }: { text: string }) {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const [truncated, setTruncated] = useState(false);
+  const node = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const element = node.current;
+    if (!element) return;
+
+    const measure = () => {
+      if (expanded) return;
+      setTruncated(element.scrollHeight > element.clientHeight + 1);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [text, expanded]);
+
+  return (
+    <>
+      <p
+        ref={node}
+        className={expanded ? "task-notes task-notes--expanded" : "task-notes"}
+      >
+        {text}
+      </p>
+      {truncated || expanded ? (
+        <button
+          type="button"
+          className="task-notes__toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          {expanded ? t("tasks.showLess") : t("tasks.showMore")}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
 export function TasksPage() {
   const { t } = useTranslation();
   const [lists, setLists] = useState<TaskList[]>([]);
@@ -57,13 +101,12 @@ export function TasksPage() {
   const [editing, setEditing] = useState<TaskItem | null>(null);
   const [pendingDelete, setPendingDelete] = useState<TaskItem | null>(null);
 
-  const loadLists = useCallback(async () => {
+  const loadLists = useCallback(async (refresh = false) => {
     if (!isDesktop()) {
       setPhase("disconnected");
       return;
     }
 
-    setPhase("loading");
     setError(null);
 
     try {
@@ -74,13 +117,24 @@ export function TasksPage() {
         return;
       }
 
-      const result = await listTaskLists();
-      setLists(result);
-      setSelectedId((current) => {
-        if (current && result.some((list) => list.id === current)) return current;
-        return result[0]?.id ?? null;
-      });
-      setPhase("ready");
+      const apply = (result: TaskList[]) => {
+        setLists(result);
+        setSelectedId((current) => {
+          if (current && result.some((list) => list.id === current)) return current;
+          return result[0]?.id ?? null;
+        });
+        setPhase("ready");
+      };
+
+      const result = await listTaskLists(refresh);
+      apply(result.data);
+      if (!refresh && result.fromCache && result.stale) {
+        void listTaskLists(true)
+          .then((fresh) => apply(fresh.data))
+          .catch(() => {
+            // Lokale Listen bleiben stehen.
+          });
+      }
     } catch (caught) {
       const failure = caught as DesktopError;
       if (failure.code === "not_connected" || failure.code === "needs_reauth") {
@@ -92,16 +146,23 @@ export function TasksPage() {
     }
   }, []);
 
-  const loadTasks = useCallback(async (listId: string, includeCompleted: boolean) => {
-    setPhase("loading");
+  const loadTasks = useCallback(async (listId: string, includeCompleted: boolean, refresh = false) => {
+    if (!refresh) setPhase("loading");
     setError(null);
     // Alte Aufgaben der vorigen Liste nicht unter der neuen Überschrift zeigen.
-    setTasks([]);
+    if (!refresh) setTasks([]);
 
     try {
-      const result = await listTasks(listId, includeCompleted);
-      setTasks(result);
+      const result = await listTasks(listId, includeCompleted, refresh);
+      setTasks(result.data);
       setPhase("ready");
+      if (!refresh && result.fromCache && result.stale) {
+        void listTasks(listId, includeCompleted, true)
+          .then((fresh) => setTasks(fresh.data))
+          .catch(() => {
+            // Lokale Aufgaben bleiben stehen.
+          });
+      }
     } catch (caught) {
       const failure = caught as DesktopError;
       if (failure.code === "not_connected" || failure.code === "needs_reauth") {
@@ -127,9 +188,9 @@ export function TasksPage() {
 
   const refresh = () => {
     if (selectedId) {
-      void loadTasks(selectedId, showCompleted);
+      void loadTasks(selectedId, showCompleted, true);
     } else {
-      void loadLists();
+      void loadLists(true);
     }
   };
 
@@ -140,7 +201,7 @@ export function TasksPage() {
     try {
       await action();
       if (selectedId) {
-        await loadTasks(selectedId, showCompleted);
+        await loadTasks(selectedId, showCompleted, true);
       }
     } catch (caught) {
       const failure = caught as DesktopError;
@@ -219,7 +280,7 @@ export function TasksPage() {
               <button
                 className="btn btn--ghost btn--icon"
                 type="button"
-                onClick={() => void loadLists()}
+                onClick={() => void loadLists(true)}
                 disabled={busy}
                 aria-label={t("tasks.reloadListsLabel")}
                 title={t("tasks.reloadLists")}
@@ -249,7 +310,7 @@ export function TasksPage() {
                     }}
                   >
                     <span className="list-item__mark" aria-hidden="true" />
-                    <span className="list-item__name">
+                    <span className="list-item__name" title={list.title || t("common.untitled")}>
                       {list.title || t("common.untitled")}
                     </span>
                   </button>
@@ -266,7 +327,9 @@ export function TasksPage() {
           <Panel flush className="tasks-main">
             <div className="tasks-toolbar">
               <div className="tasks-toolbar__title">
-                <h2 className="tasks-heading">{selectedList?.title ?? t("tasks.title")}</h2>
+                <h2 className="tasks-heading" title={selectedList?.title ?? t("tasks.title")}>
+                  {selectedList?.title ?? t("tasks.title")}
+                </h2>
                 {openCount !== null && !showCompleted ? (
                   <span className="tasks-count">
                     {t("tasks.openCount", {
@@ -542,7 +605,7 @@ export function TasksPage() {
 
                       <div className="task-main">
                         <p className="task-title">{title}</p>
-                        {task.notes ? <p className="task-notes">{task.notes}</p> : null}
+                        {task.notes ? <TaskNotes text={task.notes} /> : null}
                         <div className="task-meta">
                           {due ? (
                             <span className={overdue ? "due due--late" : "due"}>

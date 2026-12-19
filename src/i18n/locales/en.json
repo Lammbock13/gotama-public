@@ -28,6 +28,23 @@
     "modified": "Modified {{date}}",
     "back": "Back"
   },
+  "updates": {
+    "available": "New version {{version}} available",
+    "now": "Update now",
+    "later": "Later",
+    "check": "Check for updates",
+    "checking": "Checking for updates …",
+    "upToDate": "Gotama is up to date",
+    "failed": "Update check is not possible right now",
+    "installing": "Installing update, Gotama will restart …",
+    "hintWindows": "Gotama downloads the update in the background and restarts afterwards.",
+    "hintMac": "Download the new version and install it manually.",
+    "hintLinux": "Update via your app center or with “sudo apt upgrade”.",
+    "hintAndroid": "Download the new version and install it.",
+    "autoNote": "The update runs automatically when you are not typing. Accounts and settings are kept.",
+    "installFailed": "Update failed. Gotama keeps running on the old version.",
+    "settingsText": "Gotama regularly checks whether a new version is available."
+  },
   "nav": {
     "search": {
       "label": "Search",
@@ -206,7 +223,9 @@
     "doc_too_long": "The document is too long to edit.",
     "download_failed": "The file could not be saved.",
     "doc_title_required": "The document needs a title.",
-    "doc_title_too_long": "The title is too long."
+    "doc_title_too_long": "The title is too long.",
+    "doc_invalid": "The document change is invalid.",
+    "calendar_event_invalid": "The event data is invalid."
   },
   "search": {
     "eyebrow": "Search everything",
@@ -287,6 +306,29 @@
       "calendar": "Calendar",
       "location": "Location",
       "description": "Description"
+    },
+    "emptyDay": {
+      "title": "No events on this day",
+      "text": "There are no events for the selected day."
+    },
+    "create": {
+      "button": "Create event",
+      "title": "New event",
+      "eventTitle": "Title",
+      "titlePlaceholder": "Event title",
+      "allDay": "All day",
+      "startDate": "Start date",
+      "startTime": "Start time",
+      "endDate": "End date",
+      "endTime": "End time",
+      "calendar": "Calendar",
+      "location": "Location",
+      "description": "Description",
+      "save": "Save",
+      "saving": "Saving …",
+      "titleRequired": "Enter a title.",
+      "rangeInvalid": "The end must be after the start.",
+      "failed": "The event could not be created."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Search scope",
     "searchInFolder": "In folder",
-    "searchEverywhere": "Everywhere"
+    "searchEverywhere": "Everywhere",
+    "foldersToggle": "Switch folder (current: {{folder}})",
+    "bulk": {
+      "selectAll": "Select all",
+      "selectOne": "Select message “{{subject}}”",
+      "selected": "{{count}} selected",
+      "actions": "Bulk actions",
+      "done": "Selection updated.",
+      "failed": "The action failed.",
+      "clear": "Clear selection"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Save",
     "saving": "Saving …",
     "saveFailed": "The document could not be saved.",
+    "editor": {
+      "hint": "Select text to format it. Formatting, links, lists, headings and images are kept when you save.",
+      "toolbar": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strike": "Strikethrough",
+      "paragraph": "Paragraph",
+      "heading": "Heading {{level}}",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "alignLeft": "Align left",
+      "alignCenter": "Center",
+      "alignRight": "Align right",
+      "alignLeftShort": "Left",
+      "alignCenterShort": "Center",
+      "alignRightShort": "Right",
+      "link": "Link",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Apply link",
+      "linkRemove": "Remove link",
+      "linkInvalid": "Enter an address starting with https://, http:// or mailto:.",
+      "image": "Image",
+      "imagePlaceholder": "https://… (public image address)",
+      "imageApply": "Insert image",
+      "imageInvalid": "Enter a public image address starting with https:// or http://.",
+      "imageHint": "The image is loaded from the internet. The address must be publicly reachable."
+    },
     "editableHint": "Read and edit",
     "readOnlyHint": "Read only",
-    "editNote": "Edit the text as plain paragraphs. Formatting such as bold or lists is removed when saving.",
     "complex": "This document contains tables or embedded objects. It can only be read here.",
     "emptyDocument": {
       "title": "Empty document",
@@ -512,6 +591,8 @@
     "due": "Due {{date}}",
     "noDue": "No due date",
     "done": "Done",
+    "showMore": "Show more",
+    "showLess": "Show less",
     "deleteDialog": {
       "title": "Delete task?",
       "text": "“{{title}}” will be permanently removed from “{{list}}”.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Calendar, Google Tasks, Google Drive and Google Docs",
       "dataPath": "Data path",
       "dataPathValue": "Directly to Google",
-      "note": "The app uses write permissions for Gmail, Google Calendar, Google Tasks, Google Docs and selected files in Google Drive. The app sends no data to its own servers. All calls go directly to Google. The Google service logos identify only the respective service. Independent product, not an official Google product."
+      "note": "The app uses write permissions for Gmail, Google Calendar, Google Tasks, Google Docs and selected files in Google Drive. The app sends no data to its own servers. All calls go directly to Google. The Google service logos identify only the respective service. Independent product, not an official Google product.",
+      "cacheNote": "On first start, Gotama automatically creates a local, encrypted database on this device for the cache. It belongs only to this device, is not connected to any server of ours and is cleared when you disconnect a profile."
     },
     "disconnectDialog": {
       "title": "Disconnect profile?",

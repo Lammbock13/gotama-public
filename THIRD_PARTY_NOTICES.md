@@ -19,6 +19,10 @@ ersetzt keine vollständigen Lizenztexte.
 | base64 | base64url für Verifier, Challenge und State | MIT oder Apache-2.0 |
 | getrandom | kryptografisch sichere Zufallswerte | MIT oder Apache-2.0 |
 | tokio | Laufzeit und Sperren in der nativen Schicht | MIT |
+| rusqlite, libsqlite3-sys | Lokaler Cache in SQLite, SQLite eingebettet | MIT; SQLite: Public Domain |
+| futures | Begrenzt parallele Abrufe und Streams | MIT oder Apache-2.0 |
+| aes-gcm | Verschlüsselung des lokalen Caches (AES-256-GCM) | MIT oder Apache-2.0 |
+| flate2 | Entpacken von Office-Dateien für die Vorschau | MIT oder Apache-2.0 |
 | @tauri-apps/api | Schnittstelle zwischen Oberfläche und nativer Schicht | MIT oder Apache-2.0 |
 | React 19 | Oberfläche | MIT |
 | React DOM | Oberfläche | MIT |
@@ -64,7 +68,8 @@ Verweise:
 | Datei | Rechteinhaber | Quelle |
 |---|---|---|
 | `gmail.svg`, `calendar.svg`, `tasks.svg`, `drive.svg`, `docs.svg`, `google.svg`, `google-wordmark.svg` | Google LLC | Wikimedia Commons |
-| `heise.png` | Heise | Favicon der Portal-Seite |
+| `cloudflare.svg` | Cloudflare, Inc. | Simple Icons |
+| `facebook.svg`, `instagram.svg` | Meta Platforms, Inc. | Simple Icons |
 | `mcww.png` | MCWW | `mcww.devs.surf` |
 
 Diese Logos stehen unter den Markenrechten der jeweiligen Inhaber, nicht unter

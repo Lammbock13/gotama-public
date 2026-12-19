@@ -28,6 +28,23 @@
     "modified": "Modificado el {{date}}",
     "back": "Volver"
   },
+  "updates": {
+    "available": "Nueva versión {{version}} disponible",
+    "now": "Actualizar ahora",
+    "later": "Más tarde",
+    "check": "Buscar actualizaciones",
+    "checking": "Buscando actualizaciones …",
+    "upToDate": "Gotama está actualizado",
+    "failed": "No es posible comprobar actualizaciones ahora",
+    "installing": "Instalando actualización, Gotama se reiniciará …",
+    "hintWindows": "Gotama descarga la actualización en segundo plano y se reinicia después.",
+    "hintMac": "Descarga la nueva versión e instálala manualmente.",
+    "hintLinux": "Actualiza desde tu centro de aplicaciones o con «sudo apt upgrade».",
+    "hintAndroid": "Descarga la nueva versión e instálala.",
+    "autoNote": "La actualización se instala automáticamente cuando no estás escribiendo. Las cuentas y los ajustes se conservan.",
+    "installFailed": "Error en la actualización. Gotama sigue con la versión anterior.",
+    "settingsText": "Gotama comprueba regularmente si hay una nueva versión disponible."
+  },
   "nav": {
     "search": {
       "label": "Búsqueda",
@@ -206,7 +223,9 @@
     "doc_too_long": "El documento es demasiado largo para editarlo.",
     "download_failed": "No se pudo guardar el archivo.",
     "doc_title_required": "El documento necesita un título.",
-    "doc_title_too_long": "El título es demasiado largo."
+    "doc_title_too_long": "El título es demasiado largo.",
+    "doc_invalid": "El cambio del documento no es válido.",
+    "calendar_event_invalid": "Los datos del evento no son válidos."
   },
   "search": {
     "eyebrow": "Buscar en todo",
@@ -287,6 +306,29 @@
       "calendar": "Calendario",
       "location": "Lugar",
       "description": "Descripción"
+    },
+    "emptyDay": {
+      "title": "Sin eventos este día",
+      "text": "No hay eventos para el día seleccionado."
+    },
+    "create": {
+      "button": "Crear evento",
+      "title": "Nuevo evento",
+      "eventTitle": "Título",
+      "titlePlaceholder": "Título del evento",
+      "allDay": "Todo el día",
+      "startDate": "Fecha de inicio",
+      "startTime": "Hora de inicio",
+      "endDate": "Fecha de fin",
+      "endTime": "Hora de fin",
+      "calendar": "Calendario",
+      "location": "Lugar",
+      "description": "Descripción",
+      "save": "Guardar",
+      "saving": "Guardando …",
+      "titleRequired": "Introduce un título.",
+      "rangeInvalid": "El fin debe ser posterior al inicio.",
+      "failed": "No se pudo crear el evento."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Ámbito de búsqueda",
     "searchInFolder": "En la carpeta",
-    "searchEverywhere": "En todas partes"
+    "searchEverywhere": "En todas partes",
+    "foldersToggle": "Cambiar de carpeta (actual: {{folder}})",
+    "bulk": {
+      "selectAll": "Seleccionar todo",
+      "selectOne": "Seleccionar mensaje «{{subject}}»",
+      "selected": "{{count}} seleccionados",
+      "actions": "Acciones en lote",
+      "done": "Selección actualizada.",
+      "failed": "La acción ha fallado.",
+      "clear": "Quitar selección"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Guardar",
     "saving": "Guardando …",
     "saveFailed": "No se pudo guardar el documento.",
+    "editor": {
+      "hint": "Selecciona texto para darle formato. El formato, los enlaces, las listas, los títulos y las imágenes se conservan al guardar.",
+      "toolbar": "Formato",
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "underline": "Subrayado",
+      "strike": "Tachado",
+      "paragraph": "Párrafo",
+      "heading": "Título {{level}}",
+      "bulletList": "Lista con viñetas",
+      "orderedList": "Lista numerada",
+      "alignLeft": "Alinear a la izquierda",
+      "alignCenter": "Centrar",
+      "alignRight": "Alinear a la derecha",
+      "alignLeftShort": "Izq.",
+      "alignCenterShort": "Centro",
+      "alignRightShort": "Der.",
+      "link": "Enlace",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Aplicar enlace",
+      "linkRemove": "Quitar enlace",
+      "linkInvalid": "Introduce una dirección que empiece por https://, http:// o mailto:.",
+      "image": "Imagen",
+      "imagePlaceholder": "https://… (dirección pública de imagen)",
+      "imageApply": "Insertar imagen",
+      "imageInvalid": "Introduce una dirección pública de imagen que empiece por https:// o http://.",
+      "imageHint": "La imagen se carga desde Internet. La dirección debe ser accesible públicamente."
+    },
     "editableHint": "Leer y editar",
     "readOnlyHint": "Solo lectura",
-    "editNote": "Edita el texto como párrafos simples. El formato como negrita o listas se elimina al guardar.",
     "complex": "Este documento contiene tablas u objetos insertados. Aquí solo se puede leer.",
     "emptyDocument": {
       "title": "Documento vacío",
@@ -512,6 +591,8 @@
     "due": "Vence {{date}}",
     "noDue": "Sin fecha de vencimiento",
     "done": "Completada",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos",
     "deleteDialog": {
       "title": "¿Eliminar la tarea?",
       "text": "«{{title}}» se eliminará definitivamente de «{{list}}».",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Calendar, Google Tasks, Google Drive y Documentos de Google",
       "dataPath": "Ruta de los datos",
       "dataPathValue": "Directo a Google",
-      "note": "La aplicación usa permisos de escritura para Gmail, Google Calendar, Google Tasks, Documentos de Google y archivos seleccionados en Google Drive. La aplicación no transmite datos a servidores propios. Todas las llamadas van directamente a Google. Las marcas de los servicios de Google solo identifican al servicio correspondiente. Producto independiente, no es un producto oficial de Google."
+      "note": "La aplicación usa permisos de escritura para Gmail, Google Calendar, Google Tasks, Documentos de Google y archivos seleccionados en Google Drive. La aplicación no transmite datos a servidores propios. Todas las llamadas van directamente a Google. Las marcas de los servicios de Google solo identifican al servicio correspondiente. Producto independiente, no es un producto oficial de Google.",
+      "cacheNote": "En el primer inicio, Gotama crea automáticamente en este dispositivo una base de datos local cifrada para la caché. Permanece solo en este dispositivo, no se conecta a ningún servidor nuestro y se vacía al desconectar un perfil."
     },
     "disconnectDialog": {
       "title": "¿Desconectar el perfil?",

@@ -277,6 +277,15 @@ export const demoCalendars: CalendarInfo[] = [
     accessRole: "reader",
     selected: true,
   },
+  {
+    id: "de.german#holiday@group.v.calendar.google.com",
+    summary: "Feiertage in Deutschland",
+    primary: false,
+    backgroundColor: "#8f5a2f",
+    foregroundColor: "#ffffff",
+    accessRole: "reader",
+    selected: true,
+  },
 ];
 
 export const demoEvents: CalendarEventItem[] = [
@@ -359,6 +368,29 @@ export const demoEvents: CalendarEventItem[] = [
     calendarId: "primary",
     calendarTitle: "Primär",
     color: "#3e3557",
+  },
+  {
+    id: "demo-event-8",
+    title: "Urlaub in den Alpen",
+    start: day(3),
+    end: day(6),
+    allDay: true,
+    location: "Berchtesgaden",
+    calendarId: "family@example.com",
+    calendarTitle: "Privat",
+    color: "#8f5a2f",
+  },
+  {
+    id: "demo-event-9",
+    title: "Feiertag",
+    start: day(0),
+    end: day(1),
+    allDay: true,
+    location: null,
+    calendarId: "de.german#holiday@group.v.calendar.google.com",
+    calendarTitle: "Feiertage in Deutschland",
+    color: "#8f5a2f",
+    eventType: "holiday",
   },
 ];
 

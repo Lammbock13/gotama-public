@@ -28,6 +28,23 @@
     "modified": "Gewijzigd {{date}}",
     "back": "Terug"
   },
+  "updates": {
+    "available": "Nieuwe versie {{version}} beschikbaar",
+    "now": "Nu bijwerken",
+    "later": "Later",
+    "check": "Controleren op updates",
+    "checking": "Controleren op updates …",
+    "upToDate": "Gotama is up-to-date",
+    "failed": "Updatecontrole is nu niet mogelijk",
+    "installing": "Update wordt geïnstalleerd, Gotama start opnieuw …",
+    "hintWindows": "Gotama downloadt de update op de achtergrond en start daarna opnieuw.",
+    "hintMac": "Download de nieuwe versie en installeer deze handmatig.",
+    "hintLinux": "Werk bij via je appcentrum of met ‘sudo apt upgrade’.",
+    "hintAndroid": "Download de nieuwe versie en installeer deze.",
+    "autoNote": "De update wordt automatisch geïnstalleerd wanneer je niet typt. Accounts en instellingen blijven behouden.",
+    "installFailed": "Update mislukt. Gotama blijft draaien op de oude versie.",
+    "settingsText": "Gotama controleert regelmatig of er een nieuwe versie beschikbaar is."
+  },
   "nav": {
     "search": {
       "label": "Zoeken",
@@ -206,7 +223,9 @@
     "doc_too_long": "Het document is te lang om te bewerken.",
     "download_failed": "Het bestand kon niet worden opgeslagen.",
     "doc_title_required": "Het document heeft een titel nodig.",
-    "doc_title_too_long": "De titel is te lang."
+    "doc_title_too_long": "De titel is te lang.",
+    "doc_invalid": "De documentwijziging is ongeldig.",
+    "calendar_event_invalid": "De afspraakgegevens zijn ongeldig."
   },
   "search": {
     "eyebrow": "Alles doorzoeken",
@@ -287,6 +306,29 @@
       "calendar": "Agenda",
       "location": "Locatie",
       "description": "Omschrijving"
+    },
+    "emptyDay": {
+      "title": "Geen afspraken op deze dag",
+      "text": "Er zijn geen afspraken voor de gekozen dag."
+    },
+    "create": {
+      "button": "Afspraak maken",
+      "title": "Nieuwe afspraak",
+      "eventTitle": "Titel",
+      "titlePlaceholder": "Titel van de afspraak",
+      "allDay": "Hele dag",
+      "startDate": "Startdatum",
+      "startTime": "Starttijd",
+      "endDate": "Einddatum",
+      "endTime": "Eindtijd",
+      "calendar": "Agenda",
+      "location": "Locatie",
+      "description": "Beschrijving",
+      "save": "Opslaan",
+      "saving": "Opslaan …",
+      "titleRequired": "Voer een titel in.",
+      "rangeInvalid": "Het einde moet na het begin liggen.",
+      "failed": "De afspraak kon niet worden gemaakt."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Zoekbereik",
     "searchInFolder": "In map",
-    "searchEverywhere": "Overal"
+    "searchEverywhere": "Overal",
+    "foldersToggle": "Map wisselen (huidig: {{folder}})",
+    "bulk": {
+      "selectAll": "Alles selecteren",
+      "selectOne": "Bericht “{{subject}}” selecteren",
+      "selected": "{{count}} geselecteerd",
+      "actions": "Bulkacties",
+      "done": "Selectie bijgewerkt.",
+      "failed": "De actie is mislukt.",
+      "clear": "Selectie wissen"
+    }
   },
   "drive": {
     "eyebrow": "Google Drive",
@@ -431,9 +483,36 @@
     "save": "Opslaan",
     "saving": "Opslaan …",
     "saveFailed": "Het document kon niet worden opgeslagen.",
+    "editor": {
+      "hint": "Selecteer tekst om deze op te maken. Opmaak, links, lijsten, koppen en afbeeldingen blijven behouden bij het opslaan.",
+      "toolbar": "Opmaak",
+      "bold": "Vet",
+      "italic": "Cursief",
+      "underline": "Onderstreept",
+      "strike": "Doorgehaald",
+      "paragraph": "Alinea",
+      "heading": "Kop {{level}}",
+      "bulletList": "Opsommingslijst",
+      "orderedList": "Genummerde lijst",
+      "alignLeft": "Links uitlijnen",
+      "alignCenter": "Centreren",
+      "alignRight": "Rechts uitlijnen",
+      "alignLeftShort": "Links",
+      "alignCenterShort": "Midden",
+      "alignRightShort": "Rechts",
+      "link": "Link",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Link toepassen",
+      "linkRemove": "Link verwijderen",
+      "linkInvalid": "Voer een adres in dat begint met https://, http:// of mailto:.",
+      "image": "Afbeelding",
+      "imagePlaceholder": "https://… (openbaar afbeeldingsadres)",
+      "imageApply": "Afbeelding invoegen",
+      "imageInvalid": "Voer een openbaar afbeeldingsadres in dat begint met https:// of http://.",
+      "imageHint": "De afbeelding wordt van internet geladen. Het adres moet openbaar bereikbaar zijn."
+    },
     "editableHint": "Lezen en bewerken",
     "readOnlyHint": "Alleen lezen",
-    "editNote": "Bewerk de tekst als eenvoudige alinea's. Opmaak zoals vet of lijsten wordt bij het opslaan verwijderd.",
     "complex": "Dit document bevat tabellen of ingesloten objecten. Het kan hier alleen worden gelezen.",
     "emptyDocument": {
       "title": "Leeg document",
@@ -512,6 +591,8 @@
     "due": "Aflopend {{date}}",
     "noDue": "Geen vervaldatum",
     "done": "Afgerond",
+    "showMore": "Meer tonen",
+    "showLess": "Minder tonen",
     "deleteDialog": {
       "title": "Taak verwijderen?",
       "text": "“{{title}}” wordt permanent verwijderd uit “{{list}}”.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Google Agenda, Google Tasks, Google Drive en Google Documenten",
       "dataPath": "Gegevensweg",
       "dataPathValue": "Rechtstreeks naar Google",
-      "note": "De app gebruikt schrijfrechten voor Gmail, Google Agenda, Google Tasks, Google Documenten en geselecteerde bestanden in Google Drive. De app verstuurt geen gegevens naar eigen servers. Alle aanroepen gaan rechtstreeks naar Google. De merktekens van de Google-diensten duiden alleen de betreffende dienst aan. Zelfstandig product, geen officieel Google-product."
+      "note": "De app gebruikt schrijfrechten voor Gmail, Google Agenda, Google Tasks, Google Documenten en geselecteerde bestanden in Google Drive. De app verstuurt geen gegevens naar eigen servers. Alle aanroepen gaan rechtstreeks naar Google. De merktekens van de Google-diensten duiden alleen de betreffende dienst aan. Zelfstandig product, geen officieel Google-product.",
+      "cacheNote": "Bij de eerste start maakt Gotama automatisch een lokale, versleutelde database op dit apparaat aan voor de cache. Die blijft alleen op dit apparaat, wordt niet met een server van ons verbonden en wordt geleegd wanneer je een profiel loskoppelt."
     },
     "disconnectDialog": {
       "title": "Profiel loskoppelen?",

@@ -60,6 +60,7 @@ import {
   type AppearanceId,
 } from "../lib/theme";
 import { useProfiles } from "../lib/useProfiles";
+import { useUpdates } from "../lib/useUpdates";
 
 type Busy = "connect" | "add" | "switch" | "verify" | "disconnect" | "setup" | null;
 
@@ -78,6 +79,7 @@ export function SettingsPage() {
   const [accent, setAccent] = useState(DEFAULT_ACCENT);
   const [language, setLanguage] = useState<LanguageCode>(() => currentLanguage());
   const { profiles, reload: reloadProfiles } = useProfiles();
+  const updates = useUpdates();
 
   const load = useCallback(async () => {
     setDesktop(isDesktop());
@@ -656,6 +658,52 @@ export function SettingsPage() {
           title={t("settings.about.title")}
           hint={t("settings.about.version", { version: appInfo?.version ?? "–" })}
         >
+          <div className="setting">
+            <div className="setting__main">
+              <p className="setting__title">{t("updates.check")}</p>
+              <p className="setting__text">
+                {updates.phase === "checking"
+                  ? t("updates.checking")
+                  : updates.phase === "installing"
+                    ? t("updates.installing")
+                    : updates.checkFailed || updates.installFailed
+                      ? t("updates.failed")
+                      : updates.status?.available && updates.status.version
+                        ? t("updates.available", { version: updates.status.version })
+                        : updates.status
+                          ? t("updates.upToDate")
+                          : t("updates.settingsText")}
+              </p>
+            </div>
+            <div className="setting__aside setting__aside--wrap">
+              {updates.status?.available &&
+              updates.status.action !== "apt" &&
+              updates.status.action !== "none" ? (
+                <button
+                  className="btn btn--primary btn--sm"
+                  type="button"
+                  onClick={() => void updates.installNow()}
+                  disabled={!desktop || updates.phase === "installing"}
+                >
+                  {updates.phase === "installing"
+                    ? t("updates.installing")
+                    : t("updates.now")}
+                </button>
+              ) : null}
+              <button
+                className="btn btn--secondary btn--sm"
+                type="button"
+                onClick={() => void updates.checkNow()}
+                disabled={
+                  !desktop ||
+                  updates.phase === "checking" ||
+                  updates.phase === "installing"
+                }
+              >
+                {updates.phase === "checking" ? t("updates.checking") : t("updates.check")}
+              </button>
+            </div>
+          </div>
           <div className="info-grid">
             <div className="info-cell">
               <p className="info-cell__label">{t("settings.about.platform")}</p>
@@ -674,6 +722,7 @@ export function SettingsPage() {
             </div>
           </div>
           <p className="setting__note">{t("settings.about.note")}</p>
+          <p className="setting__note">{t("settings.about.cacheNote")}</p>
         </Panel>
 
         <Panel

@@ -28,6 +28,23 @@
     "modified": "Změněno {{date}}",
     "back": "Zpět"
   },
+  "updates": {
+    "available": "Nová verze {{version}} je k dispozici",
+    "now": "Aktualizovat nyní",
+    "later": "Později",
+    "check": "Zkontrolovat aktualizace",
+    "checking": "Kontrola aktualizací …",
+    "upToDate": "Gotama je aktuální",
+    "failed": "Kontrola aktualizací teď není možná",
+    "installing": "Instalace aktualizace, Gotama se restartuje …",
+    "hintWindows": "Gotama stáhne aktualizaci na pozadí a poté se restartuje.",
+    "hintMac": "Stáhněte novou verzi a nainstalujte ji ručně.",
+    "hintLinux": "Aktualizujte v centru aplikací nebo příkazem „sudo apt upgrade“.",
+    "hintAndroid": "Stáhněte novou verzi a nainstalujte ji.",
+    "autoNote": "Aktualizace se nainstaluje automaticky, když nic nepíšete. Účty a nastavení zůstanou zachovány.",
+    "installFailed": "Aktualizace se nezdařila. Gotama běží dál ve staré verzi.",
+    "settingsText": "Gotama pravidelně kontroluje, zda je k dispozici nová verze."
+  },
   "nav": {
     "search": {
       "label": "Hledat",
@@ -206,7 +223,9 @@
     "doc_too_long": "Dokument je příliš dlouhý na úpravy.",
     "download_failed": "Soubor se nepodařilo uložit.",
     "doc_title_required": "Dokument potřebuje název.",
-    "doc_title_too_long": "Název je příliš dlouhý."
+    "doc_title_too_long": "Název je příliš dlouhý.",
+    "doc_invalid": "Změna dokumentu je neplatná.",
+    "calendar_event_invalid": "Data události jsou neplatná."
   },
   "search": {
     "eyebrow": "Prohledat vše",
@@ -287,6 +306,29 @@
       "calendar": "Kalendář",
       "location": "Místo",
       "description": "Popis"
+    },
+    "emptyDay": {
+      "title": "Žádné události tento den",
+      "text": "Pro vybraný den nejsou žádné události."
+    },
+    "create": {
+      "button": "Vytvořit událost",
+      "title": "Nová událost",
+      "eventTitle": "Název",
+      "titlePlaceholder": "Název události",
+      "allDay": "Celý den",
+      "startDate": "Datum začátku",
+      "startTime": "Čas začátku",
+      "endDate": "Datum konce",
+      "endTime": "Čas konce",
+      "calendar": "Kalendář",
+      "location": "Místo",
+      "description": "Popis",
+      "save": "Uložit",
+      "saving": "Ukládání …",
+      "titleRequired": "Zadejte název.",
+      "rangeInvalid": "Konec musí být po začátku.",
+      "failed": "Událost se nepodařilo vytvořit."
     }
   },
   "mail": {
@@ -357,7 +399,17 @@
     },
     "searchScope": "Rozsah hledání",
     "searchInFolder": "Ve složce",
-    "searchEverywhere": "Všude"
+    "searchEverywhere": "Všude",
+    "foldersToggle": "Změnit složku (aktuální: {{folder}})",
+    "bulk": {
+      "selectAll": "Vybrat vše",
+      "selectOne": "Vybrat zprávu „{{subject}}“",
+      "selected": "Vybráno: {{count}}",
+      "actions": "Hromadné akce",
+      "done": "Výběr aktualizován.",
+      "failed": "Akce se nezdařila.",
+      "clear": "Zrušit výběr"
+    }
   },
   "drive": {
     "eyebrow": "Disk Google",
@@ -431,9 +483,36 @@
     "save": "Uložit",
     "saving": "Ukládání …",
     "saveFailed": "Dokument se nepodařilo uložit.",
+    "editor": {
+      "hint": "Vyberte text a naformátujte ho. Formátování, odkazy, seznamy, nadpisy a obrázky se při uložení zachovají.",
+      "toolbar": "Formátování",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "underline": "Podtržené",
+      "strike": "Přeškrtnuté",
+      "paragraph": "Odstavec",
+      "heading": "Nadpis {{level}}",
+      "bulletList": "Odrážkový seznam",
+      "orderedList": "Číslovaný seznam",
+      "alignLeft": "Zarovnat vlevo",
+      "alignCenter": "Zarovnat na střed",
+      "alignRight": "Zarovnat vpravo",
+      "alignLeftShort": "Vlevo",
+      "alignCenterShort": "Střed",
+      "alignRightShort": "Vpravo",
+      "link": "Odkaz",
+      "linkPlaceholder": "https://…",
+      "linkApply": "Použít odkaz",
+      "linkRemove": "Odebrat odkaz",
+      "linkInvalid": "Zadejte adresu začínající https://, http:// nebo mailto:.",
+      "image": "Obrázek",
+      "imagePlaceholder": "https://… (veřejná adresa obrázku)",
+      "imageApply": "Vložit obrázek",
+      "imageInvalid": "Zadejte veřejnou adresu obrázku začínající https:// nebo http://.",
+      "imageHint": "Obrázek se načítá z internetu. Adresa musí být veřejně dostupná."
+    },
     "editableHint": "Číst a upravovat",
     "readOnlyHint": "Pouze pro čtení",
-    "editNote": "Upravte text jako jednoduché odstavce. Formátování, jako tučné písmo nebo seznamy, se při uložení odstraní.",
     "complex": "Dokument obsahuje tabulky nebo vložené objekty. Zde ho lze pouze číst.",
     "emptyDocument": {
       "title": "Prázdný dokument",
@@ -512,6 +591,8 @@
     "due": "Termín {{date}}",
     "noDue": "Bez termínu",
     "done": "Hotovo",
+    "showMore": "Zobrazit více",
+    "showLess": "Zobrazit méně",
     "deleteDialog": {
       "title": "Smazat úkol?",
       "text": "„{{title}}“ bude trvale odstraněn ze seznamu „{{list}}“.",
@@ -622,7 +703,8 @@
       "scopeValue": "Gmail, Kalendář Google, Úkoly Google, Disk Google a Dokumenty Google",
       "dataPath": "Cesta dat",
       "dataPathValue": "Přímo do Googlu",
-      "note": "Aplikace používá práva zápisu pro Gmail, Kalendář Google, Úkoly Google, Dokumenty Google a vybrané soubory na Disku Google. Aplikace nepřenáší data na vlastní servery. Všechna volání směřují přímo do Googlu. Značky služeb Google označují pouze příslušnou službu. Samostatný produkt, není oficiálním produktem Google."
+      "note": "Aplikace používá práva zápisu pro Gmail, Kalendář Google, Úkoly Google, Dokumenty Google a vybrané soubory na Disku Google. Aplikace nepřenáší data na vlastní servery. Všechna volání směřují přímo do Googlu. Značky služeb Google označují pouze příslušnou službu. Samostatný produkt, není oficiálním produktem Google.",
+      "cacheNote": "Při prvním spuštění Gotama automaticky vytvoří na tomto zařízení místní šifrovanou databázi pro mezipaměť. Zůstává pouze na tomto zařízení, nepřipojuje se k žádnému našemu serveru a při odpojení profilu se vymaže."
     },
     "disconnectDialog": {
       "title": "Odpojit profil?",

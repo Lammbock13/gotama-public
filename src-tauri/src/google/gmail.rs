@@ -5,6 +5,7 @@ use crate::google::{encode_segment, get_json, send_json, send_no_content};
 use crate::state::AppState;
 use base64::engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig};
 use base64::{alphabet, Engine};
+use futures::stream::{self, StreamExt};
 use serde::{Deserialize, Serialize};
 
 pub const GMAIL_BASE: &str = "https://gmail.googleapis.com/gmail/v1";
@@ -12,8 +13,10 @@ const GMAIL_LIMIT: usize = 8;
 const PAGE_SIZE: usize = 25;
 const MAX_BODY_CHARS: usize = 200_000;
 const MAX_ATTACHMENT_BYTES: usize = 15 * 1024 * 1024;
+/// Höchstens so viele Metadaten-Abrufe laufen gleichzeitig.
+const METADATA_CONCURRENCY: usize = 8;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MailMessage {
     pub id: String,
@@ -27,14 +30,14 @@ pub struct MailMessage {
     pub unread: bool,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GmailListResult {
     pub messages: Vec<MailMessage>,
     pub next_page_token: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GmailAttachment {
     pub id: String,
@@ -43,7 +46,7 @@ pub struct GmailAttachment {
     pub size: u64,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GmailDetail {
     pub id: String,
@@ -147,6 +150,44 @@ struct RawAttachment {
     data: Option<String>,
 }
 
+/// Lädt Metadaten mehrerer Nachrichten begrenzt parallel und behält die
+/// Reihenfolge der Liste bei.
+async fn fetch_summaries(
+    state: &AppState,
+    entries: Vec<GmailRef>,
+    metadata_headers: &'static str,
+) -> AppResult<Vec<MailMessage>> {
+    let mut results: Vec<(usize, AppResult<Option<MailMessage>>)> =
+        stream::iter(entries.into_iter().enumerate())
+            .map(|(index, entry)| async move {
+                if !valid_message_id(&entry.id) {
+                    return (index, Ok(None));
+                }
+                let url = format!(
+                    "{}/users/me/messages/{}?format=metadata{}",
+                    state.gmail_base(),
+                    encode_segment(&entry.id),
+                    metadata_headers
+                );
+                match get_json::<GmailMessage>(state, &url).await {
+                    Ok(message) => (index, Ok(Some(summary(&message, &entry)))),
+                    Err(error) => (index, Err(error)),
+                }
+            })
+            .buffer_unordered(METADATA_CONCURRENCY)
+            .collect()
+            .await;
+
+    results.sort_by_key(|(index, _)| *index);
+    let mut mail = Vec::new();
+    for (_, result) in results {
+        if let Some(message) = result? {
+            mail.push(message);
+        }
+    }
+    Ok(mail)
+}
+
 /// Kompakte Liste für die Suche und die Dienstprüfung (unverändert).
 pub async fn messages(state: &AppState) -> AppResult<Vec<MailMessage>> {
     let url = format!(
@@ -154,23 +195,13 @@ pub async fn messages(state: &AppState) -> AppResult<Vec<MailMessage>> {
         state.gmail_base()
     );
     let list: GmailList = get_json(state, &url).await?;
-    let mut mail = Vec::new();
 
-    for entry in list.messages {
-        if !valid_message_id(&entry.id) {
-            continue;
-        }
-
-        let url = format!(
-            "{}/users/me/messages/{}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date",
-            state.gmail_base(),
-            entry.id
-        );
-        let message: GmailMessage = get_json(state, &url).await?;
-        mail.push(summary(&message, &entry));
-    }
-
-    Ok(mail)
+    fetch_summaries(
+        state,
+        list.messages,
+        "&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date",
+    )
+    .await
 }
 
 /// Postfach-Liste mit Ordner, Filter, Suche und Seiten.
@@ -207,20 +238,12 @@ pub async fn list(
     };
     let url = format!("{}/users/me/messages?{query}", state.gmail_base());
     let list: GmailList = get_json(state, &url).await?;
-    let mut messages_out = Vec::new();
-
-    for entry in list.messages {
-        if !valid_message_id(&entry.id) {
-            continue;
-        }
-        let url = format!(
-            "{}/users/me/messages/{}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date",
-            state.gmail_base(),
-            encode_segment(&entry.id)
-        );
-        let message: GmailMessage = get_json(state, &url).await?;
-        messages_out.push(summary(&message, &entry));
-    }
+    let messages_out = fetch_summaries(
+        state,
+        list.messages,
+        "&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date",
+    )
+    .await?;
 
     Ok(GmailListResult {
         messages: messages_out,
@@ -278,16 +301,7 @@ pub async fn get(state: &AppState, message_id: &str) -> AppResult<GmailDetail> {
     })
 }
 
-/// Setzt oder entfernt System-Labels, zum Beispiel Gelesen/Ungelesen oder Posteingang.
-pub async fn modify(
-    state: &AppState,
-    message_id: &str,
-    add_labels: &[String],
-    remove_labels: &[String],
-) -> AppResult<()> {
-    if !valid_message_id(message_id) {
-        return Err(ErrorDto::new("not_found"));
-    }
+fn validate_labels(add_labels: &[String], remove_labels: &[String]) -> AppResult<()> {
     for label in add_labels.iter().chain(remove_labels.iter()) {
         if label.is_empty()
             || label.len() > 64
@@ -298,6 +312,32 @@ pub async fn modify(
             return Err(ErrorDto::new("mail_action_invalid"));
         }
     }
+    Ok(())
+}
+
+fn validate_batch_ids(message_ids: &[String]) -> AppResult<()> {
+    if message_ids.is_empty() || message_ids.len() > 100 {
+        return Err(ErrorDto::new("mail_action_invalid"));
+    }
+    for id in message_ids {
+        if !valid_message_id(id) {
+            return Err(ErrorDto::new("not_found"));
+        }
+    }
+    Ok(())
+}
+
+/// Setzt oder entfernt System-Labels, zum Beispiel Gelesen/Ungelesen oder Posteingang.
+pub async fn modify(
+    state: &AppState,
+    message_id: &str,
+    add_labels: &[String],
+    remove_labels: &[String],
+) -> AppResult<()> {
+    if !valid_message_id(message_id) {
+        return Err(ErrorDto::new("not_found"));
+    }
+    validate_labels(add_labels, remove_labels)?;
     let url = format!(
         "{}/users/me/messages/{}/modify",
         state.gmail_base(),
@@ -337,6 +377,52 @@ pub async fn untrash(state: &AppState, message_id: &str) -> AppResult<()> {
         encode_segment(message_id)
     );
     send_no_content(state, reqwest::Method::POST, &url, None).await
+}
+
+/// Setzt oder entfernt Labels für mehrere Nachrichten in einem Aufruf
+/// (Gmail `messages.batchModify`).
+pub async fn batch_modify(
+    state: &AppState,
+    message_ids: &[String],
+    add_labels: &[String],
+    remove_labels: &[String],
+) -> AppResult<()> {
+    validate_batch_ids(message_ids)?;
+    validate_labels(add_labels, remove_labels)?;
+    if add_labels.is_empty() && remove_labels.is_empty() {
+        return Ok(());
+    }
+    let url = format!("{}/users/me/messages/batchModify", state.gmail_base());
+    send_no_content(
+        state,
+        reqwest::Method::POST,
+        &url,
+        Some(serde_json::json!({
+            "ids": message_ids,
+            "addLabelIds": add_labels,
+            "removeLabelIds": remove_labels,
+        })),
+    )
+    .await
+}
+
+/// Verschiebt mehrere Nachrichten in den Papierkorb. Gmail hat dafür keinen
+/// Batch-Endpunkt; die Aufrufe laufen nacheinander.
+pub async fn batch_trash(state: &AppState, message_ids: &[String]) -> AppResult<()> {
+    validate_batch_ids(message_ids)?;
+    for id in message_ids {
+        trash(state, id).await?;
+    }
+    Ok(())
+}
+
+/// Holt mehrere Nachrichten aus dem Papierkorb zurück.
+pub async fn batch_untrash(state: &AppState, message_ids: &[String]) -> AppResult<()> {
+    validate_batch_ids(message_ids)?;
+    for id in message_ids {
+        untrash(state, id).await?;
+    }
+    Ok(())
 }
 
 /// Validiert die Eingaben und sendet eine reine Textnachricht.
@@ -829,6 +915,70 @@ mod tests {
         let request = requests.last().unwrap();
         assert_eq!(request.path, "/gmail/users/me/messages/send");
         assert!(request.body.contains("\"raw\""));
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn batch_modify_sends_ids_and_labels() {
+        let server = MockServer::start(vec![
+            MockResponse::json(200, REFRESH_OK),
+            MockResponse::empty(204),
+        ]);
+        let store = Arc::new(MemoryStore::available());
+        store.store(ACCOUNT_KEY, "refresh-1").unwrap();
+        let (state, dir) = test_state(&server, store);
+
+        let ids = vec!["m1".to_string(), "m2".to_string()];
+        let add = vec!["UNREAD".to_string()];
+        let remove = vec!["INBOX".to_string()];
+        block_on(batch_modify(&state, &ids, &add, &remove)).unwrap();
+        let request = server.requests().pop().unwrap();
+        assert_eq!(request.path, "/gmail/users/me/messages/batchModify");
+        assert!(request.body.contains("\"m1\""));
+        assert!(request.body.contains("\"m2\""));
+        assert!(request.body.contains("\"UNREAD\""));
+        assert!(request.body.contains("\"INBOX\""));
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn batch_rejects_empty_or_invalid_ids_and_labels() {
+        let server = MockServer::start(vec![]);
+        let store = Arc::new(MemoryStore::available());
+        store.store(ACCOUNT_KEY, "refresh-1").unwrap();
+        let (state, dir) = test_state(&server, store);
+
+        assert!(block_on(batch_modify(&state, &[], &[], &[])).is_err());
+        let bad = vec!["../secret".to_string()];
+        assert!(block_on(batch_trash(&state, &bad)).is_err());
+        let ok = vec!["m1".to_string()];
+        let bad_label = vec!["bad label".to_string()];
+        assert!(block_on(batch_modify(&state, &ok, &bad_label, &[])).is_err());
+        assert!(server.requests().is_empty());
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn batch_trash_and_untrash_call_each_message() {
+        let server = MockServer::start(vec![
+            MockResponse::json(200, REFRESH_OK),
+            MockResponse::empty(204),
+            MockResponse::empty(204),
+            MockResponse::json(200, REFRESH_OK),
+            MockResponse::empty(204),
+        ]);
+        let store = Arc::new(MemoryStore::available());
+        store.store(ACCOUNT_KEY, "refresh-1").unwrap();
+        let (state, dir) = test_state(&server, store);
+
+        let ids = vec!["m1".to_string(), "m2".to_string()];
+        block_on(batch_trash(&state, &ids)).unwrap();
+        block_on(batch_untrash(&state, &ids)).unwrap();
+        let paths: Vec<String> = server.requests().into_iter().map(|r| r.path).collect();
+        assert!(paths.iter().any(|p| p == "/gmail/users/me/messages/m1/trash"));
+        assert!(paths.iter().any(|p| p == "/gmail/users/me/messages/m2/trash"));
+        assert!(paths.iter().any(|p| p == "/gmail/users/me/messages/m1/untrash"));
+        assert!(paths.iter().any(|p| p == "/gmail/users/me/messages/m2/untrash"));
         std::fs::remove_dir_all(dir).ok();
     }
 }
